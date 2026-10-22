@@ -301,6 +301,7 @@ label langsung, dan tabel).
    F13 (runtuh *goodput* sebelum buta), F18 (resolusi milisatuan), F21 (putaran konfirmasi K wajib), parameter baru jalur
    *adapter* (*relist* 15 s, `metrics-max-age` 1 m, F19/F23) dan `ignoreNullValues` (F20), resolusi laju k6 0,1 req/s,
    daftar DaemonSet DQ4 GKE [BD].
-3. **Klaster kind** `k2` masih menyala di WSL (penjaga `sleep infinity`). Hapus bila tidak dipakai:
-   `kind delete cluster --name k2` (di WSL).
+3. **Klaster kind** `k2` dihapus 2026-10-22 atas permintaan pemilik (`kind delete cluster --name k2`); penjaga WSL
+   dihentikan. Untuk mengulang cek di kind (misalnya bila minor GKE ≠ 1.35): `scripts/k2/kind-up.sh` lalu urutan 21.4.
+   *Image* Docker (`kindest/node`, *image* layanan) masih ada di WSL.
 
