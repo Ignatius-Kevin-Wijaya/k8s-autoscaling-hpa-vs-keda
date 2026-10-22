@@ -1,0 +1,82 @@
+# Kampanye 2 (K2) — auth-service Deployment, created fresh for every run (Part 19 §19.3.10).
+# Rendered by scripts/k2/k2_runner.py; ${...} are filled from the session config and the run plan.
+# Container as K1 (experiments/auth-service/b1-underprovisioned.yaml) except: image by reference
+# (kind: local tag loaded into the nodes; GKE: Artifact Registry @sha256 digest) with
+# IfNotPresent (pre-pulled), placement on the `sut` pool, and MAX_INFLIGHT_REQUESTS = K.
+# REPLICAS = 1 for B1, H2p, H3, K1; N for B2.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-service
+  namespace: ecommerce
+  labels:
+    app: auth-service
+    k2-config: ${CONFIG}
+spec:
+  replicas: ${REPLICAS}
+  selector:
+    matchLabels:
+      app: auth-service
+  template:
+    metadata:
+      labels:
+        app: auth-service
+        k2-run: ${RUN_LABEL}
+    spec:
+      nodeSelector:
+        k2-pool: sut
+      tolerations:
+        - key: k2-pool
+          operator: Equal
+          value: sut
+          effect: NoSchedule
+      containers:
+        - name: auth-service
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8001
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secrets
+                  key: database-url
+            - name: JWT_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secrets
+                  key: jwt-secret
+            - name: JWT_ALGORITHM
+              value: "HS256"
+            - name: JWT_ACCESS_TOKEN_EXPIRE_MINUTES
+              value: "30"
+            - name: JWT_REFRESH_TOKEN_EXPIRE_DAYS
+              value: "7"
+            - name: ENVIRONMENT
+              value: "production"
+            - name: LOG_LEVEL
+              value: "info"
+            - name: INTERNAL_GATEWAY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secrets
+                  key: internal-gateway-secret
+            - name: MAX_INFLIGHT_REQUESTS
+              value: "${MAX_INFLIGHT}"
+          resources:
+            requests:
+              cpu: "${CPU_REQUEST}"
+              memory: "128Mi"
+            limits:
+              cpu: "${CPU_LIMIT}"
+              memory: "256Mi"
+          # No liveness probe (K1): an overloaded auth pod is still a valid measurement point.
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8001
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 10
+            failureThreshold: 6

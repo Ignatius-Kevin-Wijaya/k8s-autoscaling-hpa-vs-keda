@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from internal.client.carrier_client import CarrierClient
+from internal.service.bulkhead import BULKHEAD
 from internal.service.shipping_service import ShippingQuoteError, ShippingRateService
 
 router = APIRouter(prefix="/shipping", tags=["Shipping"])
@@ -57,6 +58,8 @@ async def get_shipping_quotes(
     service: ShippingRateService = Depends(get_shipping_service),
 ):
     try:
-        return await service.get_quotes(body.model_dump())
+        # No-op unless BULKHEAD_SLOTS > 0 (second experiment, Part 19 §19.3.5).
+        async with BULKHEAD.slot():
+            return await service.get_quotes(body.model_dump())
     except ShippingQuoteError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.message)

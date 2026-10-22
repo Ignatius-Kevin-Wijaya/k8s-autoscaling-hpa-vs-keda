@@ -1,0 +1,53 @@
+# Kampanye 2 (K2) — kind cluster that mimics the four GKE node pools (Part 19 §19.3.8).
+#
+# Each worker carries the label k2-pool=<pool> and, except for the default pool `infra`, the taint
+# k2-pool=<pool>:NoSchedule, exactly what scripts/k2/gke/create-cluster.sh sets with --node-labels and
+# --node-taints, so manifests select pools the same way on both platforms. (GKE's own label
+# cloud.google.com/gke-nodepool cannot be used: the default pool is always named "default-pool",
+# gcloud has no flag to name it; found 2026-10-21, Part 21 §21.6.)
+#
+# Node sizes are NOT reproduced by kind: scripts/k2/kind-up.sh pins each node
+# container to a CPU set (sut 8, load 2, deps 2, infra 4 threads of the laptop;
+# BELUM BERBASIS, indicative only) and kubelet still reports the host's CPUs.
+# Numbers measured here are never thesis data.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: k2
+nodes:
+  - role: control-plane
+  - role: worker
+    labels:
+      k2-pool: infra
+  - role: worker
+    labels:
+      k2-pool: sut
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          taints:
+            - key: k2-pool
+              value: sut
+              effect: NoSchedule
+  - role: worker
+    labels:
+      k2-pool: load
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          taints:
+            - key: k2-pool
+              value: load
+              effect: NoSchedule
+  - role: worker
+    labels:
+      k2-pool: deps
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          taints:
+            - key: k2-pool
+              value: deps
+              effect: NoSchedule

@@ -1,0 +1,78 @@
+# Kampanye 2 (K2) — shipping-rate-service Deployment, created fresh for every run (Part 19 §19.3.10).
+# Rendered by scripts/k2/k2_runner.py. Container as K1 (experiments/shipping-rate-service/
+# b1-underprovisioned.yaml) except: image by reference with IfNotPresent (pre-pulled), placement on
+# the `sut` pool, MAX_INFLIGHT_REQUESTS = K and BULKHEAD_SLOTS = W (the new slot-limited design,
+# §19.3.5; 0 = the K1 behaviour). REPLICAS = 1 for B1, H2p, H3, K1; N for B2.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping-rate-service
+  namespace: ecommerce
+  labels:
+    app: shipping-rate-service
+    k2-config: ${CONFIG}
+spec:
+  replicas: ${REPLICAS}
+  selector:
+    matchLabels:
+      app: shipping-rate-service
+  template:
+    metadata:
+      labels:
+        app: shipping-rate-service
+        k2-run: ${RUN_LABEL}
+    spec:
+      nodeSelector:
+        k2-pool: sut
+      tolerations:
+        - key: k2-pool
+          operator: Equal
+          value: sut
+          effect: NoSchedule
+      containers:
+        - name: shipping-rate-service
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8006
+          env:
+            - name: CARRIER_SERVICE_URL
+              value: "http://carrier-mock-service:8007"
+            - name: CARRIER_TIMEOUT_SECONDS
+              value: "10.0"
+            - name: ENVIRONMENT
+              value: "production"
+            - name: LOG_LEVEL
+              value: "info"
+            - name: INTERNAL_GATEWAY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secrets
+                  key: internal-gateway-secret
+            - name: MAX_INFLIGHT_REQUESTS
+              value: "${MAX_INFLIGHT}"
+            - name: BULKHEAD_SLOTS
+              value: "${BULKHEAD_SLOTS}"
+          resources:
+            requests:
+              cpu: "${CPU_REQUEST}"
+              memory: "256Mi"
+            limits:
+              cpu: "${CPU_LIMIT}"
+              memory: "512Mi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8006
+            initialDelaySeconds: 10
+            periodSeconds: 60
+            timeoutSeconds: 15
+            failureThreshold: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8006
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 10
+            failureThreshold: 6

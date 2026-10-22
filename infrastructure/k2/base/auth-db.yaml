@@ -1,0 +1,82 @@
+# Kampanye 2 (K2) — auth-db on the `deps` pool (Part 19 §19.3.8). Same container as K1
+# (infrastructure/kubernetes/postgres/auth-db.yaml) except placement and storage: the §19.3.8
+# inventory has one PVC (Prometheus), so the 120 load-test users live in an emptyDir and are
+# re-registered by the pre-auth login-first logic if the pod is ever recreated (a restart during a
+# run is DQ5 anyway). ${POSTGRES_IMAGE} is filled from infrastructure/k2/versions.env.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: auth-db
+  namespace: ecommerce
+  labels:
+    app: auth-db
+spec:
+  serviceName: auth-db
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-db
+  template:
+    metadata:
+      labels:
+        app: auth-db
+    spec:
+      nodeSelector:
+        k2-pool: deps
+      tolerations:
+        - key: k2-pool
+          operator: Equal
+          value: deps
+          effect: NoSchedule
+      containers:
+        - name: postgres
+          image: ${POSTGRES_IMAGE}
+          args: ["-c", "max_connections=200"]
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: auth_db
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: auth-db-secrets
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: auth-db-secrets
+                  key: password
+          volumeMounts:
+            - name: auth-db-data
+              mountPath: /var/lib/postgresql/data
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "auth_user", "-d", "auth_db"]
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: auth-db-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-db
+  namespace: ecommerce
+spec:
+  selector:
+    app: auth-db
+  ports:
+    - port: 5432
+      targetPort: 5432
+  clusterIP: None

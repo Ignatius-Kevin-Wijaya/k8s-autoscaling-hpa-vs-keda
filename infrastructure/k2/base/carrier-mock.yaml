@@ -1,0 +1,69 @@
+# Kampanye 2 (K2) — carrier-mock on the `deps` pool: 5 replicas, limit 500m as in K1, request
+# lowered 250m -> 100m (Part 19 v0.8, §19.3.8: K1 peak 0.089 core per pod). CARRIER_DELAY_SCALE is
+# the T_svc knob of the new shipping design (§19.3.5: chosen so the shipping p95 at low rate is
+# 0.5 x SLO); it is fixed for a whole session and recorded in every run's metadata.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carrier-mock-service
+  namespace: ecommerce
+  labels:
+    app: carrier-mock-service
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: carrier-mock-service
+  template:
+    metadata:
+      labels:
+        app: carrier-mock-service
+    spec:
+      nodeSelector:
+        k2-pool: deps
+      tolerations:
+        - key: k2-pool
+          operator: Equal
+          value: deps
+          effect: NoSchedule
+      containers:
+        - name: carrier-mock-service
+          image: ${CARRIER_IMAGE}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8007
+          env:
+            - name: ENVIRONMENT
+              value: "production"
+            - name: LOG_LEVEL
+              value: "info"
+            - name: INTERNAL_GATEWAY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secrets
+                  key: internal-gateway-secret
+            - name: CARRIER_DELAY_SCALE
+              value: "${CARRIER_DELAY_SCALE}"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8007
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8007
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 10
+            failureThreshold: 3

@@ -24,6 +24,10 @@
 | 10 | [10-chapter-outline.md](thesis_blueprint/10-chapter-outline.md) | BAB 1–5 writing guide (Struktur Perancangan Jaringan) | §12 |
 | 11 | [11-provenance-and-validity.md](thesis_blueprint/11-provenance-and-validity.md) | **Defense guide:** where every setting comes from (default / measured / fairness / judgment / pre-registered), validity by type, fairness controls, judgment calls, known weak spots and their handling, evidence that the results are real, ready answers, sources to cite, whether the comparisons are fair (§11.10) | new |
 | 12 | [12-deviation-and-analysis-plan.md](thesis_blueprint/12-deviation-and-analysis-plan.md) | **Deviation after the gate FAIL and the pre-registered analysis plan** for the full open-loop dataset: reasons, unchanged settings, data-quality rules, outcomes O1–O5, analyses A1–A6 (plus an exploratory session check), reporting rules, execution of reps 3–5 | new |
+| 13 | [13-bab4-bab5-brief.md](thesis_blueprint/13-bab4-bab5-brief.md) | **BAB 4–5 writing brief (handoff, 2026-10-09):** writing rules, what BAB 1–3 promise, template and proposed outline, method recap, every result table (copied from `report.md`), a proposed reading per research question and hypothesis, limitations, recommendation and *saran* inputs, Word production notes, open decisions, file index | new |
+| 14 | [14-kampanye-2-design.md](thesis_blueprint/14-kampanye-2-design.md) | **Kampanye 2 design, draft v0 (2026-10-11), and the gate record:** experiment protocol and gate status (all open), research questions and hypotheses with decision rules, the decomposition chain of 7 configurations, services, load, SPEC elasticity outcomes, blocked analysis plan, environment (GKE), run procedure and data-quality rules, parameter register, construct sheet, change log from Kampanye 1, what it fixes, optional modules, cost, timeline, decisions | new |
+| 17 | [17-kampanye-2-ringan-v0.md](thesis_blueprint/17-kampanye-2-ringan-v0.md) | **Kampanye 2-ringan, draft v0 (2026-10-12), with its own gate record:** K1-like campaign on AKS with the shipping service redesigned to be wait-limited, matched triggers plus an uncalibrated practice CPU target, arrivals-based request rate, default behaviour, spike and gradual only; hypotheses, manipulation checks, parameter register with B/BB/DEC checklist (86 items after the 2026-10-14 pre-mortem: 49 based, 21 BB, 16 DEC), sensitivity module SENS-f and the pilot rule for SENS-K, construct sheet, cost (corrected 2026-10-13), decisions D-R1–D-R21, open ambiguities, pre-mortem §17.22 (2026-10-14: rejection cost vs H1, one-pod overload, MC4–MC5, DQ8, login order, maxReplicas rule); root-cause analysis of Kampanye 1 §17.23 (2026-10-16: three layers, causal variables S/P/A/K/O, one-variable-per-core-contrast rule, residual risks of v0, questions AK-1–AK-3); kind-session prompt [17-prompt-sesi-kind.md](thesis_blueprint/17-prompt-sesi-kind.md) | new |
+| 21 | [21-catatan-gerbang-k2.md](thesis_blueprint/21-catatan-gerbang-k2.md) | **Gate record of Kampanye 2 (Part 19 design) and the gate-3 log in kind (2026-10-21/22):** status of the seven gates and of the gate-3 criteria C1–C8; kind environment and installed tools; pinned versions with their basis; repository map and how to run; results of kind checks 1–6; facts found in kind and in the docs (F1–F18) and where they changed Part 19; indicative ladder numbers (not decision numbers); DQ1–DQ7 and their negative tests; the BAB 4 draft from kind data; GKE scripts (dry run) | new |
 
 ---
 
@@ -55,7 +59,7 @@
 
 ---
 
-## Current status (2026-10-09, 07:35 UTC)
+## Current status (2026-10-09, 18:40 UTC)
 
 | Track | Status |
 |---|---|
@@ -66,7 +70,7 @@
 | **v2 smoke test** | ✅ Done 2026-10-06 08:31–11:31 UTC (AKS stopped 11:35). 9/9 runs clean; B1 hold graceful; SLO-violation seconds replicate. **Pre-registered gate FAIL on one cell** (shipping H3 error rate 5.32 / 6.97%, one 15 s HPA cycle apart). (Part 08 §8.12) |
 | **Open-loop campaign** | ✅ Rep blocks 1–2 done: 72/72 at 2026-10-07 13:31 UTC (H1 = 80%; positions 1 and 9 re-run), AKS stopped 13:33:57, all raw files checksum-verified. **Pre-registered gate (rule v2): FAIL** — G1–G4 pass in all 72 runs; G5 fails in 1 run; G6 fails in 3 of 24 cells, all CPU-based (request-rate cells reproducible 12/12; finding #23). Pre-registered consequence: stop. **User decision (2026-10-07): continue with reps 3–5 as a documented deviation** — the open-loop campaign stays the thesis dataset; analysis plan in Part 12, pushed (`b7fa4d3`) before any new run. **✅ Campaign complete: 180/180** (reps 3–5 from 2026-10-07 14:32 to 2026-10-09 02:47 UTC, no failure; AKS stopped 02:50:54). All 187 raw files checksum-verified; data-quality rules (Part 12 §12.2): G1–G4 pass in all 180 runs, no re-runs needed, G5 flag only in auth H2 oscillating rep 1. ≈61.6 h ≈ $31.8 of AKS in total (estimate). (Part 08 §8.13, Part 12) |
 | **Analysis (Phase 4)** | ✅ **Part 12 analyses A1–A6 done 2026-10-09** on all 180 runs, plus the exploratory session check (`scripts/analyze_openloop_campaign.py`, `9c5dc8c`; tables and working figures in `experiment-results-openloop/analysis/part12/`). 5 of 36 planned tests significant; results in Part 08 §8.16 and findings #24–#28. **Next:** thesis figures (`thesis-figures/` PNGs are from superseded data) and the decomposition table (metric effect = H2 vs H3). |
-| **Writing** | BAB 1–3 drafted (`Skripsi_Ignatius_Kevin_Wijaya.docx`, last edited 2026-06-06). Under "Replace", BAB 3 must present the open-loop method (generator, load shedding, pre-login, gate, H1 = 80%) with the closed-loop campaign as the reason for switching; its old generator rationale and auth arrival-rate profile are out of date (Part 08 §8.14, Part 10 notes, Part 11). BAB 4–5 can now be drafted from the Part 12 results (Part 08 §8.16, findings #24–#28). |
+| **Writing** | BAB 1–3 drafted in `Thesis.docx` (repo root, untracked; saved 2026-10-05; called `Skripsi_Ignatius_Kevin_Wijaya.docx` in June). **2026-10-09: BAB 1–3 rewritten around the open-loop method as Word tracked changes** in `Thesis-1.1.docx` (untracked): open-loop generator, load shedding, pre-login, H1 = 80%, outcomes O1–O5, the analysis plan, the gate and the deviation, research data with the DOI; consistency edits in BAB 1–2, both abstracts and the references; hypotheses unchanged. A memo asks the supervisor to approve 3 decisions (pending). **Next: BAB 4–5 — everything needed is in [Part 13](thesis_blueprint/13-bab4-bab5-brief.md).** |
 
 ---
 
@@ -179,6 +183,8 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 | 2026-10-07 | **Continue past the gate FAIL as a documented deviation:** run reps 3–5; the open-loop campaign is the thesis dataset; repeatability becomes a measured outcome; analysis plan fixed and pushed before any rep 3–5 data | G1–G4 passed in all 72 runs; the G5/G6 failures trace to the HPA's lagging CPU reading (system behavior); open loop is the realistic load model; 2 reps cannot characterize the variability | Part 12 |
 | 2026-10-09 | Add an exploratory session check (reps 1–2 vs 3–5) to A4, written into Part 12 before any analysis and labelled as not pre-registered | The blueprint audit showed reps 1–2 worse than reps 3–5 in several cells; a session shift cannot bias the balanced contrasts but inflates the A4 dispersion | Part 12 §12.4 |
 | 2026-10-09 | Lock the open-loop dataset in this order: export the Azure Activity Log and costs privately, tag `openloop-dataset-v1` on `c1e72e2`, then a GitHub release with a Zenodo DOI after the repository cleanup | The Activity Log is kept 90 days; the cleanup and the SRE case study of the user's portfolio plan change files next to the data, so the tag comes first; Zenodo archives a release, which should have a README and green CI | Part 11 §11.7 |
+| 2026-10-09 | Rewrite BAB 1–3 as tracked changes in a copy of the draft (author: the thesis owner), keep the hypotheses as written, and ask the supervisor by memo to approve 3 decisions — the open-loop campaign as the main dataset with the closed-loop campaign as background, the documented deviation, and O1 with exact Mann–Whitney tests and Holm as the basis of BAB 4 | The method changed after the draft the supervisor reviewed; every change stays visible and reversible; rewriting hypotheses after the results would be HARKing; disagreement is cheapest before BAB 4–5 exist | Part 13 §13.1 |
+| 2026-10-09 | Leave the BAB 4–5 handoff (Part 13) and this audit uncommitted for the owner's review | User decision | Part 13 |
 
 ---
 
@@ -220,6 +226,17 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
   Holm, medians with min–max, time to scale from the HPA and pod timelines, and **H2 vs H3** as the metric contrast
   (H1 vs H3 also changes the target and the scaling behaviour). Part 12 governs; notes added in Parts 01, 04, 06,
   09 and 10.
+- *(Found while rewriting BAB 3, 2026-10-09.)* The cluster budget's 57% CPU-request headroom (Parts 05 and 11) assumes
+  the closed-loop k6 Job's 500m request. The open-loop k6 Job requests 1000m (limit 2000m), so at peak ≈5,520m of
+  11,580m are requested: headroom ≈52% (estimate, same budget table; Part 05 note). The draft's Tabel 3.2 gave
+  shipping-rate-service a 128Mi memory request; its manifests use 256Mi (limit 512Mi). The draft's H2 snippet showed
+  `value: 2` and no scale-down block, its KEDA snippet the wrong Prometheus address (namespace `ecommerce` instead of
+  `monitoring`) and label selector, and its adapter rule an older form. All were corrected in the tracked draft to match
+  `infrastructure/kubernetes/experiments/` and `monitoring/prometheus-adapter-values.yaml`.
+- *(Audit of 2026-10-09, evening.)* The product-service case (Part 01 #6–#11, BAB 3.2.4, the planned appendix) comes
+  from April 2026 runs, before the connection-reuse fix (#12). Its B1-vs-B2 contrast is unaffected (B2's pods existed
+  before the connections opened), but K1's result after scaling to 3 replicas is confounded (Part 01 #11 note, Part 13
+  §13.12).
 
 ---
 
@@ -233,13 +250,15 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
    `experiment-results-openloop/analysis/part12/figures/`; `thesis-figures/` is superseded), decomposition table
    (metric effect = H2 vs H3, as in Part 12 A2); add the k6-vs-Prometheus cross-check to the validator (descriptive
    only, Part 11 §11.7).
-4. **Writing:** rewrite BAB 3 around the open-loop method (generator, load shedding, pre-login, gate, H1 = 80%) with
-   the closed-loop campaign as the reason for switching; use Part 11 for provenance and sources; draft BAB 4–5 from
-   the Part 12 results.
+4. **Writing:** the BAB 3 rewrite around the open-loop method is **done (2026-10-09)** as tracked changes in
+   `Thesis-1.1.docx` (awaiting the owner's review in Word and the supervisor's approval of 3 decisions).
+   **Next: BAB 4–5**, planned and written from [Part 13](thesis_blueprint/13-bab4-bab5-brief.md), which also lists the
+   open decisions to settle first (§13.11) and the known issues (§13.12).
 5. **Research data (Part 11 §11.7):** done 2026-10-09: the Azure Activity Log and daily billed costs exported
    privately, the dataset tagged `openloop-dataset-v1` on `c1e72e2`, and the repository cleaned up (green CI, README,
    renamed `k8s-autoscaling-hpa-vs-keda`), and release `v1.0.0` archived on Zenodo: **DOI 10.5281/zenodo.23263355**
-   (concept DOI 10.5281/zenodo.23263354). Still to do: the reproducibility section in BAB 3, citing that DOI.
+   (concept DOI 10.5281/zenodo.23263354). The reproducibility section citing that DOI is drafted as BAB 3.3.7 in the
+   tracked draft (2026-10-09).
 6. **Housekeeping:**
    - All October work through the campaign analysis (`4be8e00`, `bfdd938`, `4cf2d29`, `9c5dc8c`, 2026-10-09) is
      committed and pushed; the dataset tag `openloop-dataset-v1` points at `c1e72e2`.
@@ -279,3 +298,4 @@ p95 latency in ms, mean ± population SD over 5 reps (2026-08-15 → 08-17):
 | open-loop study | Part 08 |
 | provenance, validity, defense Q&A, sources | Part 11 |
 | deviation after the gate, analysis plan | Part 12 |
+| BAB 4–5 writing brief (handoff) | Part 13 |

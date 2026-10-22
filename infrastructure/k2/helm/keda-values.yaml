@@ -1,0 +1,5 @@
+# Kampanye 2 (K2) — kedacore/keda chart values (version in infrastructure/k2/versions.env).
+# Chart defaults otherwise; all three KEDA components run on the `infra` pool, next to Prometheus
+# and prometheus-adapter (the metric path is part of the treatment, Part 19 §19.3.8).
+nodeSelector:
+  k2-pool: infra

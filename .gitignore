@@ -75,3 +75,6 @@ experiment-results/shipping-run-*.log
 experiment-results/.experiment-state.bak-*
 calib-logs/
 *.pdf
+
+# Kampanye 2: GKE project settings (private IDs)
+scripts/k2/gke/gke.env

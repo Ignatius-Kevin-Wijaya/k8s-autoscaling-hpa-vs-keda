@@ -92,7 +92,7 @@ bila syaratnya gagal, Hipotesis 1 dilaporkan sebagai tidak dapat diuji, sejalan 
 |---|---|
 | 1 Lembar konstruk | TERBUKA |
 | 2 Register parameter | TERBUKA |
-| 3 Pengembangan lokal (kind) | TERBUKA |
+| 3 Pengembangan lokal (kind) | TERBUKA — kriteria 19.12.3 C1–C8 terpenuhi di kind 2026-10-21/22 (catatan bertanggal di [Part 21](21-catatan-gerbang-k2.md)); dicatat lolos setelah gerbang 1–2 lolos |
 | 4 Pilot *cloud* + uji coba analisis | TERBUKA |
 | 5 Pembekuan pra-registrasi | TERBUKA |
 | 6 Tinjauan *red team* | TERBUKA |
@@ -158,7 +158,10 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
     metriknya masih mencakup waktu sebelum Ready (`unready = condition.Status == False || metric.Timestamp.Before(
     condition.LastTransitionTime + metric.Window)`, `groupPods`) [F]. Agar perlakuan *pod* baru H2p sama dengan HPA CPU
     standar, deret H2p hanya memuat *pod* yang sudah Ready sepanjang satu jendela `rate` penuh (60 s):
-    `min_over_time(kube_pod_status_ready{condition="true"}[1m]) == 1` sebagai penyaring. **Asimetri yang tersisa
+    `min_over_time(kube_pod_status_ready{condition="true"}[1m]) == 1` sebagai penyaring, **ditambah
+    `time() − kube_pod_status_ready_time ≥ 60`** (fakta kind 2026-10-21, cek 4: tanpa syarat kedua *pod* baru sudah
+    masuk deret 53–59 s setelah Ready, karena deret KSM *pod* baru lebih muda dari jendela 1 menit; dengan syarat
+    kedua 63–91 s; Part 21 §21.6 F9). **Asimetri yang tersisa
     (dicatat, bukan disamakan):** saat *scale-down*, *pod* tanpa metrik pada metrik Pods dihitung memakai tepat nilai target
     ("on a scale-down, treat missing pods as using exactly the target amount"), sedangkan pada CPU Resource *pod* belum siap
     dikeluarkan dari perhitungan [F]. *Scale-down* di jendela beban jarang terjadi (stabilisasi 300 s), jadi dampaknya
@@ -631,7 +634,7 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
 | 1,8 | 0,016 | 0,44 | 22 |
 | 2,0 | 0,018 | 0,53 | 18 |
 | 2,5 | 0,021 | 0,69 | 13 |
-| 3,0 | 0,024 | 0,78 | 12 |
+| 3,0 | 0,024 | 0,78 | 11 (dihitung ulang 2026-10-21 dengan 400.000 ulangan: daya pada b = 11 = 0,803; angka 12 sebelumnya derau Monte Carlo pada 20.000 ulangan; `scripts/k2/k2_sim.py power`, Part 21 §21.6 F10) |
 | 4,0 | 0,027 | 0,87 | 10 |
 
   - **Sensitivitas (dilaporkan di muka):** bila SD K2 setinggi batas atas 80% SD K1 (× 1,56 untuk ν = 4, Browne 1995 →
@@ -787,7 +790,16 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
     otomatis di versi ≥ 1.27 → `--no-enable-managed-prometheus`; *auto-upgrade node* menyala secara bawaan →
     `--no-enable-autoupgrade` dengan `--release-channel=None`; `--logging=SYSTEM` dan `--monitoring=SYSTEM` (halaman itu
     tidak menyebut bawaannya, jadi nilainya diisi eksplisit); `--min-cpu-platform` dan `--image-type` diisi per *pool*.
-    Skrip pembuatan klaster ditulis dan diuji kering di gerbang 3.
+    Skrip pembuatan klaster ditulis dan diuji kering di gerbang 3 (`scripts/k2/gke/create-cluster.sh`, 2026-10-21).
+    **Fakta tambahan dari referensi `gcloud` (dicek 2026-10-21; Part 21 §21.6 F3–F4):** (i) *pool* bawaan tidak dapat
+    dinamai (tidak ada *flag*-nya), sehingga label GKE-nya selalu `cloud.google.com/gke-nodepool=default-pool`; semua *pool*
+    karena itu diberi label sendiri `k2-pool=<pool>` lewat `--node-labels` dan *manifest* memilih label itu (*taint* juga
+    `k2-pool=<pool>:NoSchedule`); (ii) *auto-repair node* aktif secara bawaan untuk *image* `UBUNTU_CONTAINERD`
+    ("use --no-enable-autorepair to disable"); desain belum memutuskannya → **diputuskan 2026-10-22: dimatikan**
+    (`--no-enable-autorepair` di setiap *pool*; pemilik mendelegasikan pilihan yang direkomendasikan) [DEC]: sejalan dengan
+    `--no-enable-autoupgrade` dan aturan "klaster tidak berubah selama sesi"; *node* yang rusak menggagalkan *run* (DQ) dan
+    menghentikan sesi alih-alih diganti diam-diam oleh VM baru. Alternatif: bawaan aktif (pemulihan otomatis tanpa ditunggui,
+    tetapi *image pre-pull* hilang dan perangkat keras bisa berganti di tengah sesi).
   - **Tidak diperlukan:** *bucket* Cloud Storage (data disimpan di disk VM, lalu diunduh); *load balancer* (tidak ada
     Service bertipe LoadBalancer atau NodePort di *manifest* K1 [F]; Prometheus dan Grafana dibuka lewat *port-forward*);
     IP statis; Cloud NAT selama *node* memiliki IP publik (bawaan; `--enable-private-nodes` meniadakannya [F]).
@@ -904,7 +916,7 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
   (median *auth* / *shipping*): *cleanup* + *pre-auth* 50 / 9 s, `RESET_WAIT` 122 s, pasang konfigurasi 5 / 4 s, `STABILIZE_WAIT`
   92 s, Job k6 735 / 745 s, `EXPORT_WAIT` 181 s, ekspor 13 s, metadata ±10 s [F]. Dengan langkah per *run* di bawah dan
   *Deployment* baru setiap *run* (+±15–45 s untuk hapus *pod* lama dan *pod* baru siap),
-  ±1.050–1.110 s (±17,5–18,5 menit) *(est.)*, ditambah rata-rata 7,5 s penundaan acak (N-1).
+  ±1.050–1.110 s (±17,5–18,5 menit) *(est.)*, ditambah rata-rata 7,5 s penundaan acak (N-1). *(Gerbang 3, 2026-10-21: terukur di kind 1.023–1.086 s dengan `STABILIZE_WAIT` 90 s; sejak keputusan F19 (A) +30 s.)*
 - **Alternatif yang ditolak:** (a) aturan *ramp* aman Part 17 D-R9(a), T_ramp 300–1.100 s (contoh kasar *auth* ±1.300 s),
   25–38,5 menit per *run*: terlalu lama dan tidak sama dengan *spike* (pemilik); tinjauan *red team* Part 17 juga menilai
   *ramp* aman menghasilkan efek lantai (K-2) dan T_ramp sebagai penggerak biaya terbesar. (b) Ekor ≥ 450 s (Part 17 R37,
@@ -934,8 +946,8 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
 
 | Langkah | Nilai | Dasar |
 |---|---|---|
-| *Reset*: hapus *autoscaler* (`kubectl wait --for=delete`, *timeout* 60 s) dan *Deployment* lama, *pre-auth* login *auth* | `RESET_WAIT` **120 s** (tetap seperti K1) | B-rumus: ≥ batas bawah turunan (di bawah); nilai K1 dipertahankan karena di atas batas itu (label diubah v0.7; tinjauan v0.6.1 §3 butir 16). Menjamin ≥ 120 s antara lonjakan bcrypt *pre-auth* (±28 s, Part 08) dan pemasangan *autoscaler* berbasis CPU (H2p), apa pun urutan *pre-auth* terhadap *Deployment* baru |
-| Pasang konfigurasi: *Deployment* baru (UID *pod* dicatat), `rollout status` (*timeout* 180 s), lalu *autoscaler* | `STABILIZE_WAIT` **90 s** (tetap seperti K1) | B-rumus: ≥ jendela `rate` 60 s + 1 *scrape* 15 s untuk H2p, H3, dan K1 (sejak v0.8 tidak ada konfigurasi yang membaca *metrics-server*; nilai K1 dipertahankan); sama untuk semua konfigurasi, jadi umur *pod* saat beban mulai seragam |
+| *Reset*: hapus *autoscaler* (`kubectl wait --for=delete`, *timeout* 60 s) dan *Deployment* lama, *pre-auth* login *auth* (urutan implementasi, fakta kind 2026-10-21: *pre-auth* membutuhkan *pod auth* yang hidup, jadi dijalankan ke *pod* lama tepat sebelum *Deployment* lama dihapus; *run* pertama sesi memakai *Deployment* B1 pemanasan; layanan lain ikut dihapus dari `sut`, DQ4; Part 21 §21.6 F8) | `RESET_WAIT` **120 s** (tetap seperti K1) | B-rumus: ≥ batas bawah turunan (di bawah); nilai K1 dipertahankan karena di atas batas itu (label diubah v0.7; tinjauan v0.6.1 §3 butir 16). Menjamin ≥ 120 s antara lonjakan bcrypt *pre-auth* (±28 s, Part 08) dan pemasangan *autoscaler* berbasis CPU (H2p), apa pun urutan *pre-auth* terhadap *Deployment* baru |
+| Pasang konfigurasi: *Deployment* baru (UID *pod* dicatat), `rollout status` (*timeout* 180 s), lalu *autoscaler* | `STABILIZE_WAIT` **120 s** (diputuskan pemilik 2026-10-21, opsi A Part 21 F19; K1: 90 s), bersama *relist prometheus-adapter* 15 s | B-rumus: ≥ jendela `rate` 60 s + 1 *scrape* 15 s untuk H2p, H3, dan K1 (sejak v0.8 tidak ada konfigurasi yang membaca *metrics-server*; nilai K1 dipertahankan); sama untuk semua konfigurasi, jadi umur *pod* saat beban mulai seragam. **Fakta kind 2026-10-21 yang bertentangan dengan turunan ini (Part 21 §21.6 F19): turunan belum memuat penyaring Ready H2p (60 s setelah Ready) dan *relist prometheus-adapter* (1 menit, bawaan *chart*); H2p baru `ScalingActive=True` 96–111 s setelah Ready, H3 ±45 s lebih lambat dari K1. Opsi (A) *relist* 15 s + 120 s, (B) DQ3 dibaca saat *onset*, (C) 150 s. **Diputuskan pemilik 2026-10-21: (A).** Turunan baru [B-rumus]: penyaring Ready 60 s + evaluasi aturan 15 s + *relist* 15 s + *sync* HPA 15 s = 105 s, dibulatkan ke kelipatan 15 s berikutnya = 120 s; *relist* 15 s ditambah `--metrics-max-age=1m` (2026-10-22, F23: tanpa itu jendela penemuan = 15 s = interval evaluasi aturan dan metrik bisa hilang terus) ; *relist* 15 s = interval *scrape* [B: dokumentasi *adapter* meminta *relist* tidak lebih kecil dari interval *scrape*]. Durasi *run* +30 s** |
 | Penundaan acak sebelum Job k6 (diputuskan pemilik 2026-10-19; tinjauan *red team* v0.5 N-1) | **U(0, 15) s per *run***, dengan *seed* tercatat; fase relatif terhadap siklus HPA dicatat sebagai kovariat | randomisasi memutus penyelarasan deterministik fase siklus HPA 15 s terhadap *onset* (objek HPA dibuat pada jarak tetap sebelum *onset*). Bukti K1: 91% kenaikan replika pertama jatuh dalam pita 3,5 s modulo 15 s (tinjauan *red team* v0.5 Lampiran A.8). Sejak v0.8 tidak ada konfigurasi yang membaca *metrics-server*. Rata-rata +7,5 s per *run* |
 | Job k6: pemanasan 120 s di dalam skenario 720 s | tetap | P20, Part 17 R33 |
 | Ambil dan verifikasi data mentah (md5, `gzip -t`) | tetap | integritas data K1 |
@@ -1243,7 +1255,12 @@ diuji adalah besarnya, terutama besar efek jenis sinyal yang tidak dapat ditebak
     *gradual* K1 mungkin tidak muncul di K2). Bentuk sebaran K2 dikonfirmasi kasar dengan pilot; pilihan uji di atas
     dibekukan di gerbang 5 dan hanya diubah sebelum kampanye bila data pilot menunjukkan bentuk yang jauh berbeda, dengan
     catatan bertanggal. Skrip cek (`sizecov.py`, beserta pengambil data K1-nya) belum ada di repositori; keduanya
-    dimasukkan di gerbang 3 sebagai bagian skrip analisis.
+    dimasukkan di gerbang 3 sebagai bagian skrip analisis. **Gerbang 3 (2026-10-21):** skripnya
+    `scripts/k2/k2_sim.py sizecov` dan `k1-proxy` (pengambil data K1 mereproduksi SD selisih 0,0238 / 0,0333 dan fraksi
+    buruk B2 *auth spike* 0,041). Diulang dengan 200.000 ulangan dan tiga *seed*: ukuran maksimum S *shipping spike*
+    0,0297–0,0300, jadi kriteria ≤ 0,03 terpenuhi dengan margin ≈ 0; S *shipping gradual* 0,033–0,034 (uji tanda tetap);
+    cakupan minimum 0,938. Keputusan tidak berubah; konfirmasi bentuk sebaran dengan pilot menjadi lebih penting (Part 21
+    §21.6 F11).
 - **Tingkat putusan komponen arah (diputuskan pemilik 2026-10-19; tinjauan *red team* v0.5 N-2; "tidak terbukti"
   dipisah di v0.7, tinjauan v0.6.1 C-2) [B-konv].** Untuk uji arah S *shipping* > 0 (pola utama dan sekunder):
   - **didukung (bermakna)**: uji lolos dan estimasi HL (atau median selisih bila uji tanda dipakai) ≥ δ_min;
@@ -1433,6 +1450,10 @@ diuji adalah besarnya, terutama besar efek jenis sinyal yang tidak dapat ditebak
 | 2026-10-19 | v0.7 | tindak lanjut tinjauan independen v0.6.1 dengan menyederhanakan (19.12): C-1 (D2 dihapus; uji konfirmatori hanya kontras dua konfigurasi; Hipotesis 2 = uji S > 0 + bacaan perbandingan; bagian *auth* Hipotesis 1 = estimasi; klaim randomisasi dibatasi; cek ukuran uji/cakupan dengan cadangan uji tanda); C-2 (b dari simulasi daya di gerbang 4, pilot 4 blok, b_max fakta pemilik P24, tingkat "tidak terbukti"); mayor M-1–M-8 dan minor m-1–m-13 dipilah menjadi aturan sekarang atau cek terjadwal (19.12.1–19.12.2); kriteria keluar ke gerbang 3 dibekukan (19.12.3); P8, P12, P15, P16, P18, P22, P23 diperbarui, P24–P25 ditambahkan | keputusan pemilik 2026-10-19: keluar dari putaran perencanaan; tidak ada *red team* sampai gerbang 6; sembilan keputusan baru (19.12.4) disetujui pemilik 2026-10-19 |
 | 2026-10-20 | v0.8 | 20 keputusan pemilik diterapkan (19.13): H1 dan H2 dihapus, lima konfigurasi B1, B2, H2p, H3, K1 (P26); Hipotesis 1 = efek jenis sinyal per jenis layanan dengan satu uji konfirmatori S *shipping* > 0 pada *spike* dan bacaan *auth* (P13, P14); Hipotesis 2 = bacaan S vs \|E\| per layanan, "mesin" = mekanisme integrasi metrik, dekomposisi dihapus (P18); hipotesis kalibrasi dihapus (P10); rancangan *shipping* tanpa aturan D1: W = 10 (HikariCP), cadangan W = 25 (Resilience4j), diterima lewat cek (c), syarat informativitas, dan kriteria K (P12; 19.3.5); platform GKE zonal, N2D dengan *minimum CPU platform* AMD Milan, us-central1, *node pool* boleh diturunkan ke 0 di antara tahap (P2, P27; 19.3.8); *node* 16 vCPU (`sut` n2d-standard-8 dengan aturan naik ke 16, `deps` n2d-standard-2 dengan *request carrier-mock* 100m, `infra` 1 *node*); b = max(10, b_perlu) dari SD selisih K1 setelah *ladder* (P23; 19.3.7); pilot 1 blok per strata (P25; 19.3.6); cek ukuran uji dan cakupan dijalankan dengan bentuk sebaran K1 → Wilcoxon untuk uji konfirmatori, uji tanda untuk uji sekunder *gradual* (19.4.8); satu keluarga uji tanpa Holm; model fluida tidak wajib; premis anggaran diganti "anggaran dan kalender terbatas" (P24); acuan pergeseran B2 berjalan (19.3.11); cek terjadwal dan kriteria gerbang 3 diperbarui (19.12.2–19.12.3). Kesalahan desain yang dicatat: usulan v0.6–v0.7 "CPU = H1 saja" untuk Hipotesis 1 mengubah 3–4 variabel sekaligus, mengulang kesalahan K1 (ditemukan pemilik 2026-10-20) | permintaan pemilik 2026-10-20: setiap keputusan dibahas dulu, lalu "terapkan semua rekomendasi" |
 | 2026-10-20 | v0.8.1 | inventaris sumber daya GCP dan kuota (19.3.8): klaster, empat *node pool*, disk *boot* bawaan dan PVC Prometheus 10 GiB, Artifact Registry, VM *runner* e2-small seperti `ecommerce-vm` K1; bawaan GKE yang harus diubah saat pembuatan klaster diverifikasi di dokumentasi (jumlah *node* bawaan, *Managed Service for Prometheus*, *auto-upgrade*, *release channel*, *logging/monitoring*); *bucket*, *load balancer*, IP statis, dan Cloud NAT tidak diperlukan (Cloud NAT bersyarat); *image node* `ubuntu_containerd` (P27); perkiraan waktu nyala (±95–200 jam *node*) dan biaya (±US$150–290, paling buruk ±US$390) dengan harga resmi us-central1 | permintaan pemilik 2026-10-20 |
+| 2026-10-21 | v0.8.2 (catatan gerbang 3) | fakta dari kind dan dokumentasi yang mengubah teks implementasi, bukan aturan, hipotesis, atau keluaran (19.12.3 B; rincian Part 21 §21.6): penyaring Ready H2p ditambah `time() − kube_pod_status_ready_time ≥ 60` (19.3.1; cek 4); urutan *pre-auth* ke *pod* lama sebelum *Deployment* lama dihapus dan layanan lain keluar dari `sut` (19.3.10); label *pool* `k2-pool` karena *pool* bawaan GKE tidak dapat dinamai, dan *auto-repair node* bawaan aktif dicatat BB untuk gerbang 1 (19.3.8); b_perlu pada r = 3,0 dihitung ulang 11, bukan 12 (19.3.7 tabel, derau Monte Carlo); cek ukuran uji diulang dengan 200.000 ulangan, margin ≈ 0, keputusan tetap (19.4.8). **Diputuskan 2026-10-22 (pemilik mendelegasikan pilihan yang direkomendasikan; Part 21 F4, F7, F13, F20):** *auto-repair node*
+GKE dimatikan (19.3.8); ScaledObject K1 memuat `ignoreNullValues: "false"` sehingga penghitung buta memberi galat, bukan 0, sama
+dengan jalur *adapter* (bawaan KEDA `true`); *auth-db* tetap `emptyDir` (inventaris tidak berubah); definisi λ_runtuh tidak
+diubah. **Diputuskan pemilik 2026-10-21 (F19 opsi A):** turunan `STABILIZE_WAIT` 90 s tidak cukup untuk jalur *adapter* (penyaring Ready + *relist* 1 menit; H2p gagal DQ3 di kind), jadi `STABILIZE_WAIT` 90 → 120 s dan *relist prometheus-adapter* 1 menit (bawaan *chart*) → 15 s (19.3.10). Angka kind hanya indikatif | gerbang 3 di kind |
 | 2026-10-21 | v0.8.2 | penyesuaian ke batas anggaran tetap (fakta pemilik 2026-10-21; angka di catatan privat): VM *runner* e2-micro dengan disk pd-standard (*free tier*; memori sama dengan VM *runner* K1); tabel biaya dengan *free tier* GKE dan e2-micro (±US$80–160, paling buruk ±US$260); cek kuota setelah akun dibuat (19.3.8, cek 20); b = min(max(10, b_perlu), b_max) dengan b_max dari kalender dan anggaran (19.3.7, P23, P24); syarat persetujuan *provisioning* dihapus (P2, P24, 19.6) | permintaan pemilik 2026-10-21 |
 
 ## 19.11 Tindak lanjut tinjauan *red team* atas v0.5 (2026-10-19)

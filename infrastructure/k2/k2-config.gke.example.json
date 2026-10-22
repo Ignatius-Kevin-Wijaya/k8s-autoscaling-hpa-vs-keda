@@ -1,0 +1,34 @@
+{
+ "_comment": [
+  "Kampanye 2 (K2) session config for GKE (copy to <results>/k2-config.json). Same keys as the kind session",
+  "(experiment-results-k2-kind/k2-config.json). Every null is filled from the GKE ladder by the frozen rules",
+  "(Part 19 §19.3.1, §19.3.3, §19.3.5, §19.3.7) and dated in Part 21; nothing here is decided by this file.",
+  "dq4_allowed_daemonsets: [BD] the final list of GKE system DaemonSets / static pods on `sut` is recorded in gate 1",
+  "(Part 19 §19.3.11 DQ4); the names below are the usual GKE Standard ones and must be checked against the cluster."
+ ],
+ "data_label": "",
+ "platform": "gke",
+ "slo_ms": 1000,
+ "f": 0.8,
+ "r": null,
+ "request_timeout": "5s",
+ "vu_factor": 1.5,
+ "num_test_users": 120,
+ "max_replicas": 100,
+ "cpu_request": "250m",
+ "cpu_limit": "500m",
+ "carrier_delay_scale": null,
+ "k6_resources": {"requests": {"cpu": "1000m", "memory": "1Gi"}, "limits": {"cpu": "2000m", "memory": "4Gi"}},
+ "waits": {"reset_s": 120, "stabilize_s": 120, "export_s": 30, "random_delay_max_s": 15, "watch_interval_s": 5},
+ "dq4_allowed_daemonsets": ["kube-proxy-", "fluentbit-gke-", "gke-metrics-agent-", "pdcsi-node-", "netd-",
+                            "anetd-", "ip-masq-agent-", "prometheus-prometheus-node-exporter-"],
+ "b2_sd_k1": {"auth-service": {"spike": 0.00357, "gradual": 0.00231},
+              "shipping-rate-service": {"spike": 0.00152, "gradual": 0.00076}},
+ "testable": {"H1": null, "H2": null},
+ "services": {
+  "auth-service": {"c_slo": null, "l_star": null, "t_cpu_m": null, "base_rate": null, "peak_rate": null,
+                   "max_inflight": null, "b2_replicas": null},
+  "shipping-rate-service": {"c_slo": null, "l_star": null, "t_cpu_m": null, "base_rate": null, "peak_rate": null,
+                            "max_inflight": null, "bulkhead_slots": 10, "b2_replicas": null}
+ }
+}

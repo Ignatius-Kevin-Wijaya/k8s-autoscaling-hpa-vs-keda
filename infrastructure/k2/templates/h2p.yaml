@@ -1,0 +1,27 @@
+# Kampanye 2 (K2) — H2p: HPA on CPU per pod via Prometheus + prometheus-adapter (Part 19 §19.3.1).
+# Metric type Pods, the same path, window, series shape and trigger point as H3; only the signal
+# differs (CPU instead of request rate). Target T_CPU = CPU(1.1 x L*) / 1.1 in millicores
+# (calibrated at the trigger point from the ladder). No `behavior` block and no `tolerance`: HPA
+# defaults for every configuration (check 6). maxReplicas M = 100 (§19.3.2).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ${SERVICE}-h2p
+  namespace: ecommerce
+  labels:
+    k2-config: h2p
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ${SERVICE}
+  minReplicas: 1
+  maxReplicas: ${MAX_REPLICAS}
+  metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: k2_cpu_usage_cores_ready
+        target:
+          type: AverageValue
+          averageValue: "${T_CPU_M}m"

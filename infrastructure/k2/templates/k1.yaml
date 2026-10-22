@@ -1,0 +1,29 @@
+# Kampanye 2 (K2) — K1: KEDA ScaledObject with a Prometheus trigger (Part 19 §19.3.4, §19.3.5 e/e').
+# The query sums the SAME recording-rule series H3 reads per pod; threshold L* with metricType
+# AverageValue, so the HPA KEDA creates computes ceil(total / L*) (External per-pod function).
+# useCachedMetrics written out (KEDA default false); pollingInterval and cooldownPeriod are left at
+# the KEDA defaults because they only act on 0 <-> 1 and minReplicaCount is 1. No
+# advanced.horizontalPodAutoscalerConfig: the generated HPA has no `behavior` (check 6). M = 100.
+# ignoreNullValues "false" (KEDA default "true"): when the arrival series is empty (blind counter) KEDA
+# returns an error instead of 0, as the adapter path does for H3 (Part 21 F20; decision 2026-10-22).
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: ${SERVICE}-k1
+  namespace: ecommerce
+  labels:
+    k2-config: k1
+spec:
+  scaleTargetRef:
+    name: ${SERVICE}
+  minReplicaCount: 1
+  maxReplicaCount: ${MAX_REPLICAS}
+  triggers:
+    - type: prometheus
+      metricType: AverageValue
+      useCachedMetrics: false
+      metadata:
+        serverAddress: http://prometheus-server.monitoring.svc.cluster.local
+        query: sum(k2:http_requests_arrived:rate1m{namespace="ecommerce", job="${SERVICE}"})
+        threshold: "${L_STAR}"
+        ignoreNullValues: "false"

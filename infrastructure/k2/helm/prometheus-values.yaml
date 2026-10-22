@@ -1,0 +1,195 @@
+# Kampanye 2 (K2) — prometheus-community/prometheus chart values (version in infrastructure/k2/versions.env).
+# Same values on kind and GKE; scripts/k2/install-stack.sh passes the image tag from versions.env.
+#
+# What is fixed here and why (Part 19):
+#   - scrape and rule evaluation every 15 s, as in K1 (monitoring/prometheus.yaml); retention 2 d / 8 GB
+#     and a 10 GiB PVC as in K1 (§19.3.8 inventory)
+#   - only the jobs the K2 analysis and autoscalers use; every chart default job is disabled
+#   - the three autoscaling signals are recording rules in ONE group with ONE interval, so H2p, H3 and
+#     K1 read series of the same age (§19.3.4 "Bentuk deret sama")
+#   - kube-state-metrics (Ready filter for H2p, restarts for DQ5) and node-exporter (CPU steal
+#     covariate, CPU model per node) run with Prometheus; no Alertmanager, Pushgateway, Loki, promtail
+server:
+  global:
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    evaluation_interval: 15s
+  retention: 2d
+  retentionSize: 8GB
+  persistentVolume:
+    enabled: true
+    size: 10Gi
+  nodeSelector:
+    k2-pool: infra
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+alertmanager:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+
+kube-state-metrics:
+  nodeSelector:
+    k2-pool: infra
+
+prometheus-node-exporter:
+  # On every node, including the tainted pools: node-exporter is one of the DaemonSets DQ4 allows.
+  tolerations:
+    - operator: Exists
+  extraArgs:
+    - --collector.cpu.info   # node_cpu_info{model_name,core,cpu}: CPU model and threads per core per node
+
+scrapeConfigs:
+  prometheus:
+    enabled: true
+  kubernetes-api-servers:
+    enabled: false
+  kubernetes-nodes:
+    enabled: false
+  kubernetes-nodes-cadvisor:
+    enabled: false
+  kubernetes-service-endpoints:
+    enabled: false
+  kubernetes-service-endpoints-slow:
+    enabled: false
+  prometheus-pushgateway:
+    enabled: false
+  kubernetes-services:
+    enabled: false
+  kubernetes-pods:
+    enabled: false
+  kubernetes-pods-slow:
+    enabled: false
+
+  # Container CPU/memory/throttling from each kubelet's cAdvisor endpoint. Same endpoint as K1's job of
+  # this name, but scraped directly (the chart's kubernetes-nodes-cadvisor form): the chart's ClusterRole
+  # grants nodes/metrics, not the nodes/proxy K1's API-server-proxy path needed (403 in kind, 2026-10-21).
+  kubernetes-cadvisor:
+    scheme: https
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+      insecure_skip_verify: true
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    metrics_path: /metrics/cadvisor
+    kubernetes_sd_configs:
+      - role: node
+    relabel_configs:
+      - action: labelmap
+        regex: __meta_kubernetes_node_label_(.+)
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: node
+    metric_relabel_configs:
+      # Only the series the exports and the H2p rule read (keeps the TSDB small on the 4-vCPU infra node).
+      - source_labels: [__name__]
+        action: keep
+        regex: container_cpu_usage_seconds_total|container_cpu_cfs_periods_total|container_cpu_cfs_throttled_periods_total|container_cpu_cfs_throttled_seconds_total|container_memory_working_set_bytes|container_spec_cpu_quota|container_spec_cpu_period
+
+  kube-state-metrics:
+    static_configs:
+      - targets:
+          - prometheus-kube-state-metrics.monitoring.svc.cluster.local:8080
+
+  node-exporter:
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces:
+          names: [monitoring]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name]
+        action: keep
+        regex: prometheus-node-exporter
+      - source_labels: [__meta_kubernetes_pod_ip]
+        target_label: __address__
+        replacement: $1:9100
+      - source_labels: [__meta_kubernetes_pod_node_name]
+        target_label: node
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        action: keep
+        regex: node_cpu_seconds_total|node_cpu_info|node_memory_MemAvailable_bytes|node_memory_MemTotal_bytes|node_load1|node_uname_info
+
+  # The services under test and carrier-mock, one target per pod (K1 job, plus the node label).
+  ecommerce-services:
+    metrics_path: /metrics
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces:
+          names: [ecommerce]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        action: keep
+        regex: (auth-service|shipping-rate-service|carrier-mock-service)
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        target_label: job
+      - source_labels: [__meta_kubernetes_pod_ip, __meta_kubernetes_pod_container_port_number]
+        action: replace
+        regex: (.+);(.+)
+        replacement: $1:$2
+        target_label: __address__
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: namespace
+      - source_labels: [__meta_kubernetes_pod_node_name]
+        target_label: node
+
+serverFiles:
+  recording_rules.yml:
+    groups:
+      # The autoscaling signals. H3 (adapter, per pod) and K1 (KEDA, sum over pods) read
+      # k2:http_requests_arrived:rate1m; H2p (adapter, per pod) reads k2:container_cpu_usage_cores:rate1m_ready.
+      - name: k2-autoscaling-signals
+        interval: 15s
+        rules:
+          # Arrival rate per pod = served + shed (P3), load handlers only (§19.3.4): /metrics and the
+          # probes are excluded; shed requests never include them (admission control exempts them).
+          # `or` keeps both vectors because their label sets differ (the served one has handler/method/status).
+          - record: k2:http_requests_arrived:rate1m
+            expr: >-
+              sum by (namespace, job, pod) (
+                rate(http_requests_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service", handler!~"/metrics|/ready|/health.*"}[1m])
+                or
+                rate(http_requests_shed_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service"}[1m])
+              )
+          # CPU (cores) per pod of the service container only, for pods Ready during the whole 1 m rate
+          # window (§19.3.1). min_over_time is the filter written in Part 19; the ready_time term adds
+          # "Ready for >= 60 s", which min_over_time alone misses while the KSM series is younger than
+          # 60 s (found in kind on 2026-10-21; Part 21 §21.6).
+          - record: k2:container_cpu_usage_cores:rate1m_ready
+            expr: >-
+              sum by (namespace, pod) (
+                rate(container_cpu_usage_seconds_total{namespace="ecommerce", container=~"auth-service|shipping-rate-service"}[1m])
+              )
+              and on (namespace, pod) (min_over_time(kube_pod_status_ready{namespace="ecommerce", condition="true"}[1m]) == 1)
+              and on (namespace, pod) ((time() - kube_pod_status_ready_time{namespace="ecommerce"}) >= 60)
+      # Descriptive series for the checks and exports; no autoscaler reads them.
+      - name: k2-diagnostics
+        interval: 15s
+        rules:
+          - record: k2:container_cpu_usage_cores:rate1m
+            expr: >-
+              sum by (namespace, pod) (
+                rate(container_cpu_usage_seconds_total{namespace="ecommerce", container=~"auth-service|shipping-rate-service"}[1m])
+              )
+          - record: k2:container_cpu_usage_cores:rate1m_ready_minonly
+            expr: >-
+              sum by (namespace, pod) (
+                rate(container_cpu_usage_seconds_total{namespace="ecommerce", container=~"auth-service|shipping-rate-service"}[1m])
+              )
+              and on (namespace, pod) (min_over_time(kube_pod_status_ready{namespace="ecommerce", condition="true"}[1m]) == 1)
+          - record: k2:http_requests_served:rate1m
+            expr: >-
+              sum by (namespace, job, pod) (
+                rate(http_requests_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service", handler!~"/metrics|/ready|/health.*"}[1m])
+              )
+          - record: k2:http_requests_shed:rate1m
+            expr: >-
+              sum by (namespace, job, pod) (
+                rate(http_requests_shed_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service"}[1m])
+              )
