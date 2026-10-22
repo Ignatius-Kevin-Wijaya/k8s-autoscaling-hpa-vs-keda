@@ -1,4 +1,4 @@
-"""Negative tests for DQ1-DQ7 (Part 19 §19.3.11): a clean synthetic run passes, each injected defect fails
+"""Negative tests for DQ1-DQ9 (Part 19 §19.3.11): a clean synthetic run passes, each injected defect fails
 exactly its own rule. Synthetic run directories mimic what scripts/k2/k2_runner.py writes."""
 
 import copy
@@ -53,6 +53,7 @@ def make_run(tmp: Path, mutate=None):
         "hpa": lambda t: _hpa(desired=1 if t < T0 + 125 else 3),
         "sut_extra": [], "arrival": lambda pod, t: 10.0,
         "infra_after_restart": False, "infra_after_new": False,
+        "server_end": "v1.35.8", "events": [],
     }
     if mutate:
         mutate(state)
@@ -74,8 +75,12 @@ def make_run(tmp: Path, mutate=None):
     md5 = hashlib.md5(data).hexdigest()
     (tmp / "k6-output.log").write_text(f"SCENARIO_START name=openloop_spike start_ms={int(T0 * 1000)}\n")
     meta = {"run": RUN, "raw": {"raw_ok": not state["corrupt"], "remote_md5": md5, "local_md5": md5,
-                                "k6_exit_code": state["exit_code"]}}
+                                "k6_exit_code": state["exit_code"]},
+            "versions_start": {"server": "v1.35.8", "kubelets": ["v1.35.8"]}}
     (tmp / "metadata.json").write_text(json.dumps(meta))
+    (tmp / "versions.json").write_text(json.dumps({"kubernetes": {"serverVersion": {"gitVersion": state["server_end"]}},
+                                                   "nodes": [{"kubelet": "v1.35.8"}]}))
+    (tmp / "k8s-events.json").write_text(json.dumps(state["events"]))
     with open(tmp / "pod-timeline.jsonl", "w") as fp, open(tmp / "hpa-timeline.jsonl", "w") as fh, \
             open(tmp / "sut-pods.jsonl", "w") as fs:
         for k in range(0, 720, 5):
@@ -197,11 +202,43 @@ def test_outcome_counts_failed_and_slow():
     assert o["sent"] == 4200 and abs(o["fraction_bad"] - 0.2) < 1e-9 and abs(o["fraction_failed"] - 0.1) < 1e-9
 
 
+def test_dq8_version_changed_during_run():
+    failed, out = _failed(lambda st: st.update(server_end="v1.35.9"))
+    assert failed == ["DQ8"], failed
+
+
+def test_dq9_image_pulled_during_run():
+    ev = [{"t": T0 + 200, "reason": "Pulling", "object": "Pod/shipping-rate-service-abc-x1"}]
+    failed, _ = _failed(lambda st: st.update(events=ev))
+    assert failed == ["DQ9"], failed
+    # A pull by another app's pod does not fail the run.
+    other = [{"t": T0 + 200, "reason": "Pulling", "object": "Pod/k6-k2-job-x"}]
+    assert _failed(lambda st: st.update(events=other))[0] == []
+
+
 def test_session_stop_rules():
     with tempfile.TemporaryDirectory() as d:
         res = Path(d)
         state = {"done": {"a": {"failed": ["DQ5"], "t": 1}, "b": {"failed": ["DQ5"], "t": 2}}}
         run = dict(RUN, run_id="b")
-        assert "two consecutive" in k2_dq.session_stop(res, {}, state, run, {"failed": ["DQ5"]}, CFG)
-        assert "DQ7" in k2_dq.session_stop(res, {}, {"done": {}}, run, {"failed": ["DQ7"]}, CFG)
+        stop = k2_dq.session_stop(res, {}, state, run, {"failed": ["DQ5"]}, CFG)
+        assert "two consecutive" in stop["reason"] and stop["scope"] == "now"
+        stop = k2_dq.session_stop(res, {}, {"done": {}}, run, {"failed": ["DQ7"]}, CFG)
+        assert "DQ7" in stop["reason"] and stop["scope"] == "now"
         assert k2_dq.session_stop(res, {}, {"done": {"b": {"failed": [], "t": 1}}}, run, {"failed": []}, CFG) is None
+
+
+def test_b2_drift_is_a_flag_with_pre_campaign_sigma():
+    with tempfile.TemporaryDirectory() as d:
+        res = Path(d)
+        run = dict(RUN, run_id="s1-b05-p2-ship-b2-spike", config="b2")
+        cfg = dict(CFG, b2_sd_k1={"shipping-rate-service": {"spike": 0.001}},
+                   b2_pre_campaign={"shipping-rate-service": {"spike": [0.02, 0.03, 0.025]}})
+        # Pre-campaign SD 0.005 x upper factor (nu = 2: 2.12) -> 3 sigma ~ 0.032: 0.05 is no flag.
+        assert k2_dq.b2_drift(res, {"done": {}}, run, 0.05, cfg) is None
+        msg = k2_dq.b2_drift(res, {"done": {}}, run, 0.09, cfg)
+        assert msg and "flag" in msg
+        # Through session_stop the drift is a flag, never a stop.
+        stop = k2_dq.session_stop(res, {}, {"done": {}}, run, {"failed": [], "outcome": {"fraction_bad": 0.09}}, cfg)
+        assert stop["scope"] == "flag"
+        assert abs(k2_dq.sd_upper80([0.0, 1.0, 2.0, 3.0, 4.0]) - 1.5811 * 1.557) < 0.01

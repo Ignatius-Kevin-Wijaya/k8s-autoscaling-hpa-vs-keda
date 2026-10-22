@@ -4,7 +4,10 @@
   "(experiment-results-k2-kind/k2-config.json). Every null is filled from the GKE ladder by the frozen rules",
   "(Part 19 §19.3.1, §19.3.3, §19.3.5, §19.3.7) and dated in Part 21; nothing here is decided by this file.",
   "dq4_allowed_daemonsets: [BD] the final list of GKE system DaemonSets / static pods on `sut` is recorded in gate 1",
-  "(Part 19 §19.3.11 DQ4); the names below are the usual GKE Standard ones and must be checked against the cluster."
+  "(Part 19 §19.3.11 DQ4); the names below are the usual GKE Standard ones and must be checked against the cluster.",
+  "v0.8.3 (2026-10-22): executor_threads = Python default at the base sut size n2d-standard-8 (min(32, 8 + 4)) [B-konv];",
+  "pod_ready_s from the ladder/pilot (replay input); b2_pre_campaign = B2 fraction bad at N final from the ladder",
+  "transients (M-5 sigma); auth_reading_pattern is set from the pilot by `k2_analysis.py pilot-rules` (K-1 e)."
  ],
  "data_label": "",
  "platform": "gke",
@@ -25,9 +28,13 @@
  "b2_sd_k1": {"auth-service": {"spike": 0.00357, "gradual": 0.00231},
               "shipping-rate-service": {"spike": 0.00152, "gradual": 0.00076}},
  "testable": {"H1": null, "H2": null},
+ "auth_reading_pattern": null,
+ "pod_ready_s": null,
+ "replay_samples": 400,
+ "b2_pre_campaign": {"auth-service": {"spike": []}, "shipping-rate-service": {"spike": []}},
  "services": {
   "auth-service": {"c_slo": null, "l_star": null, "t_cpu_m": null, "base_rate": null, "peak_rate": null,
-                   "max_inflight": null, "b2_replicas": null},
+                   "max_inflight": null, "b2_replicas": null, "executor_threads": 12},
   "shipping-rate-service": {"c_slo": null, "l_star": null, "t_cpu_m": null, "base_rate": null, "peak_rate": null,
                             "max_inflight": null, "bulkhead_slots": 10, "b2_replicas": null}
  }

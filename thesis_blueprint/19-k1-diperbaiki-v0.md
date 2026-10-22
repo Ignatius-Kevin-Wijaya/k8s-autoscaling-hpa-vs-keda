@@ -1,4 +1,4 @@
-# Thesis Blueprint — Part 19: Eksperimen 2 "K1 diperbaiki" — Usulan v0.8.2
+# Thesis Blueprint — Part 19: Eksperimen 2 "K1 diperbaiki" — Usulan v0.8.3
 
 > Ditulis 2026-10-18 atas usulan pemilik: mengulang Kampanye 1 (K1) dengan perubahan sesedikit mungkin, sebagai
 > alternatif yang lebih ringan dari Kampanye 2-ringan (Part 17). **v0.1** menerapkan temuan tinjauan *red team* atas Part 17
@@ -23,8 +23,14 @@
 > (2026-10-20) mencatat inventaris sumber daya GCP, kuota, bawaan GKE yang diverifikasi, *image node*
 > `ubuntu_containerd`, serta perkiraan waktu nyala dan biaya dengan harga resmi (19.3.8). **v0.8.2** (2026-10-21)
 > menyesuaikan dengan batas anggaran tetap: VM *runner* e2-micro, tabel biaya dengan *free tier*, cek kuota setelah akun
-> dibuat (19.3.8), dan b_max dari kalender dan anggaran (19.3.7). **Status: usulan v0.8.2 — belum dibekukan, belum ada
-> *run*, belum ada biaya.** Protokol eksperimen (`~/.claude/CLAUDE.md`) berlaku penuh;
+> dibuat (19.3.8), dan b_max dari kalender dan anggaran (19.3.7). **v0.8.3** (2026-10-22) menindaklanjuti tinjauan
+> independen atas v0.8.2 dan hasil gerbang 3 di kind (skor 6/10;
+> [19-review-redteam-k1-diperbaiki-v0.8.2-gerbang3.md](19-review-redteam-k1-diperbaiki-v0.8.2-gerbang3.md)). Isinya:
+> langkah transien dan λ_runtuh yang memuat keruntuhan *goodput*; aturan "3 ulangan" dan K final yang ditegakkan kode;
+> syarat informativitas dari emulasi HPA; S dibaca bersama S_R; bacaan Hipotesis 2 berbasis besaran; aturan henti dan
+> blok terputus; pengecualian pemeliharaan GKE; dan butir minor. Pemetaannya di 19.14. Keputusan yang membuka ulang aturan
+> diambil pemilik 2026-10-22 dengan opsi yang direkomendasikan. **Status: usulan v0.8.3 — belum dibekukan, belum ada
+> *run cloud*, belum ada biaya.** Protokol eksperimen (`~/.claude/CLAUDE.md`) berlaku penuh;
 > catatan gerbang di 19.1. Varian mana yang dipakai (Part 17 atau bagian ini) adalah keputusan pembimbing dan pemilik.
 > **Anggaran dan jendela kalender terbatas** (fakta pemilik, 2026-10-20; diperbarui 2026-10-21): kampanye selesai sebelum
 > akhir 2026, dan biaya *cloud* dibatasi satu anggaran tetap (angkanya di catatan privat pemilik), sehingga b_max juga
@@ -102,7 +108,7 @@ Tinjauan *red team* awal atas Part 17 (2026-10-18) dipetakan ke 19.8; itu bukan 
 Part 19 v0.5 (2026-10-19, skor 6/10; [19-review-redteam-k1-diperbaiki-v0.5.md](19-review-redteam-k1-diperbaiki-v0.5.md))
 dipetakan ke 19.11; itu juga bukan gerbang 6. Tinjauan independen atas v0.6.1 (2026-10-19, skor 6/10;
 [19-review-redteam-k1-diperbaiki-v0.6.1.md](19-review-redteam-k1-diperbaiki-v0.6.1.md)) dipetakan ke 19.12; itu juga bukan
-gerbang 6. **Keputusan pemilik 2026-10-19: tidak ada tinjauan *red team* lagi sebelum gerbang 6**; gerbang 6 dijalankan
+gerbang 6. **Keputusan pemilik 2026-10-19: tidak ada tinjauan *red team* lagi sebelum gerbang 6** (diubah pemilik 2026-10-22: satu tinjauan independen atas v0.8.2 dan hasil gerbang 3 di kind, juga bukan gerbang 6); gerbang 6 dijalankan
 atas rencana yang sudah dibekukan, bersama data pilot. Kriteria keluar dari perencanaan ke gerbang 3: 19.12.3. Deviasi dari
 protokol: **satu, dicatat 2026-10-20 (keputusan pemilik, 19.13 butir 13):** langkah gerbang 4 "estimasi varians lalu pilih
 jumlah repetisi lewat simulasi daya" dipenuhi dengan varians K1 sebagai pilot eksternal, dihitung sebelum pilot K2, karena
@@ -190,7 +196,11 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
   pada pemicu pertama; target HPA hanya satu angka, jadi tidak dapat dibuat bergantung N), g(N) = CPU per *pod*(N) / CPU
   per *pod*(1) pada L\* dilaporkan, dan klaim ditulis "pemicu setara pada langkah pertama; pada langkah berikutnya CPU
   memicu g(N) × lebih awal". Ini sifat sinyal CPU ketika *pod* berbagi *node*, jadi dilaporkan sebagai bagian paket "jenis
-  sinyal" (19.4.6). Alternatif yang ditolak: kalibrasi pada N puncak (ketidaksetaraan pindah ke langkah pertama, yang
+  sinyal" (19.4.6). **v0.8.3 (2026-10-22; tinjauan v0.8.2 K-2 b) [DEC]:** dalam kasus ini g(N) masuk ringkasan hasil
+  (tabel putusan BAB 4), bukan hanya catatan, dan klaim S ditulis "efek jenis sinyal, termasuk efek g(N)". Alasannya, di
+  kind S ditentukan oleh H2p yang naik ke 6 *pod* karena CPU per permintaan 1,25–1,9 × kurva *ladder* saat banyak *pod*
+  [F, data kind; indikatif]. g(N) dan rasio pemicu per N dihitung `k2_analysis.py calibrate` dari *ladder* N *pod* pada
+  K final. Alternatif yang ditolak: kalibrasi pada N puncak (ketidaksetaraan pindah ke langkah pertama, yang
   paling menentukan hasil *spike*); dibiarkan sebagai batasan (mengulang kesalahan K1 "pemicu tidak setara").
 - **Yang tidak ikut disamakan:** lihat 19.4.6 (yang diubah setiap langkah rantai).
 - **Nilai: f = 0,8 (diputuskan pemilik, 2026-10-18) [B-konv].**
@@ -284,8 +294,17 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
     2,1 × C, sehingga intensitas relatif beban berbeda antar-layanan: perancu tersembunyi bagi Hipotesis 1.
     - **Aturan (diputuskan pemilik 2026-10-18, P5) [B-rumus]:** r = min atas kedua layanan dari 0,8 × λ_runtuh / C_SLO,
       dibulatkan ke bawah ke 0,1; bila r / f berada dalam ±5% dari bilangan bulat, r digeser turun 0,1 sampai tidak lagi
-      (agar ⌈r / f⌉ tidak duduk di batas pembulatan; tinjauan v0 F3). λ_runtuh = laju terendah pada satu *pod* yang membuat
-      penghitung, *scrape*, atau *probe* buta (MC5, Part 17 R79). Dipilih hanya dari batas runtuh dan kapasitas, bukan dari
+      (agar ⌈r / f⌉ tidak duduk di batas pembulatan; tinjauan v0 F3). **λ_runtuh (diubah v0.8.3, 2026-10-22; tinjauan v0.8.2
+      K-1 b; membuka ulang keputusan F13 dengan bukti mekanisme baru) [B-rumus]** = laju terendah dari tiga batas, semuanya
+      diukur pada K final: (i) laju yang membuat penghitung, *scrape*, atau *probe* satu *pod* buta (MC5, Part 17 R79);
+      (ii) laju *ladder* terendah di atas C_SLO yang *goodput*-nya < C_SLO pada salah satu ulangan (kriteria terima K di
+      bawah); (iii) λp kandidat yang gagal pada langkah transien B1 (di bawah). Alasan: di kind *auth* runtuh metastabil
+      tanpa buta: pada K = 22 *goodput* 150 req/s hanya 1,08 req/s (99,3% gagal), "buta" baru di 200 req/s; antreannya ada
+      di *backlog* TCP uvicorn (bawaan 2048 [F, dokumentasi uvicorn]) yang tidak terlihat oleh K, dan setelah *timeout* klien
+      *pod* tetap memproses permintaan basi (Bronson dkk., HotOS 2021) [F, data kind; Part 21 F13]. Akibat yang ditulis di
+      muka: r dan δ_min dapat turun, b_perlu naik (r = 1,9 → b_perlu 19 [H, `k2_sim.py power`]). **Sensor (m-6) [B-rumus]:**
+      bila tidak ada batas yang tercapai, puncak *grid* hanya boleh dipakai sebagai batas bawah λ_runtuh setelah *grid*
+      mencapai 6 × C_SLO (19.3.5 d); bila belum, *grid* dinaikkan dan r tidak dihitung (`calibrate` menolaknya). Dipilih hanya dari batas runtuh dan kapasitas, bukan dari
       efek yang tampak di pilot (M-8). N untuk B2 dan M harus muat di klaster (ukuran *node* mengikuti 19.3.2).
     - **Dari mana:** batas aman terukur, yaitu 80% dari laju runtuh satu *pod* pada layanan yang paling rentan. **Faktor
       0,8 = DEC (label diubah v0.7; tinjauan v0.6.1 M-7):** pergeseran lutut kapasitas *auth* antar-kalibrasi K1 (10 → 8
@@ -305,6 +324,21 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
       informatif pada keputusan pertama". Keputusan ini jatuh sebelum pilot, jadi pemilik dapat merancang ulang dengan dasar
       tersendiri sebelum ada biaya pilot. Syarat ini perlu, bukan cukup: keputusan sesudah langkah pertama juga dapat
       berbeda.
+    - **Syarat informativitas diganti emulasi HPA (v0.8.3, 2026-10-22; tinjauan v0.8.2 M-1) [B-rumus: algoritma HPA;
+      ambang DEC].** Rumus di atas mengandaikan keputusan pertama melihat nilai puncak. Kedua sinyal adalah `rate(...[1m])`,
+      jadi setelah *onset* nilainya naik ±60 s, dan HPA bertindak pada evaluasi pertama setelah rasio > 1,1; untuk H3 rasio
+      itu berada di (1,1; 1,63] pada r = 1,9, jadi kedua sinyal meminta 2 *pod* lebih dulu [H]. Di kind syarat statis
+      "lolos" (3 vs 2) padahal H2p mencapai 3 *pod* lebih dulu daripada H3 [F]. Penggantinya `scripts/k2/k2_replay.py`:
+      lintasan replika H2p dan H3 0–120 s setelah *onset* diemulasikan dengan algoritma HPA (`calcPlainMetricReplicas`:
+      toleransi 0,1, *pod* tanpa metrik = 0 saat *scale-up*, *pod Pending* diabaikan, batas *scale-up* max(2 × replika, 4)
+      tanpa blok `behavior`) dan jalur metrik (*scrape* 15 s, jendela 1 menit, *recording rule* 15 s, *relist* 15 s,
+      penyaring Ready ≥ 60 s untuk H2p); fase keempatnya diacak U(0, 15) s. Masukannya: kurva CPU satu *pod* pada K final,
+      waktu *pod* siap, dan, untuk *pod* pertama, deret terukur dari langkah transien B1 pada λp. **Informatif** bila kedua
+      lintasan berbeda ≥ 1 *pod* selama ≥ 15 s pada ≥ 50% kombinasi fase [DEC: 15 s = satu periode HPA; mayoritas fase].
+      Validasi di kind (2026-10-22): dengan deret satu *pod* terukur, emulasi memberi H2p 1 → 2 → 3 berjarak 15 s dan
+      langkah kedua H3 30–60 s kemudian, sama dengan lintasan nyata (H2p +41/+56 s, H3 +53/+83 s setelah *onset*) [F/H;
+      Part 21 F28]. Syarat statis tetap dilaporkan, tetapi tidak memutuskan. Akibat bila gagal: sama seperti di atas.
+      **CPU₁(λp)** diinterpolasi pada kurva *ladder* K final (M-1 b), bukan diambil dari langkah terdekat.
     - **Ilustrasi dari *ladder* K1 (bukan angka final) [F]:** *auth* C_SLO 6 req/s, belum runtuh pada 30 req/s (±10 req/s
       dilayani, 60% ditolak), jadi r maks ≥ 4,0; *shipping* K1 C_SLO 50 req/s, runtuh di 105–140 req/s (*ladder* ke-1
       runtuh di 105, *ladder* ke-2 tidak), jadi 0,8 × λ_runtuh / C_SLO ≤ ±1,7 untuk layanan K1 itu. **r praktis ditentukan
@@ -375,6 +409,25 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
     kriteria terima di atas gagal. Sensitivitas: K menentukan CPU *pod* saat kewalahan
     dan c_tolak (tinjauan *red team* Part 14 F5), jadi c_tolak dan CPU diukur pada K dan 1,5 × K di langkah kelebihan beban
     *ladder* (deskriptif, tanpa *run* kampanye).
+  - **Langkah transien (v0.8.3, 2026-10-22; tinjauan v0.8.2 K-1 a, d) [B-rumus; ambang DEC].** Kriteria terima K di atas
+    diuji pada langkah yang dimulai dari jeda, padahal setiap *run* dimulai dari λ0 dengan riwayat beban. Karena itu setiap
+    sesi *ladder* memuat dua *run* berbentuk *spike* (`k2_runner.py transient`, bentuk 19.3.10) pada λp kandidat: **B1**
+    (satu *pod*) lolos bila *goodput* setelah 60 s dari akhir kenaikan (k6 t 190–540 s) ≥ C_SLO; gagal → λp kandidat menjadi
+    batas (iii) λ_runtuh, r dihitung ulang, dan transien diulang pada λp baru, paling banyak dua kali [DEC]; **B2** (N
+    *pod*) lolos bila fraksi buruknya ≤ lantai + δ_min, dengan lantai = fraksi buruk N *pod* yang sama pada langkah tunak
+    λp di *ladder* N *pod*; gagal → N + 1 sebelum pembekuan (PM8 kini punya pemicu tertulis). Antrean *accept* setiap *pod*
+    (kolom `rx_queue` baris LISTEN di `/proc/net/tcp*`) dan `TcpExt ListenOverflows/ListenDrops` dibaca tiap 5 s **di
+    dalam *namespace* jaringan *pod*** sebagai bukti antrean tersembunyi; *collector* netstat *node-exporter* yang diusulkan
+    tinjauan tidak dipakai karena membaca *namespace host* dan tidak melihat *socket pod* [P; dicek di kind, Part 21 F27].
+    Biaya: ±35 menit klaster per sesi *ladder* (±US$1 pada ukuran dasar) [H].
+  - **K vs *pool* DB dan *thread* bcrypt (v0.8.3; tinjauan v0.8.2 m-2) [F/B-konv].** *Auth* memakai *pool* koneksi 10 + 20
+    (`auth-service/app/main.py`) dan `asyncio.to_thread` untuk bcrypt, yang memakai *executor* bawaan
+    min(32, `os.cpu_count()` + 4) *thread* [F, dokumentasi Python]; `os.cpu_count()` di kontainer = vCPU *node*, jadi aturan
+    naik ukuran `sut` diam-diam mengubah konkurensi bcrypt. Sejak v0.8.3 jumlahnya dikunci `ASYNC_EXECUTOR_THREADS` = 12
+    (bawaan Python pada ukuran dasar n2d-standard-8, min(32, 8 + 4)) [B-konv], dan nilai serta `os.cpu_count()` dicatat per
+    *run*. Bila K final > 30 (*pool* penuh), permintaan dapat mengantre di dalam *pod* menunggu koneksi, di luar pandangan
+    K; hal itu ditangkap langkah transien di atas, dan pada C_SLO *auth* yang diperkirakan ±6 req/s (K ≈ 6) tidak terjadi
+    [P].
   - **Semantik *bulkhead* dan K (*shipping* baru):** *bulkhead* = semafor W slot di dalam *handler*; permintaan yang belum
     mendapat slot menunggu di dalam *pod*. K = batas total permintaan di dalam *pod* (diproses + menunggu), ditegakkan oleh
     *middleware admission control* terluar yang menolak seketika dengan 503 dan menaikkan `http_requests_shed_total`
@@ -406,13 +459,22 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
     dicatat sebagai deviasi bertanggal. Pada setiap putaran, fraksi tolak pada C_SLO dilaporkan, karena K = C_SLO × SLO
     dapat mengubah sebagian permintaan lambat menjadi penolakan; kriteria terima K di atas berlaku pada putaran terakhir;
   - langkah rapat di sekitar C_SLO (≤ 10% C) dengan **3 ulangan** per langkah [DEC: jumlah terkecil yang memberi SD dengan
-    2 derajat bebas; v0.7, tinjauan v0.6.1 m-2];
+    2 derajat bebas; v0.7, tinjauan v0.6.1 m-2]. **Aturan gabung (v0.8.3, 2026-10-22; tinjauan v0.8.2 M-4) [DEC: konservatif,
+    seperti aturan "nilai lebih rendah" dua sesi]:** satu laju lolos bila **ketiga** ulangannya lolos; C_SLO = laju lolos
+    tertinggi yang semua laju di bawahnya juga lolos. Putaran K dikenali dari K *ladder*; C_SLO, λ_runtuh, c_tolak, dan
+    CPU₁(λp) hanya dihitung dari *ladder* pada K final, dan `k2_analysis.py calibrate` menolak menghitungnya selama K
+    belum konvergen (fakta kind: angka berasal dari *ladder* K = 48 / 22 sementara aturan memberi K = 25 / 80, Part 21 F21);
   - **keterulangan C_SLO dan λ_runtuh (v0.7; tinjauan v0.6.1 M-7) [B-rumus; aturan "yang lebih rendah" DEC]:** keduanya
     diukur pada **dua sesi *ladder*** (hari berbeda, klaster yang sama). Yang dipakai selalu nilai yang lebih rendah
     (konservatif untuk syarat runtuh dan titik pemicu), dan selisih kedua sesi dilaporkan sebagai ketidakpastian kapasitas.
     Bila selisihnya > 20% (cadangan faktor 0,8 pada r), faktor 0,8 tidak cukup menampung ketidakpastian itu dan r dihitung
     ulang dengan cadangan = selisih terukur sebelum pembekuan;
   - langkah kelebihan beban sampai runtuh untuk kedua layanan (19.3.5 d);
+  - langkah transien B1 dan B2 pada λp kandidat di setiap sesi (di atas; v0.8.3);
+  - **keterulangan CPU per permintaan (v0.8.3; tinjauan v0.8.2 K-2 c) [B-rumus; toleransi DEC = toleransi pemicu]:**
+    CPU satu *pod* pada 1,1 × L\* di kedua sesi *ladder* berbeda ≤ 3%; bila lebih, T_CPU dihitung dari sesi dengan CPU lebih
+    rendah dan selisihnya dilaporkan sebagai ketidakpastian pemicu. Per *run*, CPU per permintaan saat pemanasan (λ0)
+    dicatat sebagai kovariat;
   - langkah N *pod* (N = 1, 2, 3, …, ⌈r / f⌉) pada laju per *pod* L\*, 1,1 × L\*, dan C_SLO di tata letak final, untuk cek kesetaraan
     pemicu (19.3.1) dan C_SLO per *pod* pada N *pod* (kapasitas *auth* tidak linear);
   - model CPU dan jumlah *thread* per inti (`lscpu`) setiap *node* dicatat **per *run*** (tinjauan *red team* v0.5 K-1,
@@ -449,8 +511,9 @@ pekerjaan gerbang 3 tidak terpengaruh. Kriteria gerbang 3 dan cek terjadwal dipe
   pada λp dicatat sebagai keluaran yang dilaporkan, bukan alasan membuang *run* (tinjauan *red team* m-7).
 - **Status.** Diputuskan pemilik 2026-10-19 (P3): **(b) kedatangan** [B: alasan konstruk dan *ladder* K1]. Dengan f = 0,8,
   penghitung dilayani membatasi rasio metrik/target per ronde HPA pada 1/f = 1,25 (dari 1 *pod*: ⌈1,25⌉ → 2 → 3 → 4, satu
-  *pod* per siklus), sehingga sinyal laju jenuh seperti CPU; dengan kedatangan rasionya λ / L* (pada 4 C satu *pod* langsung
-  meminta 5 *pod*). Perubahan H3 dan K1 dari K1 (dilayani → kedatangan) dicatat di BAB 3. Sensitivitas: tinggi untuk efek
+  *pod* per siklus), sehingga sinyal laju jenuh seperti CPU; dengan kedatangan rasionya λ / L* per ronde tidak dibatasi,
+  tetapi naik di dalam jendela 1 menit seperti CPU, jadi keputusan pertama setelah *onset* jatuh saat rasio baru melewati
+  1,1 (koreksi v0.8.3; tinjauan v0.8.2 M-1 c; kalimat lama "pada 4 C satu *pod* langsung meminta 5 *pod*" salah). Perubahan H3 dan K1 dari K1 (dilayani → kedatangan) dicatat di BAB 3. Sensitivitas: tinggi untuk efek
   jenis sinyal (H2p → H3) dan Hipotesis 1.
 - **Penyaring *handler* (v0.7; tinjauan v0.6.1 M-1 butir 2) [F/B-rumus].** *Instrumentator* bawaan menghitung semua
   *handler*, jadi `http_requests_total` K1 ikut memuat `/metrics` dan *probe* `/ready`: pada fase dasar *auth* B1 *gradual*
@@ -594,7 +657,15 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
   pilot, dan definisi setiap keluaran diperiksa (redundansi, satuan, apa yang sebenarnya diukur).
 - **Fungsi pilot:** gladi *pipeline* dan analisis ujung ke ujung di klaster sebenarnya; cek konstruk (replika tertinggi
   untuk ukuran `sut`, tidak ada penskalaan saat pemanasan, `dropped_iterations` k6, CPU *node* `deps`); acuan awal B2 untuk
-  deteksi pergeseran kapasitas (19.3.11); dan konfirmasi kasar bentuk sebaran untuk cek ukuran uji (19.4.8).
+  deteksi pergeseran kapasitas (19.3.11). Klaim lama "konfirmasi kasar bentuk sebaran" dihapus di v0.8.3 (tinjauan v0.8.2
+  m-10): empat nilai S per strata tidak dapat mengonfirmasinya, jadi uji tanda pada selisih konfirmatori dilaporkan sebagai
+  sensitivitas (19.4.8).
+- **Aturan yang dibaca dari pilot sebelum pembekuan (v0.8.3; tinjauan v0.8.2 K-1 d, e) [B-rumus; ambang DEC]**
+  (`k2_analysis.py pilot-rules`): (1) bacaan S dan E *auth spike* hanya dipakai untuk putusan bila B2 dan H3 *auth spike*
+  pilot tidak runtuh (fraksi buruk < 0,5); bila salah satunya runtuh, *auth gradual* menjadi pola bacaan *auth* untuk
+  putusan Hipotesis 1 dan 2, dan *auth spike* dilaporkan deskriptif. Alasan: di kind B1, B2, dan K1 *auth spike* memberi
+  fraksi buruk 0,95–0,996, sehingga keluaran ditentukan keruntuhan metastabil, bukan jenis sinyal [F, data kind];
+  (2) bila fraksi buruk B2 *spike* > lantai + δ_min (langkah transien, 19.3.3), N + 1 sebelum pembekuan.
 - **Dasar 1 blok:** b tidak lagi dipilih dari σ pilot (19.3.7), jadi pilot tidak perlu memberi derajat bebas untuk σ; semua
   fungsi di atas cukup dengan satu *run* per sel. Alternatif: 2 blok per strata (acuan B2 lebih stabil, +20 *run*); 4 blok
   seperti v0.7 (hanya perlu bila b dipilih dari σ pilot); pilot digabung ke kampanye (ditolak: perbaikan definisi
@@ -641,10 +712,15 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
     0,037), daya pada b = 10 turun ke 0,21–0,51 dan b_perlu naik ke 19–49. Untuk bacaan *auth* (estimasi, SD selisih 0,033),
     setengah lebar interval 95% pada b = 10 kira-kira ±0,024, jadi bacaan "kompetitif" hanya mungkin bila δ_min sekitar
     0,024 atau lebih [H].
+  - **Peluang putusan Hipotesis 1, ditulis di muka (v0.8.3; tinjauan v0.8.2 m-12) [H, simulasi tinjauan, Lampiran A.3]:**
+    pada S *shipping* = δ_min dan S *auth* = 0 (SD 0,033), P("didukung") ≈ 0,49 × 0,29 ≈ 0,14 pada b = 10 dan ≈ 0,86 × 0,59 ≈
+    0,51 pada b = 22. Jadi "didukung sebagian" adalah hasil yang paling mungkin, dan itu disampaikan di BAB 3.
   - **Biaya per tambahan b [H]:** 20 *run* ≈ ±7 jam *node* (±$5 pada ukuran dasar; 19.3.8).
   - **Batas atas b (diubah v0.8.2, 2026-10-21) [B-rumus; anggaran = fakta pemilik, angkanya di catatan privat
     pemilik].** b_max = min(b_kalender, b_anggaran). b_kalender: kampanye selesai sebelum akhir 2026 dan sebelum batas
-    waktu anggaran (P24). b_anggaran = ⌊(0,9 × A_sisa − F_sisa − c × h_pilot) / (7 × c)⌋, dihitung setelah *ladder* dari
+    waktu anggaran (P24), termasuk batas waktu kredit akun (tanggalnya di catatan privat pemilik). Perubahan jenis akun yang
+    diperlukan untuk kuota 16 vCPU direncanakan sebagai langkah sebelum *ladder*, bukan cadangan (v0.8.3; tinjauan v0.8.2
+    m-7); batas anggaran di GCP hanya memberi peringatan, jadi biaya dijaga manual per tahap. b_anggaran = ⌊(0,9 × A_sisa − F_sisa − c × h_pilot) / (7 × c)⌋, dihitung setelah *ladder* dari
     laporan tagihan nyata, dengan A_sisa = sisa anggaran; 0,9 = cadangan 10% untuk *run* ulang dan galat perkiraan [DEC];
     F_sisa = biaya tetap sampai akhir kampanye (IP dan disk VM, PVC, ditambah biaya klaster bila *free tier* tidak
     berlaku); c = biaya per jam *node* pada ukuran final termasuk disk *boot* dan IP (±$0,75 pada ukuran dasar, ±$1,26 bila
@@ -855,8 +931,23 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
   *run*. Di K1 *image* `:latest`, versi *prometheus-adapter* tidak tercatat, versi KEDA hanya dari tabel AKS.
   - **Komponen dan pengaturan klaster (v0.7, diubah v0.8; tinjauan v0.6.1 m-7):** di GKE, KEDA, Prometheus,
     *prometheus-adapter*, KSM, dan *node-exporter* dipasang sendiri lewat Helm dengan versi terkunci, jadi masalah *add-on*
-    terkelola AKS tidak berlaku lagi. Klaster memakai versi Kubernetes statis tanpa *release channel* dan tanpa
-    *auto-upgrade node*; *Managed Service for Prometheus* dimatikan, dan *logging/monitoring* GKE diturunkan ke komponen
+    terkelola AKS tidak berlaku lagi. Klaster memakai **versi *node* statis** tanpa *release channel* dan tanpa
+    *auto-upgrade node*. ***Control plane* dijaga dengan pengecualian pemeliharaan (v0.8.3, 2026-10-22; tinjauan v0.8.2
+    M-6):** *control plane* GKE "always upgraded on a regular basis" dan hal itu tidak dapat dimatikan; klaster tanpa
+    *release channel* hanya dapat memakai pengecualian lingkup "No upgrades", yang memblokir *upgrade patch control plane*,
+    paling lama 90 hari (disarankan < 30), paling banyak tiga, dan harus menyisakan ≥ 48 jam ketersediaan pemeliharaan per
+    92 hari; pengecualian dipasang lewat `clusters update` [F, dokumentasi GKE *maintenance windows and exclusions* dan
+    referensi `gcloud`, dicek 2026-10-22]. Aturan [DEC]: jendela pemeliharaan harian 18:00–22:00 UTC dipasang saat klaster
+    dibuat (harian agar syarat 48 jam tetap terpenuhi dengan dua pengecualian 30 hari), dan setiap tahap aktif (*ladder*,
+    pilot, bagian kampanye) ditutup satu pengecualian ≤ 30 hari (`scripts/k2/gke/maintenance-exclusion.sh`); kampanye yang
+    lebih panjang dibagi pada hari tanpa *run*. Per *run*, versi *server* dan *kubelet* di awal sama dengan di akhir (DQ8,
+    19.3.11). **Profil HPA (m-5):** `--hpa-profile performance` ditulis eksplisit (bawaan platform pada klaster yang
+    memenuhi syarat [F]) dan dicatat; periode hitung ulang HPA per konfigurasi diukur dari *watcher* sebagai kovariat,
+    karena latensi tumpukan metrik kustom > ±50 ms dapat memperpanjangnya [F, dokumentasi GKE HPA]. **VM *runner* (m-3):**
+    gcloud dan *plugin* autentikasi GKE dari repositori apt Google [F, dokumentasi *Install the gcloud CLI*], kubectl
+    v1.35.9 dengan *checksum*, dan setiap langkah gagal keras; jeda *watcher* p95 dicatat per *run*. **Urutan sesi (m-4):**
+    *pool* naik → `prepull.sh` → *run* (*node* baru dari 0 tidak membawa *image*), dan DQ9 mengulang *run* yang menarik
+    *image*; *Managed Service for Prometheus* dimatikan, dan *logging/monitoring* GKE diturunkan ke komponen
     sistem saja, supaya agen GKE tidak membebani `sut` (opsi persisnya dicek v0.8.1, lihat inventaris di atas).
     *Metrics-server* bawaan GKE tetap ada, tetapi tidak dipakai konfigurasi uji mana pun. Bila versi komponen berubah di tengah kampanye, blok
     berikutnya dimulai sebagai sesi baru dan perubahan dicatat sebagai deviasi bertanggal.
@@ -982,8 +1073,10 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
     jadi cek `ScalingLimited` dan `ScalingActive` per *run* bisa diambil dari `hpa-timeline.jsonl`;
   - jeda antara akhir skenario dan pemanasan berikutnya turun dari ±390 s ke ±240 s (ekor skenario sudah turun ke 0 selama
     180 s). Proses yang perlu mereda lebih pendek dari itu: TIME_WAIT TCP 60 s, *conntrack* TIME_WAIT 120 s, bacaan
-    *metrics-server* ±60 s, penanda *stale* Prometheus pada *scrape* berikutnya. *Login* dan `/me` *auth* hanya membaca
-    *auth-db* (`register` hanya bila *login* gagal), jadi tidak ada beban tulis atau *checkpoint* yang terbawa;
+    *metrics-server* ±60 s, penanda *stale* Prometheus pada *scrape* berikutnya. **Koreksi v0.8.3 (tinjauan v0.8.2 m-1)
+    [F, `auth_service.py`]:** setiap *login* menyisipkan satu baris `sessions` dan *commit* (±30% permintaan *auth*), jadi
+    tabel tumbuh di dalam sesi. Karena itu langkah *reset* menghitung lalu mengosongkan tabel (`TRUNCATE sessions`, setelah
+    *pre-auth*; `/auth/me` hanya memeriksa JWT, jadi token tetap berlaku), dan jumlah baris dicatat per *run*;
   - validator lama `validate-results.sh` (ambang *run* < 900 s = kritis) tidak dipakai *runner open-loop*, dan durasi
     baru ±1.050–1.110 s tetap di atasnya; konstanta perkiraan `PILOT_RUN_SECONDS_EST` (1.260) hanya untuk ETA dan diperbarui.
 - **Yang wajib dikerjakan bersama paket ini:**
@@ -994,7 +1087,7 @@ tambahan per zona dan *jitter*, dikali `CARRIER_DELAY_SCALE` (`carrier_service.p
     dari K1 ditulis di BAB 3;
   - mekanisme *pre-pull* (DaemonSet dengan *toleration*) dihapus sebelum *run* pertama setiap sesi, agar `sut` tetap
     hanya berisi layanan uji dan DaemonSet sistem (DQ4); *upgrade* otomatis *node* dimatikan agar *image* tidak hilang;
-    *event* `Pulling` per *run* dicatat sebagai cek;
+    *event* `Pulling` untuk *pod* layanan selama *run* = DQ9 (v0.8.3);
   - cek validasi (bukan tunggu tambahan, supaya waktu tetap seragam): kondisi HPA saat beban mulai dari *watcher*
     (`ScalingActive=False` = masalah mutu data, *run* diulang); CPU *auth-db* dan *carrier-mock* pada fase dasar dicatat
     deskriptif; CPU fase dasar layanan uji (`base_phase_cpu`) dibandingkan dengan K1;
@@ -1015,6 +1108,8 @@ berdasar, kecuali pergeseran B2 (3σ, B-konv).
 | DQ5 | Tidak ada *restart* Prometheus, *kube-state-metrics* (v0.7), *prometheus-adapter*, KEDA, *auth-db*, *carrier-mock* selama *run* (*metrics-server* dikeluarkan dari daftar di v0.8 karena tidak dipakai konfigurasi uji) | jalur metrik bagian perlakuan; *adapter* OOM di K1 [F] | ulang |
 | DQ6 | Sebaran beban per *pod*: tidak ada *pod* Ready ≥ 60 s dengan porsi laju < 20% rata-rata *pod* lain (aturan G5 K1) | deteksi *connection pinning* K1 [B-konv, kontinuitas] | ulang sekali; berulang → hentikan sesi |
 | DQ7 | `ScalingLimited` dengan `reason = TooManyReplicas`, atau *pod* *Pending* | M dan kapasitas *node* tidak boleh mengikat (19.3.2) [B] | **hentikan sesi**, perbaiki kapasitas, catat deviasi bertanggal |
+| DQ8 (v0.8.3) | Versi *server* Kubernetes dan *kubelet* sama di awal dan akhir *run* | *controller* HPA di *control plane* adalah bagian perlakuan; *upgrade patch* tidak dapat dimatikan (19.3.8) [B] | ulang; versi baru → sesi baru, deviasi bertanggal |
+| DQ9 (v0.8.3) | Tidak ada *event* `Pulling` untuk *pod* layanan selama *run* | *pre-pull* + *digest* + `IfNotPresent` (19.3.10): waktu siap *pod* tidak boleh memuat tarik *image* [B] | ulang setelah `prepull.sh` |
 | — | Gagal *scrape* atau `up` = 0 saat kelebihan beban, `ScaleUpLimit`, *shedding*, *timeout* permintaan | berkorelasi dengan perlakuan | **bukan eksklusi**: dilaporkan sebagai keluaran (tinjauan *red team* Part 17 m-7) |
 
 - **Pengulangan:** *run* yang gagal DQ diulang sekali di akhir blok yang sama, dan posisinya dicatat. Bila gagal lagi,
@@ -1027,9 +1122,18 @@ berdasar, kecuali pergeseran B2 (3σ, B-konv).
   strata, dan per DQ dilaporkan, dan analisis sensitivitas eksploratori mengulang uji utama dengan **percobaan pertama**
   setiap sel yang diulang (bila data mentahnya lengkap), di samping hasil konfirmatori dari percobaan ulang. Bila
   kesimpulan berbeda, keduanya dilaporkan.
-- **Penghentian sesi:** (1) DQ yang sama gagal dua kali berturut-turut; (2) model CPU atau jumlah *thread* per inti
-  (`lscpu`, dicatat per *run*) berbeda dari *run ladder* → sesi dihentikan sebelum blok berikutnya, lalu *ladder* ringkas
-  (C_SLO satu langkah) diulang (tinjauan *red team* v0.5 M-9); (3) **pergeseran B2 (acuan diubah 2026-10-20, v0.8,
+- **Penghentian sesi (diubah v0.8.3, 2026-10-22; tinjauan v0.8.2 M-5) [DEC].** Setiap henti berlaku **seketika**, dan blok
+  yang terputus **diulang utuh** sebagai blok baru di rencana sesi berikutnya (urutan diacak ulang); *run* blok terputus
+  tidak dianalisis dan dilaporkan di tabel *run* ulang. Usulan tinjauan ("berhenti sebelum blok berikutnya") tidak dipakai,
+  karena satu blok lalu dapat memuat dua keadaan perangkat keras atau versi; ini lebih konservatif. Pemicunya:
+  (1) DQ yang sama gagal dua kali berturut-turut, DQ7, atau DQ6 berulang; (2) model CPU atau jumlah *thread* per inti
+  (`lscpu`, dicatat per *run*) berbeda dari acuan, yang sejak v0.8.3 diambil dari *ladder* pertama (`cpu-reference.json`,
+  m-8) → *ladder* ringkas (C_SLO satu langkah) diulang (tinjauan *red team* v0.5 M-9); (3) **sejak v0.8.3 pergeseran B2
+  adalah penanda, bukan henti:** sesi ditandai, `lscpu` dicek, dan *ladder* ringkas dijalankan di akhir sesi; sesi berikut
+  baru dihentikan bila *ladder* ringkas mengonfirmasi perubahan kapasitas. σ_B2 = max(SD B2 K1, batas atas 80% SD nilai B2
+  pra-kampanye pada N final (transien B2 kedua sesi *ladder* dan B2 pilot; faktor √(ν / χ²₀,₂₀(ν)), seperti 19.3.7), SD
+  B2 ≥ 3 blok kampanye sebelumnya). Alasan: tanpa pergeseran nyata, aturan lama memberi P(≥ 1 henti palsu per strata)
+  0,09–0,94 bergantung σ sebenarnya [H, tinjauan v0.8.2 Lampiran A.4]. Teks lama butir (3): **pergeseran B2 (acuan diubah 2026-10-20, v0.8,
   karena pilot hanya 1 blok) [B-konv 3σ; acuan berjalan DEC]:** fraksi buruk B2 suatu blok berbeda dari **median B2
   semua blok sebelumnya pada strata yang sama, termasuk blok pilot**, lebih dari 3 × σ_B2, dengan σ_B2 = max(SD B2 K1,
   SD B2 blok-blok sebelumnya) dan SD blok sebelumnya baru dipakai bila sudah ada ≥ 3 nilai [SD B2 K1 dari 5 *run* per
@@ -1098,6 +1202,17 @@ melainkan pengungkapan). Vonis K1 tetap dilaporkan apa adanya.
     **tidak didukung** bila bagian *shipping* tidak terbukti, atau *auth* "tidak kompetitif"; **tidak dapat disimpulkan**
     bila bagian *shipping* tidak dapat disimpulkan; **tidak dapat diuji** bila cek 19.3.5 (c) atau syarat informativitas
     *shipping* gagal (19.3.3, 19.3.5). Kedua bagian selalu dilaporkan terpisah, dengan tingkatnya masing-masing.
+    **Urutan (v0.8.3; tinjauan v0.8.2 m-9) [DEC: Hipotesis 1 adalah konjungsi, jadi satu komponen yang terbantah membantah
+    konjungsinya]:** tidak dapat diuji → berlawanan → tidak didukung (*shipping* tidak terbukti atau *auth* tidak kompetitif,
+    juga bila komponen lain tidak dapat disimpulkan) → tidak dapat disimpulkan → didukung / didukung sebagian.
+  - **S dibaca bersama S_R (v0.8.3, 2026-10-22; tinjauan v0.8.2 K-2 a) [DEC].** Keluaran primer tidak melihat biaya, jadi
+    setiap putusan dan bacaan S ditulis berdampingan dengan **S_R** = selisih replika-detik H2p − H3 di jendela beban (HL,
+    interval 95%). Aturan kalimat: bila konfigurasi yang lebih baik pada mutu memakai replika lebih banyak (interval S_R di
+    sisi itu), tulis "lebih baik pada mutu dengan replika lebih banyak", bukan "mengungguli"; bila memakai replika lebih
+    sedikit, "mengungguli … : mutu lebih baik dengan replika lebih sedikit"; bila interval S_R memuat 0, "selisih replika
+    tidak tegas". Keluaran primer tetap fraksi buruk. Alasan: di kind S negatif karena H2p naik ke 6 *pod* (2.005 vs 1.130
+    replika-detik) [F, indikatif].
+  - **Pola bacaan *auth* (v0.8.3; tinjauan v0.8.2 K-1 e):** ditetapkan dari pilot (19.3.6) dan dibekukan di gerbang 5.
 
 ### 19.4.2 Hipotesis 2 (proposal)
 
@@ -1113,10 +1228,14 @@ melainkan pengungkapan). Vonis K1 tetap dilaporkan apa adanya.
 - **Aturan keputusan (diubah 2026-10-20, v0.8) [estimasi pra-registrasi; bacaan interval B-konv, Schenker & Gentleman
   2001, *The American Statistician* 55(3):182–186].** Rumusan proposal: "jenis metrik … memberikan kontribusi yang lebih
   besar … dibandingkan arsitektur mesin autoscaler" (Part 13).
-  - **Bacaan per layanan:** S dan E diestimasi Hodges–Lehmann dengan interval 95% (19.4.8). "**Sinyal > mekanisme**" bila
-    batas bawah interval S > max(|batas bawah E|, |batas atas E|), yaitu interval S seluruhnya di atas nilai |E| terbesar
-    yang masih sesuai data; "**mekanisme > sinyal**" bila interval E tidak memuat 0 dan nilai |E| terkecil dalam interval
-    itu > max(|batas bawah S|, |batas atas S|); selain itu "**tidak tegas**". Bacaan ini konservatif: dua interval yang tidak
+  - **Bacaan per layanan (diubah v0.8.3, 2026-10-22; tinjauan v0.8.2 M-3; P18 tetap menunggu pembimbing):** S dan E
+    diestimasi Hodges–Lehmann dengan interval 95% (19.4.8). "**Sinyal > mekanisme**" bila interval S tidak memuat 0 dan
+    |S| terkecil dalam interval itu > |E| terbesar dalam interval E; "**mekanisme > sinyal**" bila interval E tidak memuat
+    0 dan |E| terkecil > |S| terbesar; selain itu "**tidak tegas**". Arah S dilaporkan terpisah ("S > 0, laju lebih baik"
+    atau "S < 0, CPU lebih baik"). Alasan: rumusan proposal menyangkut besar kontribusi, sedangkan definisi v0.8 menuntut S
+    positif, sehingga S sangat negatif dengan E ≈ 0 tetap terbaca "tidak tegas" (P = 0 vs 0,15–0,63 pada versi besaran
+    [H, simulasi tinjauan]). **Ditulis di muka:** bacaan ini hanya informatif bila |S| ≳ 2 δ_min (P("sinyal > mekanisme")
+    0,04–0,20 pada |S| = δ_min, 0,50–0,96 pada 2 δ_min untuk b = 10–22 [H]). Bacaan ini konservatif: dua interval yang tidak
     bertumpang tindih menuntut bukti lebih kuat daripada uji selisih pada α yang sama.
   - **Putusan Hipotesis 2:** **didukung** bila *shipping* terbaca "sinyal > mekanisme" dan *auth* tidak terbaca "mekanisme
     > sinyal"; **berlawanan** bila salah satu layanan terbaca "mekanisme > sinyal"; selain itu **tidak tegas**; **tidak dapat
@@ -1176,6 +1295,8 @@ layanan. Kelipatan puncak r yang sama (19.3.3) menghapus satu perancu K1.
 | Jalur API: metrik kustom lewat *adapter* vs External lewat KEDA | sama | berubah (Custom → External) |
 | Fungsi penghitung replika HPA: Pods (`calcPlainMetricReplicas`, *pod* tanpa metrik 0 saat *scale-up*) vs External per *pod* (`GetExternalPerPodMetricReplicas`, ⌈total / target⌉) [F, `replica_calculator.go`] | sama | **berubah** (tinjauan v0.6.1 M-2; 19.3.5 e′) |
 | Perlakuan *pod* baru: H2p hanya memuat *pod* Ready ≥ 60 s; *pod* belum siap pada H3 tidak menerima lalu lintas, jadi lajunya ±0 | serupa dalam arti fungsi [P; dicek di kind, 19.3.5 g] | lihat baris fungsi penghitung |
+| **Visibilitas *pod* baru (v0.8.3; tinjauan v0.8.2 M-2):** *pod* baru masuk deret kedatangan +4 … +31 s setelah Ready, tetapi masuk deret H2p +64 … +78 s [F, data kind]; selama selang itu H2p menganggapnya "tanpa metrik" (0 saat *scale-up*), H3 sudah membaca laju parsialnya | **berubah** (±40 s per langkah *scale-up*; bagian paket jenis sinyal; kovariat per *run* "masuk deret setelah Ready"). Penyaring yang sama untuk H3 ditolak: K1 menjumlahkan deret yang sama, jadi laju *pod* baru akan hilang dari total dan E ikut berubah | sama |
+| **g(N): CPU per permintaan naik dengan jumlah *pod* di satu *node*** (19.3.1) | berubah (bagian paket jenis sinyal; masuk ringkasan bila kesetaraan pemicu gagal pada N ≥ 2) | sama |
 | Bentuk kueri: per *pod* vs total atas *pod* dari deret yang sama | sama | berubah (setara pada keadaan tunak, 19.3.5 e′) |
 | Makna sinyal: CPU terpakai (termasuk biaya menolak, mentok di *limit*) vs laju permintaan | berubah | sama |
 | Batas jenuh: rasio CPU per ronde ≤ *limit*/target vs laju kedatangan tidak terbatas | berubah (bagian dari makna sinyal; syarat informativitas 19.3.3) | sama |
@@ -1252,9 +1373,10 @@ diuji adalah besarnya, terutama besar efek jenis sinyal yang tidak dapat ditebak
     pengambilan terpisah; Hollander & Wolfe). **Semua bacaan memakai interval HL 95%** (cakupan 0,946–0,954 ≥ 0,93 di semua
     proksi); ukuran uji tidak relevan untuk bacaan karena bacaan bukan uji.
   - **Batasan cek:** residu K1 hanya 5 per sel, dan konfigurasi K1 berbeda dari K2 (H2 K1 = CPU 50%; efek lantai
-    *gradual* K1 mungkin tidak muncul di K2). Bentuk sebaran K2 dikonfirmasi kasar dengan pilot; pilihan uji di atas
-    dibekukan di gerbang 5 dan hanya diubah sebelum kampanye bila data pilot menunjukkan bentuk yang jauh berbeda, dengan
-    catatan bertanggal. Skrip cek (`sizecov.py`, beserta pengambil data K1-nya) belum ada di repositori; keduanya
+    *gradual* K1 mungkin tidak muncul di K2). **Diubah v0.8.3 (tinjauan v0.8.2 m-10):** pilot 1 blok (empat nilai S per
+    strata) tidak dapat mengonfirmasi bentuk sebaran, jadi janji itu dihapus. Pilihan uji di atas dibekukan di gerbang 5
+    tanpa pemicu pergantian dari pilot, dan uji tanda eksak pada selisih konfirmatori yang sama dilaporkan sebagai
+    sensitivitas (Tabel 4.10); bila putusannya berbeda, keduanya ditulis. Skrip cek (`sizecov.py`, beserta pengambil data K1-nya) belum ada di repositori; keduanya
     dimasukkan di gerbang 3 sebagai bagian skrip analisis. **Gerbang 3 (2026-10-21):** skripnya
     `scripts/k2/k2_sim.py sizecov` dan `k1-proxy` (pengambil data K1 mereproduksi SD selisih 0,0238 / 0,0333 dan fraksi
     buruk B2 *auth spike* 0,041). Diulang dengan 200.000 ulangan dan tiga *seed*: ukuran maksimum S *shipping spike*
@@ -1455,6 +1577,7 @@ GKE dimatikan (19.3.8); ScaledObject K1 memuat `ignoreNullValues: "false"` sehin
 dengan jalur *adapter* (bawaan KEDA `true`); *auth-db* tetap `emptyDir` (inventaris tidak berubah); definisi λ_runtuh tidak
 diubah. **Diputuskan pemilik 2026-10-21 (F19 opsi A):** turunan `STABILIZE_WAIT` 90 s tidak cukup untuk jalur *adapter* (penyaring Ready + *relist* 1 menit; H2p gagal DQ3 di kind), jadi `STABILIZE_WAIT` 90 → 120 s dan *relist prometheus-adapter* 1 menit (bawaan *chart*) → 15 s (19.3.10). Angka kind hanya indikatif | gerbang 3 di kind |
 | 2026-10-21 | v0.8.2 | penyesuaian ke batas anggaran tetap (fakta pemilik 2026-10-21; angka di catatan privat): VM *runner* e2-micro dengan disk pd-standard (*free tier*; memori sama dengan VM *runner* K1); tabel biaya dengan *free tier* GKE dan e2-micro (±US$80–160, paling buruk ±US$260); cek kuota setelah akun dibuat (19.3.8, cek 20); b = min(max(10, b_perlu), b_max) dengan b_max dari kalender dan anggaran (19.3.7, P23, P24); syarat persetujuan *provisioning* dihapus (P2, P24, 19.6) | permintaan pemilik 2026-10-21 |
+| 2026-10-22 | v0.8.3 | tindak lanjut tinjauan independen atas v0.8.2 + gerbang 3 (19.14): λ_runtuh = min(buta, runtuh *goodput*, transien B1) dari K final, sensor setelah 6 × C_SLO; langkah transien B1/B2 dan antrean *accept* per *pod*; aturan "3 ulangan" dan putaran K / K final; syarat informativitas dari emulasi HPA (`k2_replay.py`); CPU₁(λp) diinterpolasi; keterulangan CPU per permintaan; g(N) masuk ringkasan; S dibaca bersama S_R; bacaan Hipotesis 2 berbasis besaran; urutan putusan Hipotesis 1; pola bacaan *auth* dan B2 N + 1 dari pilot; henti seketika, blok terputus diulang utuh, pergeseran B2 = penanda; DQ8 (versi) dan DQ9 (*image pull*); jendela dan pengecualian pemeliharaan GKE, `--hpa-profile`; `TRUNCATE sessions`; *thread* bcrypt dikunci 12; *bootstrap* VM dan urutan *pre-pull*; klaim pilot "bentuk sebaran" dihapus; peluang putusan ditulis | tinjauan independen 2026-10-22 (skor 6/10); keputusan pemilik 2026-10-22: opsi yang direkomendasikan untuk K-1, K-2, M-3, M-4/M-5 |
 
 ## 19.11 Tindak lanjut tinjauan *red team* atas v0.5 (2026-10-19)
 
@@ -1602,3 +1725,37 @@ tetap seperti tertulis, karena persetujuan bukan dasar (protokol).
 v0.5 M-1) membandingkan H1 dengan H3 dan K1, yang berbeda pada target, jalur ukur, sinyal, dan untuk K1 juga mekanisme. Itu mengulang kesalahan K1 "faktor adalah paket variabel" (Part 17 §17.23.2, §17.23.5), dan dua tinjauan
 *red team* sesudahnya tidak menangkapnya. Pemilik menemukannya pada 2026-10-20; v0.8 memperbaikinya dengan menguji
 Hipotesis 1 hanya lewat kontras satu variabel H2p → H3.
+
+## 19.14 Tindak lanjut tinjauan independen atas v0.8.2 + gerbang 3 (2026-10-22)
+
+Keputusan pemilik 2026-10-22 (opsi yang direkomendasikan): K-1 a+b+d+e (backlog uvicorn tidak diubah), K-2 a+b+c, M-3
+bacaan besaran, M-4 dan M-5 aturan konservatif. **Status: kode selesai dan teruji; teks 19.3–19.4 diperbarui
+2026-10-22** (kolom terakhir). Verifikasi kind atas fitur baru: Part 21 §21.12.
+
+| # | Perbaikan | Tempat di kode | Teks Part 19 (v0.8.3) |
+|---|---|---|---|
+| K-1 a | langkah transien B1/B2 λ0 → λp (`k2_runner.py transient`), antrean *accept* per *pod* dari `/proc/net/tcp*` dan `TcpExt` di *namespace* jaringan *pod* (node-exporter membaca *namespace host*, jadi usulan *collector* netstat tidak dipakai [P, diverifikasi di kind]) | `k2_runner.py`, `k2_analysis.py transient_rows` | 19.3.3 (langkah transien) |
+| K-1 b | λ_runtuh = min(laju buta, laju terendah > C_SLO dengan *goodput* < C_SLO, transien B1 gagal), hanya dari K final | `k2_analysis.py derive/calibrate` | 19.3.3 (λ_runtuh) |
+| K-1 d | B2 transien: fraksi buruk ≤ lantai (langkah tunak N *pod* pada λp) + δ_min, kalau tidak N + 1 | `calibrate`, `pilot_rules` | 19.3.3, 19.3.6 |
+| K-1 e | bacaan *auth spike* hanya bila B2 dan H3 *auth spike* pilot < 0,5; kalau tidak pola bacaan *auth* = *gradual* | `pilot-rules`, `inference(auth_pattern)` | 19.3.6, 19.4.1 |
+| K-2 a | S selalu dibaca dengan S_R = replika-detik H2p − H3 (HL 95%); "mengungguli" dilarang bila konfigurasi yang lebih baik memakai replika lebih banyak | `k2_stats.cost_qualifier`, tabel 4.3–4.5 | 19.4.1 |
+| K-2 b | g(N) dan kesetaraan pemicu dari *ladder* N *pod* pada K final | `n_pod_checks` | 19.3.1, 19.4.6 |
+| K-2 c | CPU(1,1 × L\*) antar-sesi *ladder* ±3%; kovariat CPU per permintaan saat pemanasan | `calibrate`, `run_outcomes` | 19.3.3 (syarat *ladder*) |
+| M-1 a | syarat informativitas = emulasi HPA (`k2_replay.py`): beda ≥ 1 *pod* selama ≥ 15 s dalam 120 s setelah *onset* pada ≥ 50% kombinasi fase [DEC]; mereproduksi lintasan kind H2p/H3 bila memakai deret satu *pod* terukur | `k2_replay.py` | 19.3.3 |
+| M-1 b, c | CPU₁(λp) diinterpolasi pada K final; kalimat "langsung meminta 5 *pod*" dikoreksi | `calibrate` | 19.3.3, 19.3.4 |
+| M-2 | kovariat waktu masuk deret H2p dan kedatangan setelah Ready | `run_outcomes` | 19.4.6 |
+| M-3 | bacaan Hipotesis 2 berbasis besaran; arah S dilaporkan terpisah | `k2_stats.h2_reading`, `s_direction` | 19.4.2 |
+| M-4 | langkah lolos bila semua ulangan lolos; C_SLO = laju lolos tertinggi yang semua langkah di bawahnya lolos; putaran K dan penjaga K final; dua sesi, nilai lebih rendah | `c_slo_rule`, `k_rounds`, `calibrate` | 19.3.3 |
+| M-5 | semua henti seketika; blok terputus diulang utuh di rencana sesi berikutnya dan tidak dianalisis [DEC 2026-10-22: lebih konservatif daripada usulan "sebelum blok berikutnya", agar satu blok tidak memuat dua keadaan perangkat keras]; pergeseran B2 = penanda, σ_B2 = max(SD K1, batas atas 80% SD pra-kampanye, SD ≥ 3 blok) | `k2_dq.session_stop/b2_drift`, `run_plan`, `make_plan` | 19.3.11 |
+| M-6 | jendela pemeliharaan harian 18:00–22:00 UTC; pengecualian `no_upgrades` ≤ 30 hari per tahap (`gke/maintenance-exclusion.sh`); DQ8 versi awal = akhir *run* | `gke/*.sh`, `k2_dq.dq8` | 19.3.8, 19.3.11 |
+| m-1 | `TRUNCATE sessions` saat *reset*, jumlah baris dicatat | `truncate_auth_sessions` | 19.3.10 |
+| m-2 | *thread executor* bcrypt dikunci `ASYNC_EXECUTOR_THREADS` = 12 (bawaan Python pada n2d-standard-8) [B-konv] | `auth-service/app/main.py`, templat | 19.3.3 |
+| m-3 | *bootstrap* VM dari repositori apt Google, kubectl v1.35.9 dengan *checksum*, tanpa `\|\| true`; kovariat jeda *watcher* | `gke/runner-vm.sh` | 19.3.8 |
+| m-4 | urutan *up* → `prepull.sh` → *run*; DQ9 (tidak ada *event* `Pulling`) | `run-campaign-vm.sh`, `k2_dq.dq9` | 19.3.8, 19.3.10, 19.3.11 |
+| m-5 | `--hpa-profile performance` eksplisit; kovariat periode HPA dari *watcher* | `create-cluster.sh`, `run_outcomes` | 19.3.8 |
+| m-6 | sensor λ_runtuh hanya bila *grid* ≥ 6 × C_SLO | `calibrate` | 19.3.3 |
+| m-7, m-12 | perubahan jenis akun sebagai langkah terencana; batas waktu kredit masuk b_kalender; peluang putusan "didukung" | — | 19.3.7 |
+| m-8 | `cpu-reference.json` dari *ladder* pertama | `run_ladder` | 19.3.11 |
+| m-9 | urutan putusan Hipotesis 1: komponen yang terbantah mendahului yang tidak dapat disimpulkan | `k2_stats.h1_verdict` | 19.4.1 |
+| m-10 | klaim pilot "konfirmasi bentuk sebaran" dihapus; uji tanda konfirmatori dilaporkan sebagai sensitivitas | `sensitivity` | 19.3.6, 19.4.8 |
+| m-11 | artefak kind dijalankan ulang | — | Part 21 §21.12 |

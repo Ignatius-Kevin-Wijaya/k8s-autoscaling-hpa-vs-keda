@@ -9,17 +9,24 @@ Usage (from the repository root, with kubectl pointing at the K2 cluster):
   scripts/k2/k2_runner.py DIR single --service S --config C --pattern P [--tag NAME] [--no-dq]
   scripts/k2/k2_runner.py DIR ladder --service S --rates "2,4,6" [--replicas N] [--step 2m]
                                      [--gap 30s] [--cpu-limit 1000m] [--max-inflight K] [--slots W]
+                                     [--session L1]
+  scripts/k2/k2_runner.py DIR transient --service S --config b1|b2 --peak X [--replicas N]
+                                        [--max-inflight K] [--session L1]
 
 DIR holds k2-config.json (session parameters, see thesis_blueprint/21-catatan-gerbang-k2.md §21.4)
 and images.env (image references). Per run (Part 19 §19.3.10):
-  reset: delete the service's autoscalers (wait for deletion, 60 s) -> [auth] pre-authenticate the
-  test users against the OLD pods -> delete the old Deployment -> RESET_WAIT 120 s
+  reset: server/node versions recorded -> delete the service's autoscalers (wait for deletion, 60 s) ->
+  [auth] pre-authenticate the test users against the OLD pods, count and TRUNCATE auth-db `sessions` ->
+  delete the old Deployment -> RESET_WAIT 120 s
   configure: new Deployment (pod UIDs recorded), rollout status (180 s), autoscaler ->
-  STABILIZE_WAIT 90 s -> random delay U(0, 15) s (seed in the plan) -> k6 Job (720 s scenario)
+  STABILIZE_WAIT 120 s -> random delay U(0, 15) s (seed in the plan) -> k6 Job (720 s scenario)
   collect: raw per-request data (md5 + gzip -t) -> EXPORT_WAIT 30 s -> Prometheus, objects,
-  versions, CPU model per node, placement, metadata -> DQ1-DQ7 (scripts/k2/k2_dq.py)
+  versions, CPU model per node, placement, metadata -> DQ1-DQ9 (scripts/k2/k2_dq.py)
 A run that fails a DQ is repeated once at the end of its block (position recorded); the session
-stops on the rules of Part 19 §19.3.11. A 5 s watcher records pods, HPAs and ScaledObjects.
+stops on the rules of Part 19 §19.3.11: every stop is immediate, and the interrupted block is
+repeated whole in the next session plan (v0.8.3, M-5); B2 drift is a flag. A 5 s watcher records
+pods, HPAs and ScaledObjects. Transients (K-1 a) are B1/B2 spike runs at a given peak, stored in
+DIR/transients with the accept queue of every service pod sampled every 5 s.
 """
 
 import argparse
@@ -101,6 +108,8 @@ def deployment_yaml(s: Session, service, config, run_label, replicas=None, cpu_l
     )
     if service == "shipping-rate-service":
         values["BULKHEAD_SLOTS"] = sc["bulkhead_slots"] if slots is None else slots
+    else:
+        values["EXECUTOR_THREADS"] = sc.get("executor_threads", s.cfg.get("executor_threads", 12))
     return L.render(L.TEMPLATES / f"deployment-{service}.yaml", **values)
 
 
@@ -215,6 +224,78 @@ def ensure_auth_pods_for_preauth(s: Session):
     L.apply_yaml(deployment_yaml(s, "auth-service", "b1", "preauth-warmup"))
     L.kubectl("rollout", "status", "deployment/auth-service", "-n", L.NAMESPACE, "--timeout=180s", timeout=200)
     return True
+
+
+def truncate_auth_sessions():
+    """m-1 (2026-10-22): every login inserts a `sessions` row; count and empty the table at the reset so
+    every auth run starts from the same table size (/auth/me uses the JWT only, so tokens stay valid)."""
+    sql = "SELECT count(*) FROM sessions; TRUNCATE sessions;"
+    out = L.kubectl("exec", "auth-db-0", "-n", L.NAMESPACE, "--", "sh", "-c",
+                    f'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "{sql}"', check=False)
+    first = (out or "").strip().splitlines()[:1]
+    try:
+        return {"sessions_rows_before": int(first[0])}
+    except (IndexError, ValueError):
+        return {"sessions_rows_before": None, "error": (out or "")[:200]}
+
+
+def server_versions():
+    """M-6: Kubernetes server and kubelet versions, compared with the end of the run by DQ8."""
+    v = L.kjson("version")
+    return {"server": (v.get("serverVersion") or {}).get("gitVersion"),
+            "kubelets": sorted({n["status"]["nodeInfo"].get("kubeletVersion")
+                                for n in L.kjson("get", "nodes").get("items", [])})}
+
+
+def executor_threads(service):
+    """m-2: os.cpu_count() and the fixed thread count seen inside the first service pod."""
+    pods = L.kjson("get", "pods", "-n", L.NAMESPACE, "-l", f"app={service}").get("items", [])
+    if not pods:
+        return None
+    out = L.kubectl("exec", pods[0]["metadata"]["name"], "-n", L.NAMESPACE, "--", "python", "-c",
+                    "import os; print(os.cpu_count(), os.getenv('ASYNC_EXECUTOR_THREADS', ''))", check=False)
+    parts = (out or "").split()
+    return {"cpu_count": int(parts[0]) if parts and parts[0].isdigit() else None,
+            "configured": parts[1] if len(parts) > 1 else None}
+
+
+PORTS = {"auth-service": 8001, "shipping-rate-service": 8006}
+
+
+def accept_queue_sample(service):
+    """K-1 (a): per service pod, the accept queue of the listening socket (rx_queue of the LISTEN row in
+    /proc/net/tcp*, read inside the pod's network namespace) and TcpExt ListenOverflows/ListenDrops.
+    node-exporter reads the host network namespace and does not see the pod sockets."""
+    rows = []
+    port = f"{PORTS[service]:04X}"
+    for p in L.kjson("get", "pods", "-n", L.NAMESPACE, "-l", f"app={service}").get("items", []):
+        name = p["metadata"]["name"]
+        out = L.kubectl("exec", name, "-n", L.NAMESPACE, "--", "cat", "/proc/net/tcp", "/proc/net/tcp6",
+                        "/proc/net/netstat", check=False, timeout=20) or ""
+        recv_q, ext = 0, {}
+        lines = out.splitlines()
+        for ln in lines:
+            f = ln.split()
+            if len(f) > 4 and f[1].endswith(":" + port) and f[3] == "0A":
+                recv_q = max(recv_q, int(f[4].split(":")[1], 16))
+        for a, b in zip(lines, lines[1:]):
+            if a.startswith("TcpExt:") and b.startswith("TcpExt:"):
+                ext = dict(zip(a.split()[1:], (int(x) for x in b.split()[1:])))
+        rows.append({"ts": L.now(), "pod": name, "max_recv_q": recv_q,
+                     "listen_overflows": ext.get("ListenOverflows"), "listen_drops": ext.get("ListenDrops")})
+    return rows
+
+
+def accept_queue_sampler(service, path: Path, stop: threading.Event, interval=5.0):
+    with open(path, "a", encoding="utf-8") as fh:
+        while not stop.is_set():
+            try:
+                for row in accept_queue_sample(service):
+                    fh.write(json.dumps(row) + "\n")
+                fh.flush()
+            except Exception:  # noqa: BLE001 - diagnostics only, never fails the run
+                pass
+            stop.wait(interval)
 
 
 # ── Watcher ───────────────────────────────────────────────────────────────────
@@ -488,7 +569,8 @@ def export_objects(service, run_dir: Path):
 def k6_env(s: Session, service, pattern, inject=None):
     sc = s.svc(service)
     inject = inject or {}
-    env = {"PATTERN": pattern, "BASE_RATE": inject.get("base_rate", sc["base_rate"]), "PEAK_RATE": sc["peak_rate"]}
+    env = {"PATTERN": pattern, "BASE_RATE": inject.get("base_rate", sc["base_rate"]),
+           "PEAK_RATE": inject.get("peak_rate", sc["peak_rate"])}
     if "vu_factor" in inject:
         env["VU_FACTOR"] = inject["vu_factor"]
     if service == "auth-service":
@@ -541,6 +623,7 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
     T["start"] = L.now()
     s.log(f"run {run['run_id']} ({service} {config} {pattern}) -> {run_dir}")
     sut_nodes = pool_nodes("sut")
+    meta["versions_start"] = server_versions()
 
     delete_k6_jobs()
     L.write_json(run_dir / "cpu-info.json", cpu_info_per_node())
@@ -559,6 +642,7 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
         meta["preauth_warmup_deployment"] = ensure_auth_pods_for_preauth(s)
         meta["preauth_tokens"] = preauth_tokens(s)
         T["preauth_done"] = L.now()
+        meta["auth_db"] = truncate_auth_sessions()
     L.kubectl("delete", "deployment", service, "-n", L.NAMESPACE, "--ignore-not-found", "--wait=false", check=False)
     if not L.wait_pods_gone(f"app={service}", 180):
         raise L.K2Error(f"old {service} pods still present after 180 s")
@@ -569,7 +653,8 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
 
     # Configure.
     run_label = run["run_id"][:63].strip("-.")
-    L.apply_yaml(deployment_yaml(s, service, config, run_label))
+    L.apply_yaml(deployment_yaml(s, service, config, run_label, replicas=run.get("replicas"),
+                                 max_inflight=run.get("max_inflight")))
     L.kubectl("rollout", "status", f"deployment/{service}", "-n", L.NAMESPACE, "--timeout=180s", timeout=200)
     T["deployment_ready"] = L.now()
     watcher = Watcher(run_dir, s.watch_interval, sut_nodes)
@@ -577,6 +662,13 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
     holder["watcher"] = watcher
     meta["pods_at_start"] = [L.pod_summary(p) for p in
                              L.kjson("get", "pods", "-n", L.NAMESPACE, "-l", f"app={service}").get("items", [])]
+    if service == "auth-service":
+        meta["executor_threads"] = executor_threads(service)
+    sc = s.svc(service)
+    meta.update(replicas=run.get("replicas") or (sc["b2_replicas"] if config == "b2" else 1),
+                max_inflight=run.get("max_inflight") or sc["max_inflight"],
+                base_rate=(run.get("inject") or {}).get("base_rate", sc["base_rate"]),
+                peak_rate=(run.get("inject") or {}).get("peak_rate", sc["peak_rate"]))
     inject = run.get("inject") or {}
     if inject:
         meta["inject"] = inject
@@ -586,7 +678,7 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
     s.log(f"  STABILIZE_WAIT {s.stabilize_wait} s")
     time.sleep(s.stabilize_wait)
     T["stabilize_end"] = L.now()
-    expected = s.svc(service)["b2_replicas"] if config == "b2" else 1
+    expected = meta["replicas"]
     ready = L.kjson("get", "deployment", service, "-n", L.NAMESPACE).get("status", {}).get("readyReplicas", 0)
     meta["replicas_before_load"] = {"expected": expected, "ready": ready}
 
@@ -603,6 +695,9 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
     fault_stop, fault_log = threading.Event(), []
     if inject.get("foreign_pod") or inject.get("restart_adapter"):
         threading.Thread(target=inject_faults, args=(s, inject, 240.0, fault_stop, fault_log), daemon=True).start()
+    if run.get("sample_accept_queue"):
+        threading.Thread(target=accept_queue_sampler, args=(service, run_dir / "accept-queue.jsonl", fault_stop),
+                         daemon=True).start()
     try:
         pod = wait_k6_done(job, K6_DONE_TIMEOUT)
         T["k6_done"] = L.now()
@@ -636,19 +731,26 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
     L.write_json(run_dir / "metadata.json", meta)
     result = {"run_dir": str(run_dir)}
     if dq:
-        result["dq"] = k2_dq.evaluate_run(run_dir, s.cfg, write=True)
+        cfg = s.cfg
+        if run.get("replicas"):   # transients with another N: DQ3 expects the deployed replicas
+            cfg = json.loads(json.dumps(s.cfg))
+            cfg["services"][service]["b2_replicas"] = run["replicas"]
+        result["dq"] = k2_dq.evaluate_run(run_dir, cfg, write=True)
     s.log(f"  done in {T['end'] - T['start']:.0f} s; DQ {result.get('dq', {}).get('pass')}")
     return result
 
 
 # ── Plan and campaign loop ────────────────────────────────────────────────────
 
-def make_plan(s: Session, strata, blocks_per_stratum, session_id, seed):
+def make_plan(s: Session, strata, blocks_per_stratum, session_id, seed, carry=()):
+    """carry: interrupted blocks of earlier sessions (M-5): each is repeated whole as a new block of this
+    session, shuffled in with the others; the interrupted original is never analysed."""
     rng = random.Random(seed)
-    order = [tuple(x.split(":")) for x in strata for _ in range(blocks_per_stratum)]
+    order = [(*x.split(":"), None) for x in strata for _ in range(blocks_per_stratum)]
+    order += [(c["service"], c["pattern"], f'{c["session"]}:{c["block"]}') for c in carry]
     rng.shuffle(order)
     plan = {"seed": seed, "session": session_id, "created": L.now(), "blocks": []}
-    for b, (service, pattern) in enumerate(order, start=1):
+    for b, (service, pattern, carried) in enumerate(order, start=1):
         configs = list(L.CONFIGS)
         rng.shuffle(configs)
         runs = []
@@ -657,7 +759,8 @@ def make_plan(s: Session, strata, blocks_per_stratum, session_id, seed):
                          "block": b, "position": pos, "service": service, "config": config, "pattern": pattern,
                          "session": session_id, "attempt": 1, "delay_s": round(rng.uniform(0, s.delay_max), 3),
                          "plan_seed": seed})
-        plan["blocks"].append({"block": b, "service": service, "pattern": pattern, "runs": runs})
+        plan["blocks"].append({"block": b, "service": service, "pattern": pattern, "runs": runs,
+                               "repeats_interrupted": carried})
     return plan
 
 
@@ -678,7 +781,11 @@ def run_plan(s: Session, max_runs=None, repeat=True):
         return 2
     executed = 0
     rng = random.Random(plan["seed"] + 7919)
+    interrupted = {f'{b["session"]}:{b["block"]}' for b in state.get("interrupted_blocks", [])}
     for block in plan["blocks"]:
+        if f'{plan["session"]}:{block["block"]}' in interrupted:
+            s.log(f"block {block['block']} was interrupted: it is repeated whole in a later session plan")
+            continue
         queue = list(block["runs"])
         repeats = [r for r in state.get("repeats", []) if r["block"] == block["block"]]
         queue += repeats
@@ -698,7 +805,11 @@ def run_plan(s: Session, max_runs=None, repeat=True):
                 L.write_json(run_dir / "dq.json", dq) if run_dir.exists() else None
             executed += 1
             state["done"][run["run_id"]] = {"pass": dq["pass"], "failed": dq.get("failed", []), "t": L.now()}
-            stop = k2_dq.session_stop(s.dir, plan, state, run, dq, s.cfg)
+            verdict = k2_dq.session_stop(s.dir, plan, state, run, dq, s.cfg)
+            stop = verdict["reason"] if verdict and verdict["scope"] == "now" else None
+            if verdict and verdict["scope"] == "flag":
+                state.setdefault("flags", []).append({"run_id": run["run_id"], "flag": verdict["reason"], "t": L.now()})
+                s.log(f"  FLAG: {verdict['reason']}")
             if not dq["pass"] and repeat and run["attempt"] == 1 and not stop:
                 again = dict(run, attempt=2, position=len(block["runs"]) + 1 + len(repeats),
                              run_id=run["run_id"] + "-a2", delay_s=round(rng.uniform(0, s.delay_max), 3),
@@ -710,6 +821,12 @@ def run_plan(s: Session, max_runs=None, repeat=True):
             save_state(s, state)
             if stop:
                 state["stopped"] = stop
+                left = [r for r in block["runs"] + repeats if r["run_id"] not in state["done"]]
+                if left:
+                    # M-5: the block is interrupted; it is repeated whole in the next session plan.
+                    state.setdefault("interrupted_blocks", []).append(
+                        {"session": plan["session"], "block": block["block"], "service": block["service"],
+                         "pattern": block["pattern"], "reason": stop, "t": L.now(), "carried_to": None})
                 save_state(s, state)
                 s.log(f"SESSION STOP: {stop}")
                 return 3
@@ -726,7 +843,8 @@ def run_ladder(s: Session, args):
     out.mkdir(parents=True, exist_ok=True)
     meta = {"service": service, "rates": args.rates, "replicas": args.replicas, "step": args.step, "gap": args.gap,
             "cpu_limit": args.cpu_limit or s.cfg["cpu_limit"], "max_inflight": args.max_inflight,
-            "slots": args.slots, "label": s.cfg.get("data_label"), "images": s.images, "start": L.now()}
+            "slots": args.slots, "label": s.cfg.get("data_label"), "images": s.images, "start": L.now(),
+            "session": args.session, "versions_start": server_versions()}
     s.log(f"ladder {service} N={args.replicas} rates {args.rates} -> {out}")
     delete_k6_jobs(service)
     delete_autoscalers(s, service)
@@ -740,6 +858,11 @@ def run_ladder(s: Session, args):
     L.kubectl("rollout", "status", f"deployment/{service}", "-n", L.NAMESPACE, "--timeout=180s", timeout=200)
     time.sleep(args.settle)
     L.write_json(out / "cpu-info.json", cpu_info_per_node())
+    ref = s.dir / "cpu-reference.json"
+    if not ref.exists():
+        # m-8 (2026-10-22): the CPU model reference of the session-stop rule comes from the ladder.
+        L.write_json(ref, json.loads((out / "cpu-info.json").read_text(encoding="utf-8")))
+        meta["cpu_reference_written"] = True
     job = f"k6-k2-ladder-{L.SHORT[service]}-{ts.lower()}"
     apply_k6_configmaps()
     env = {"PATTERN": "ladder", "LADDER_RATES": args.rates, "LADDER_STEP": args.step, "LADDER_GAP": args.gap}
@@ -793,14 +916,30 @@ def main():
     d.add_argument("--cpu-limit")
     d.add_argument("--max-inflight", type=int)
     d.add_argument("--slots", type=int)
+    d.add_argument("--session", help="ladder session label (two sessions on different days, §19.3.3)")
+    t = sub.add_parser("transient")
+    t.add_argument("--service", required=True, choices=L.SERVICES)
+    t.add_argument("--config", required=True, choices=("b1", "b2"))
+    t.add_argument("--peak", required=True, type=float, help="lambda_p to test (req/s, total)")
+    t.add_argument("--pattern", default="spike", choices=("spike", "gradual"))
+    t.add_argument("--replicas", type=int)
+    t.add_argument("--max-inflight", type=int)
+    t.add_argument("--session", default="transient")
     args = ap.parse_args()
     s = Session(args.dir)
-    if args.cmd in ("run", "single", "ladder"):
-        s.check_cluster(need_rates=args.cmd != "ladder")
+    if args.cmd in ("run", "single", "ladder", "transient"):
+        s.check_cluster(need_rates=args.cmd not in ("ladder", "transient"))
 
     if args.cmd == "plan":
         seed = args.seed if args.seed is not None else int.from_bytes(hashlib.sha256(args.session.encode()).digest()[:4], "big")
-        plan = make_plan(s, args.strata.split(","), args.blocks_per_stratum, args.session, seed)
+        state = load_state(s)
+        carry = [b for b in state.get("interrupted_blocks", []) if not b.get("carried_to")]
+        plan = make_plan(s, args.strata.split(","), args.blocks_per_stratum, args.session, seed, carry)
+        for b in carry:
+            b["carried_to"] = args.session
+        if carry:
+            state["stopped"] = None
+            save_state(s, state)
         L.write_json(s.dir / "plan.json", plan)
         print(json.dumps([[r["run_id"] for r in b["runs"]] for b in plan["blocks"]], indent=1))
         return 0
@@ -822,6 +961,17 @@ def main():
         return 0
     if args.cmd == "ladder":
         run_ladder(s, args)
+        return 0
+    if args.cmd == "transient":
+        # K-1 (a): one pod (B1) or N pods (B2) from lambda0 to the given peak, spike shape of the runs.
+        rid = (f"{args.session.lower()}-{L.SHORT[args.service]}-{args.config}-{args.pattern}-p{args.peak:g}"
+               f"-{time.strftime('%H%M%S', time.gmtime())}").replace(".", "p")
+        run = {"run_id": rid, "block": None, "position": None, "service": args.service, "config": args.config,
+               "pattern": args.pattern, "session": args.session, "attempt": 1,
+               "delay_s": round(random.uniform(0, s.delay_max), 3), "inject": {"peak_rate": args.peak},
+               "replicas": args.replicas, "max_inflight": args.max_inflight, "sample_accept_queue": True}
+        res = execute_run(s, run, s.dir / "transients" / rid)
+        print(json.dumps(res.get("dq", {}).get("outcome", {}), indent=1))
         return 0
     return 1
 

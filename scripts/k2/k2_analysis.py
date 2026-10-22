@@ -3,11 +3,15 @@
 Kampanye 2 (K2) analysis — ladders and the BAB 4 report, exactly as frozen in Part 19.
 
 Subcommands
-  ladder DIR            per-step table of every ladder in DIR/ladders and the numbers the rules derive
-                        from it (C_SLO, L*, T_CPU, lambda0, K, r, informativity; §19.3.1, §19.3.3)
-  report DIR [--pilot]  per-run outcomes -> within-block contrasts S = H2p - H3, E = K1 - H3 ->
+  ladder DIR            per-step table of every ladder in DIR/ladders (analysis/ladders.{json,md})
+  calibrate DIR         numbers the frozen rules derive from the ladders and transients (C_SLO with the
+                        all-replicates rule, K rounds and K final, lower of two sessions, lambda_runtuh =
+                        min(blind, goodput collapse, B1 transient), L*, T_CPU, lambda0, r, CPU1(lambda_p),
+                        HPA replay for informativity, g(N); §19.3.1, §19.3.3, v0.8.3) -> analysis/calibration.json
+  report DIR            per-run outcomes -> within-block contrasts S = H2p - H3, E = K1 - H3, S_R ->
                         confirmatory test, readings, verdicts, secondary/sensitivity analyses ->
                         DIR/analysis/{results.json, tables.md, figures/*.png}
+  pilot-rules DIR       rules read from the pilot (auth reading pattern, B2 N + 1) -> analysis/pilot-rules.json
 
 Every table and figure carries cfg["data_label"] (kind: "DATA KIND - BUKAN DATA TESIS"). Analysis
 choices are the frozen ones: primary outcome = fraction bad in k6 t [120, 540) (§19.3.8), uji =
@@ -22,6 +26,7 @@ import argparse
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +46,8 @@ COLOR = {"b1": "#2a78d6", "b2": "#eb6834", "h2p": "#1baf7a", "h3": "#eda100", "k
 MARKER = {"b1": "o", "b2": "s", "h2p": "^", "h3": "D", "k1": "v"}
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 SLO_BIN = 10.0
-CACHE_VERSION = 3  # bump when run_outcomes() changes (2: failures-as-inf percentiles; 3: ScalingActive start-up)
+CACHE_VERSION = 4  # bump when run_outcomes() changes (2: failures-as-inf percentiles; 3: ScalingActive start-up;
+                   # 4: v0.8.3 covariates)
 CPU_SHIFT = 30.0  # half the 1 m rate window (K1 convention)
 
 
@@ -155,6 +161,9 @@ def run_outcomes(run_dir: Path, slo_ms: float) -> dict:
                 if r.get("status") == "True" and r.get("t"):
                     first_ready = r["t"] if first_ready is None else min(first_ready, r["t"])
     onset = t0 + k2_raw.ONSET
+    # m-3: the e2-micro runner VM may fall behind; the p95 gap between watcher snapshots is a covariate.
+    gaps = np.diff([snap["ts"] for snap in snaps]) if len(snaps) >= 2 else []
+    out["watcher_gap_p95_s"] = float(np.percentile(gaps, 95)) if len(gaps) else None
     out.update(replica_s=rep_s, ready_replica_s=ready_s, max_replicas=max_rep,
                t_first_new_pod_s=(first_new - onset) if first_new else None,
                t_first_ready_s=(first_ready - onset) if first_ready else None)
@@ -183,6 +192,44 @@ def run_outcomes(run_dir: Path, slo_ms: float) -> dict:
     out["scaling_active_from_k6_start_s"] = active
     created = [c for c in meta.get("hpa_created") or [] if c]
     out["hpa_phase_s"] = ((onset - min(created)) % 15.0) if created else None
+    # m-5: HPA recalculation period seen by the watcher = median gap between changes of currentMetrics.
+    changes, prev = [], None
+    for snap in jsonl(run_dir / "hpa-timeline.jsonl"):
+        for h in snap["hpas"]:
+            if h.get("target") == service:
+                cm = json.dumps(h.get("current_metrics"), sort_keys=True)
+                if prev is not None and cm != prev and a <= snap["ts"] < b:
+                    changes.append(snap["ts"])
+                prev = cm
+    out["hpa_metric_update_period_s"] = float(np.median(np.diff(changes))) if len(changes) >= 3 else None
+    # M-2 (2026-10-22): seconds from Ready to the first sample of a new pod in the H2p series (Ready >= 60 s
+    # filter) and in the arrival series (no filter), medians over the run's new pods.
+    ready_at = {}
+    for snap in snaps:
+        for p in snap["pods"]:
+            if p.get("app") != service or p["uid"] in initial or p.get("created") is None or p["created"] < onset - 5:
+                continue
+            r = (p.get("conditions") or {}).get("Ready", {})
+            if r.get("status") == "True" and r.get("t"):
+                ready_at.setdefault(p["name"], r["t"])
+    for key, series in (("series_entry_h2p_after_ready_s", "k2_cpu_ready"), ("series_entry_arrival_after_ready_s", "k2_arrived")):
+        delays = [float(ts.min()) - ready_at[json.loads(lab).get("pod")] for lab, (ts, _) in prom_series(run_dir, series).items()
+                  if len(ts) and json.loads(lab).get("pod") in ready_at]
+        out[key] = float(np.median(delays)) if delays else None
+    # K-2 (c): CPU per request during the warm-up (lambda0): CPU samples whose 1 m window lies in the warm-up.
+    cpu_w = 0.0
+    have = False
+    for _, (ts, vs) in prom_series(run_dir, "k2_cpu_all").items():
+        sel = (ts >= t0 + 75) & (ts < t0 + k2_raw.ONSET)
+        if sel.any():
+            cpu_w += float(vs[sel].mean())
+            have = True
+    warm = (start >= t0 + 15) & (start < t0 + k2_raw.ONSET)
+    rate_w = float(warm.sum()) / (k2_raw.ONSET - 15)
+    out["cpu_per_request_warmup_ms"] = 1000.0 * cpu_w / rate_w if have and rate_w > 0 else None
+    # m-1 / m-2: auth-db sessions rows before the reset and the executor threads of the service pods.
+    out["auth_sessions_rows_before_reset"] = (meta.get("auth_db") or {}).get("sessions_rows_before")
+    out["executor_threads"] = meta.get("executor_threads")
     # Covariates (reported, never used to exclude).
     def peak(name, agg=max):
         vals = [float(v.max()) for ts, v in prom_series(run_dir, name).values() if len(v)]
@@ -215,7 +262,13 @@ def collect(results: Path, slo_ms: float, folder="runs"):
     return rows
 
 
-def final_cells(rows, first_attempt=False):
+def interrupted_blocks(results: Path):
+    """M-5 (2026-10-22): blocks stopped mid-way are repeated whole in a later session and never analysed."""
+    state = read_json(results / "k2-state.json", {})
+    return {f'{b["session"]}:{b["block"]}' for b in state.get("interrupted_blocks", [])}
+
+
+def final_cells(rows, first_attempt=False, exclude=frozenset()):
     """{(service, pattern, block): {config: row}} with the DQ-passing attempt (or the first attempt)."""
     cells = {}
     for r in rows:
@@ -223,6 +276,8 @@ def final_cells(rows, first_attempt=False):
             continue
         # A block is identified by session + block number (block numbers restart in every session plan).
         key = (r["service"], r["pattern"], f'{r.get("session")}:{r["block"]}')
+        if key[2] in exclude:
+            continue
         cur = cells.setdefault(key, {}).get(r["config"])
         if first_attempt:
             if r["attempt"] == 1:
@@ -249,17 +304,20 @@ def levels(test, est, upper, dmin):
             for k, d in (("delta_min", dmin), ("half", dmin / 2), ("double", 2 * dmin))}
 
 
-def inference(cells, dmin, testable):
-    res = {"delta_min": dmin, "testable": testable}
+def inference(cells, dmin, testable, auth_pattern="spike"):
+    """auth_pattern: pattern of the auth readings that enter the primary verdicts (K-1 e, 2026-10-22: 'gradual'
+    when B2 or H3 auth spike collapsed in the pilot; pilot_rules)."""
+    res = {"delta_min": dmin, "testable": testable, "auth_reading_pattern": auth_pattern}
+    entries = {}
     for pattern in PATTERNS:
         sec = pattern != "spike"
-        block = {}
         for service in SERVICES:
             d_s = [d for _, d in differences(cells, service, pattern, "h2p", "h3")]
             d_e = [d for _, d in differences(cells, service, pattern, "k1", "h3")]
-            hl_s, hl_e = S.hodges_lehmann(d_s), S.hodges_lehmann(d_e)
-            entry = {"n_S": len(d_s), "n_E": len(d_e), "S": d_s, "E": d_e, "HL_S": hl_s, "HL_E": hl_e,
-                     "H2_reading": S.h2_reading(hl_s, hl_e)}
+            d_r = [d for _, d in differences(cells, service, pattern, "h2p", "h3", "replica_s")]
+            hl_s, hl_e, hl_r = S.hodges_lehmann(d_s), S.hodges_lehmann(d_e), S.hodges_lehmann(d_r)
+            entry = {"n_S": len(d_s), "n_E": len(d_e), "S": d_s, "E": d_e, "S_R": d_r, "HL_S": hl_s, "HL_E": hl_e,
+                     "HL_S_R": hl_r, "H2_reading": S.h2_reading(hl_s, hl_e), "S_direction": S.s_direction(hl_s)}
             if service == "shipping-rate-service":
                 if sec:   # secondary gradual: sign test + order-statistic interval (§19.4.8, 2026-10-20)
                     test = S.sign_test(d_s)
@@ -270,11 +328,20 @@ def inference(cells, dmin, testable):
                     est, up = hl_s["estimate"], hl_s["upper"]
                     entry["test"] = {"name": "Wilcoxon signed-rank eksak (konfirmatori)", **test}
                 entry["levels"] = levels(test, est, up, dmin) if d_s else {}
+                better = S.better_from_level(entry["levels"].get("delta_min", ""))
             else:
                 entry["auth_reading"] = {k: S.auth_reading(hl_s, d) for k, d in
                                          (("delta_min", dmin), ("half", dmin / 2), ("double", 2 * dmin))}
-            block[service] = entry
-        ship, auth = block["shipping-rate-service"], block["auth-service"]
+                better = {"S > 0 (laju lebih baik)": "laju", "S < 0 (CPU lebih baik)": "CPU"}.get(entry["S_direction"])
+            # K-2 (a): the quality reading is always written together with S_R.
+            entry["cost_sentence"] = S.cost_qualifier(better, hl_r)
+            entries[(pattern, service)] = entry
+    for pattern in PATTERNS:
+        sec = pattern != "spike"
+        ship = entries[(pattern, "shipping-rate-service")]
+        auth = entries[(auth_pattern if not sec else pattern, "auth-service")]
+        block = {"shipping-rate-service": ship, "auth-service": entries[(pattern, "auth-service")],
+                 "auth_pattern_used": auth_pattern if not sec else pattern}
         block["H1_verdict"] = {k: S.h1_verdict(ship["levels"].get(k, "tidak dapat diputuskan"),
                                                auth["auth_reading"][k], testable.get("H1", True))
                                for k in ("delta_min", "half", "double")}
@@ -283,13 +350,41 @@ def inference(cells, dmin, testable):
     return res
 
 
-def sensitivity(rows, cells, dmin):
+def pilot_rules(cells, calibration):
+    """Rules read from the pilot before the freeze (v0.8.3, 2026-10-22).
+    K-1 (e): auth spike readings only when B2 and H3 auth spike did not collapse (fraction bad < 0.5);
+    otherwise auth gradual becomes the auth reading pattern. K-1 (d): B2 spike fraction bad > floor + delta_min
+    (floor = steady N-pod ladder step at lambda_p) -> N + 1 before the freeze."""
+    out = {"auth_reading_pattern": "spike", "collapsed": {}, "b2_n_plus_1": {}}
+    for (svc, pat, blk), confs in sorted(cells.items()):
+        if pat != "spike":
+            continue
+        for c in ("b2", "h3"):
+            if c in confs and confs[c].get("fraction_bad") is not None:
+                fb = confs[c]["fraction_bad"]
+                if svc == "auth-service" and fb >= 0.5:
+                    out["collapsed"][f"{c}/{blk}"] = fb
+                    out["auth_reading_pattern"] = "gradual"
+        if "b2" in confs and calibration:
+            dmin = calibration.get("delta_min")
+            floors = [t.get("floor_fraction_bad") for t in calibration.get("transients", [])
+                      if t.get("service") == svc and t.get("config") == "b2" and t.get("floor_fraction_bad") is not None]
+            if floors and dmin is not None and confs["b2"].get("fraction_bad") is not None:
+                out["b2_n_plus_1"][f"{svc}/{blk}"] = confs["b2"]["fraction_bad"] > min(floors) + dmin
+    return out
+
+
+def sensitivity(rows, cells, dmin, exclude=frozenset()):
     out = {}
-    first = final_cells(rows, first_attempt=True)
+    first = final_cells(rows, first_attempt=True, exclude=exclude)
     d_first = [d for _, d in differences(first, "shipping-rate-service", "spike", "h2p", "h3")]
     t = S.wilcoxon_exact(d_first)
     out["first_attempt_confirmatory"] = {"n": len(d_first), "test": t,
                                          "HL": S.hodges_lehmann(d_first)}
+    # m-10 (2026-10-22): the pilot cannot confirm the distribution shape, so the sign test on the same
+    # confirmatory differences is reported as a sensitivity analysis.
+    d_conf = [d for _, d in differences(cells, "shipping-rate-service", "spike", "h2p", "h3")]
+    out["sign_test_confirmatory_sensitivity"] = S.sign_test(d_conf)
     # Unpaired Mann-Whitney / A12 (K1 continuity).
     try:
         from scipy.stats import mannwhitneyu
@@ -396,36 +491,42 @@ def tables_md(cfg, rows, cells, inf, sens, rq3, reps, ladder_summary):
         e = inf[key]["shipping-rate-service"]
         t = e.get("test", {})
         lines += ["", f"## {title}", "",
-                  "| n pasangan | Uji | p satu sisi (>0) | p satu sisi (<0) | Estimasi | Interval 95% | Tingkat pada δ_min | ½ × δ_min | 2 × δ_min |",
-                  "|---|---|---|---|---|---|---|---|---|"]
+                  "| n pasangan | Uji | p satu sisi (>0) | p satu sisi (<0) | Estimasi | Interval 95% | Tingkat pada δ_min | ½ × δ_min | 2 × δ_min | S_R replika-detik (HL [95%]) | Kalimat (S dengan S_R) |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
         est = e["HL_S"]["estimate"] if key == "primary_spike" else t.get("median")
         lo = e["HL_S"]["lower"] if key == "primary_spike" else t.get("lower")
         hi = e["HL_S"]["upper"] if key == "primary_spike" else t.get("upper")
         lv = e.get("levels", {})
+        r_ = e["HL_S_R"]
         lines.append(f"| {e['n_S']} | {t.get('name', '—')} | {fmt(t.get('p_greater'))} | {fmt(t.get('p_less'))} | {fmt(est)} | "
-                     f"[{fmt(lo)}, {fmt(hi)}] | {lv.get('delta_min', '—')} | {lv.get('half', '—')} | {lv.get('double', '—')} |")
+                     f"[{fmt(lo)}, {fmt(hi)}] | {lv.get('delta_min', '—')} | {lv.get('half', '—')} | {lv.get('double', '—')} | "
+                     f"{fmt(r_.get('estimate'), 0)} [{fmt(r_.get('lower'), 0)}, {fmt(r_.get('upper'), 0)}] | {e.get('cost_sentence') or '—'} |")
     # T4.5 auth reading.
     lines += ["", "## Tabel 4.5 Bacaan S *auth* (estimasi pra-registrasi)", "",
-              "| Pola | n | HL | Interval 95% | δ_min | ½ × δ_min | 2 × δ_min |", "|---|---|---|---|---|---|---|"]
+              "| Pola | n | HL | Interval 95% | δ_min | ½ × δ_min | 2 × δ_min | S_R (HL [95%]) | Kalimat (S dengan S_R) |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for key, pattern in (("primary_spike", "spike"), ("secondary_gradual", "gradual")):
         e = inf[key]["auth-service"]
         h, ar = e["HL_S"], e["auth_reading"]
+        r_ = e["HL_S_R"]
         lines.append(f"| {pattern} | {e['n_S']} | {fmt(h['estimate'])} | [{fmt(h['lower'])}, {fmt(h['upper'])}] | "
-                     f"{ar['delta_min']} | {ar['half']} | {ar['double']} |")
+                     f"{ar['delta_min']} | {ar['half']} | {ar['double']} | {fmt(r_.get('estimate'), 0)} "
+                     f"[{fmt(r_.get('lower'), 0)}, {fmt(r_.get('upper'), 0)}] | {e.get('cost_sentence') or '—'} |")
     # T4.6 H2.
     lines += ["", "## Tabel 4.6 Hipotesis 2: S dan E per layanan (HL, interval 95%)", "",
-              "| Pola | Layanan | S | Interval S | E = K1 − H3 | Interval E | Bacaan |", "|---|---|---|---|---|---|---|"]
+              "| Pola | Layanan | S | Interval S | E = K1 − H3 | Interval E | Bacaan (besaran) | Arah S |", "|---|---|---|---|---|---|---|---|"]
     for key, pattern in (("primary_spike", "spike"), ("secondary_gradual", "gradual")):
         for service in SERVICES:
             e = inf[key][service]
             lines.append(f"| {pattern} | {SVC_LABEL[service]} | {fmt(e['HL_S']['estimate'])} | [{fmt(e['HL_S']['lower'])}, "
                          f"{fmt(e['HL_S']['upper'])}] | {fmt(e['HL_E']['estimate'])} | [{fmt(e['HL_E']['lower'])}, "
-                         f"{fmt(e['HL_E']['upper'])}] | {e['H2_reading']} |")
+                         f"{fmt(e['HL_E']['upper'])}] | {e['H2_reading']} | {e['S_direction']} |")
     lines += ["", "## Tabel 4.7 Putusan hipotesis", "",
-              "| Pola | Hipotesis 1 (δ_min / ½ / 2×) | Hipotesis 2 |", "|---|---|---|"]
+              "| Pola | Hipotesis 1 (δ_min / ½ / 2×) | Hipotesis 2 | Pola bacaan *auth* |", "|---|---|---|---|"]
     for key, pattern in (("primary_spike", "spike (utama)"), ("secondary_gradual", "gradual (sekunder)")):
         v = inf[key]["H1_verdict"]
-        lines.append(f"| {pattern} | {v['delta_min']} / {v['half']} / {v['double']} | {inf[key]['H2_verdict']} |")
+        lines.append(f"| {pattern} | {v['delta_min']} / {v['half']} / {v['double']} | {inf[key]['H2_verdict']} | "
+                     f"{inf[key]['auth_pattern_used']} |")
     # T4.8 secondary outcomes.
     lines += ["", "## Tabel 4.8 Keluaran sekunder (median atas blok)", "",
               "| Layanan | Pola | Konfigurasi | O1 (s) gagal/lambat | p95 (ms) | Replika-detik | CPU-detik | *Pod* baru pertama (s) | Replika maks | ScaleUpLimit |",
@@ -459,6 +560,9 @@ def tables_md(cfg, rows, cells, inf, sens, rq3, reps, ladder_summary):
               f"- Uji konfirmatori dengan percobaan pertama setiap sel: n = {fa['n']}, p(>0) = {fmt(fa['test']['p_greater'])}, "
               f"HL = {fmt(fa['HL']['estimate'])}.",
               f"- SLO 1.500 ms (eksploratori): p(>0) = {fmt(s15['test']['p_greater'])}, HL = {fmt(s15['HL']['estimate'])}.",
+              f"- Uji tanda pada selisih konfirmatori (sensitivitas, m-10): p(>0) = "
+              f"{fmt(sens['sign_test_confirmatory_sensitivity']['p_greater'])}, p(<0) = "
+              f"{fmt(sens['sign_test_confirmatory_sensitivity']['p_less'])}.",
               f"- Korelasi residu *lag*-1 di dalam blok (eksploratori): {fmt(sens['lag1_residual_corr'], 3)}.",
               "", "| Strata | n H2p / H3 | A12 (H2p > H3) | Mann–Whitney p dua sisi |", "|---|---|---|---|"]
     for k, v in sens["mann_whitney_h2p_vs_h3"].items():
@@ -467,14 +571,18 @@ def tables_md(cfg, rows, cells, inf, sens, rq3, reps, ladder_summary):
     for k, v in sorted(reps.items()):
         lines.append(f"| {k} | {v['repeats']} | {', '.join(f'{q}×{n}' for q, n in sorted(v['failed_dq'].items())) or '—'} |")
     lines += ["", "## Tabel 4.12 Kovariat per *run* (bukan eksklusi)", "",
-              "| *Run* | Fase HPA (s) | `ScalingActive` sejak mulai k6 (s) | Tunda (s) | CPU k6 maks | *Throttling* k6 maks | CPU dependensi maks | *Steal* maks |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| *Run* | Fase HPA (s) | `ScalingActive` sejak mulai k6 (s) | Tunda (s) | CPU k6 maks | *Throttling* k6 maks | CPU dependensi maks | *Steal* maks | Periode HPA (s) | Masuk deret H2p / kedatangan setelah Ready (s) | CPU per permintaan pemanasan (ms) | Baris `sessions` sebelum *reset* | *Thread executor* | Jeda *watcher* p95 (s) |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: r.get("run_id") or ""):
         if r.get("error"):
             continue
         lines.append(f"| {r['run_id']} | {fmt(r.get('hpa_phase_s'), 1)} | {fmt(r.get('scaling_active_from_k6_start_s'), 1)} | "
                      f"{fmt(r.get('delay_s'), 2)} | {fmt(r.get('k6_cpu_max'), 3)} | "
-                     f"{fmt(r.get('k6_throttle_max'), 3)} | {fmt(r.get('deps_cpu_max'), 3)} | {fmt(r.get('steal_max'), 4)} |")
+                     f"{fmt(r.get('k6_throttle_max'), 3)} | {fmt(r.get('deps_cpu_max'), 3)} | {fmt(r.get('steal_max'), 4)} | "
+                     f"{fmt(r.get('hpa_metric_update_period_s'), 1)} | {fmt(r.get('series_entry_h2p_after_ready_s'), 1)} / "
+                     f"{fmt(r.get('series_entry_arrival_after_ready_s'), 1)} | {fmt(r.get('cpu_per_request_warmup_ms'), 2)} | "
+                     f"{fmt(r.get('auth_sessions_rows_before_reset'))} | {fmt(r.get('executor_threads'))} | "
+                     f"{fmt(r.get('watcher_gap_p95_s'), 1)} |")
     if ladder_summary:
         lines += ["", "## Tabel 4.13 Ringkasan *ladder* (bahan BAB 3/4)", ""]
         lines += ladder_summary
@@ -654,6 +762,7 @@ def ladder_steps(ladder_dir: Path, slo_ms: float):
             "shed_pct": 100.0 * float((st[m] == 503).mean()) if n else None,
             "p50_ms": pctl(lat, 50), "p95_ms": pctl(lat, 95), "p99_ms": pctl(lat, 99),
             "p95_ok_ms": pctl(ms[m][ok[m]], 95),
+            "fraction_bad": float(((~ok[m]) | (ms[m] > slo_ms)).mean()) if n else None,
             "cpu_cores_total": mean_over(cpu, t_start + 60, b),
             "arrived_recorded_rps": mean_over(arrived, t_start + 75, b + 5),
             "k6_rps_same_window": float(((scn == name) & (start >= t_start + 15) & (start < b)).sum()) / (b - t_start - 15),
@@ -686,35 +795,93 @@ def k2_raw_duration(text):
     return total + (float(num) if num else 0.0)
 
 
+REPLICATES_NEAR_C = 3       # §19.3.3: 3 replicates per step around C_SLO [DEC v0.7]
+NEAR_C = 0.10               # "langkah rapat" = within 10% of C_SLO
+CENSOR_GRID_TOP = 6.0       # m-6: an unreached collapse may be censored only after the grid reached 6 x C_SLO (§19.3.5 d)
+SESSION_SPREAD_MAX = 0.20   # §19.3.3: > 20% between the two ladder sessions -> r recomputed with the measured margin
+CPU_REPEAT_TOL = 0.03       # K-2 (c): CPU(1.1 L*) of the two ladder sessions within +-3% (trigger tolerance)
+TRIGGER_TOL = 0.03          # §19.3.1: metric/target at 1.1 L* within 1.10 +- 0.03
+
+
+def step_passes(s, slo_ms):
+    return s["p95_ms"] is not None and s["p95_ms"] <= slo_ms and (s["error_pct"] or 0) <= 1.0
+
+
+def by_rate(steps):
+    groups = {}
+    for s in steps:
+        groups.setdefault(s["rate"], []).append(s)
+    return dict(sorted(groups.items()))
+
+
+def mean_of(reps, key):
+    vals = [s[key] for s in reps if s.get(key) is not None and np.isfinite(s[key])]
+    return float(np.mean(vals)) if vals else None
+
+
+def c_slo_rule(steps, slo_ms):
+    """M-4 (2026-10-22): a rate passes when every replicate passes; C_SLO = the highest passing rate whose
+    lower rates all pass (the walk stops at the first failing rate)."""
+    c = None
+    for rate, reps in by_rate(steps).items():
+        if not all(step_passes(s, slo_ms) for s in reps):
+            break
+        c = rate
+    return c
+
+
 def derive(steps, slo_ms, f=0.8):
-    """Numbers the frozen rules derive from one N = 1 ladder (indicative in kind)."""
-    good = [s for s in steps if s["p95_ms"] is not None and s["p95_ms"] <= slo_ms and (s["error_pct"] or 0) <= 1.0]
-    c_slo = max((s["rate"] for s in good), default=None)
+    """Numbers the frozen rules derive from the N = 1 steps of one K round (indicative in kind).
+    Replicates of a rate are pooled by their mean (CPU, shed) and judged by the all-replicates rule."""
+    groups = by_rate(steps)
+    c_slo = c_slo_rule(steps, slo_ms)
     plateau = max((s["goodput_rps"] for s in steps), default=None)
-    out = {"C_SLO": c_slo, "goodput_plateau": plateau}
+    curve = [(rate, mean_of(reps, "cpu_cores_total")) for rate, reps in groups.items()
+             if mean_of(reps, "cpu_cores_total") is not None]
+    out = {"C_SLO": c_slo, "goodput_plateau": plateau, "cpu_curve": curve,
+           "replicates": {rate: len(reps) for rate, reps in groups.items()}}
     if not c_slo:
         return out
     l_star = f * c_slo
-    pts = sorted((s["rate"], s["cpu_cores_total"]) for s in steps if s["cpu_cores_total"] is not None and s["rate"] <= c_slo * 1.05)
-    t_cpu = None
-    if len(pts) >= 2:
-        xs, ys = zip(*pts)
-        t_cpu = float(np.interp(1.1 * l_star, xs, ys)) / 1.1
-    cpu_c = next((s["cpu_cores_total"] for s in steps if s["rate"] == c_slo), None)
+    low = [(x, y) for x, y in curve if x <= c_slo * 1.05]
+    t_cpu = float(np.interp(1.1 * l_star, *zip(*low))) / 1.1 if len(low) >= 2 else None
+    cpu_c = mean_of(groups[c_slo], "cpu_cores_total")
     taus = []
-    for s in steps:
-        if s["rate"] > c_slo and s["cpu_cores_total"] and cpu_c is not None and s["shed_recorded_rps"]:
-            taus.append({"rate": s["rate"], "c_tolak_ms": 1000.0 * (s["cpu_cores_total"] - cpu_c) / s["shed_recorded_rps"],
-                         "throttled": s["throttled_ratio"]})
-    # lambda_runtuh (§19.3.3): the lowest step at which counter, scrape or probe go blind; the goodput
-    # collapse (metastable overload) is reported next to it.
-    collapse = next((s["rate"] for s in steps if s.get("blind")), None)
-    goodput_collapse = next((s["rate"] for s in steps if plateau and s["rate"] > c_slo
-                             and s["goodput_rps"] < 0.5 * plateau), None)
+    for rate, reps in groups.items():
+        cpu, shed = mean_of(reps, "cpu_cores_total"), mean_of(reps, "shed_recorded_rps")
+        if rate > c_slo and cpu and cpu_c is not None and shed:
+            taus.append({"rate": rate, "c_tolak_ms": 1000.0 * (cpu - cpu_c) / shed,
+                         "throttled": mean_of(reps, "throttled_ratio")})
+    # lambda_runtuh components (§19.3.3; v0.8.3 K-1 b): the lowest rate at which counter, scrape or probe go
+    # blind, and the lowest rate above C_SLO at which goodput falls below C_SLO (acceptance criterion of K,
+    # §19.3.3) in any replicate.
+    blind = next((rate for rate, reps in groups.items() if any(s.get("blind") for s in reps)), None)
+    goodput = next((rate for rate, reps in groups.items()
+                    if rate > c_slo and any(s["goodput_rps"] < c_slo for s in reps)), None)
+    above = [r for r in groups if r > c_slo]
+    near = [r for r in groups if c_slo * (1 - NEAR_C) <= r <= c_slo * (1 + NEAR_C)]
     out.update(L_star=l_star, T_CPU_cores=t_cpu, lambda0=0.2 * c_slo, K=math.ceil(c_slo * slo_ms / 1000.0),
-               cpu_at_C=cpu_c, c_tolak=taus, lambda_collapse_first_step=collapse,
-               goodput_collapse_first_step=goodput_collapse)
+               cpu_at_C=cpu_c, c_tolak=taus, lambda_collapse_first_step=blind, goodput_collapse_first_step=goodput,
+               next_rate_above_C=min(above) if above else None,
+               replicates_near_C_ok=(bool(above) and min(above) <= c_slo * (1 + NEAR_C)
+                                     and all(len(groups[r]) >= REPLICATES_NEAR_C for r in near + [min(above)])),
+               highest_step=max(groups))
     return out
+
+
+def ladder_k(meta, cfg):
+    """K the ladder ran with: --max-inflight, else the session default of the service."""
+    k = meta.get("max_inflight")
+    if k is None:
+        k = ((cfg.get("services") or {}).get(meta.get("service")) or {}).get("max_inflight")
+    return k
+
+
+def ladder_session(meta):
+    if meta.get("session"):
+        return str(meta["session"])
+    start = meta.get("start")
+    return time.strftime("%Y-%m-%d", time.gmtime(start)) if start else "?"
 
 
 def r_rule(ratios, f=0.8):
@@ -741,7 +908,8 @@ def ladder_cmd(args):
             continue
         meta, steps = ladder_steps(d, slo)
         derived = derive(steps, slo, cfg.get("f", 0.8)) if meta.get("replicas", 1) == 1 else {}
-        out[d.name] = {"meta": {k: meta.get(k) for k in ("service", "replicas", "rates", "cpu_limit", "max_inflight", "slots")},
+        out[d.name] = {"meta": {k: meta.get(k) for k in ("service", "replicas", "rates", "cpu_limit", "max_inflight", "slots",
+                                                          "start", "session")},
                        "steps": steps, "derived": derived}
         md += [f"### {d.name} — {meta.get('service')} N={meta.get('replicas')} limit {meta.get('cpu_limit')} "
                f"K={meta.get('max_inflight')} W={meta.get('slots')}", "",
@@ -762,66 +930,247 @@ def ladder_cmd(args):
     return md
 
 
-def calibrate_cmd(args):
-    """Combine the N = 1 ladders of both services into the numbers the frozen rules give (§19.3.1,
-    §19.3.3, §19.3.5 c). Lowest-C session rule and the two-session/K-convergence loop are the operator's
-    (several ladders); this takes, per service and limit, the latest ladder."""
-    results = Path(args.dir)
-    cfg = read_json(results / "k2-config.json", {})
+def transient_rows(results: Path, slo_ms: float):
+    """K-1 (a): B1/B2 runs lambda0 -> lambda_p (k2_runner.py transient), one row per run."""
+    rows = []
+    for d in sorted((results / "transients").glob("*")):
+        meta = read_json(d / "metadata.json", {})
+        run = meta.get("run", {})
+        if not run or not (d / "k6-results.json.gz").exists():
+            continue
+        raw = k2_raw.load(d)
+        t0 = raw["t0"]
+        if t0 is None:
+            continue
+        start, ms, st = (np.array(raw[k]) for k in ("start", "ms", "status"))
+        ok = (st >= 200) & (st < 400)
+        w = (start >= t0 + k2_raw.LOAD_WINDOW[0]) & (start < t0 + k2_raw.LOAD_WINDOW[1])
+        late = (start >= t0 + k2_raw.ONSET + 70) & (start < t0 + k2_raw.LOAD_WINDOW[1])   # 60 s after the 10 s rise
+        span = k2_raw.LOAD_WINDOW[1] - k2_raw.ONSET - 70
+        aq = jsonl(d / "accept-queue.jsonl")
+        per_pod = {}
+        for q in aq:
+            if q.get("listen_overflows") is not None:
+                per_pod.setdefault(q["pod"], []).append(q["listen_overflows"])
+        overflows = sum(v[-1] - v[0] for v in per_pod.values()) if per_pod else None
+        rows.append({"name": d.name, "service": run.get("service"), "config": run.get("config"),
+                     "replicas": meta.get("replicas"), "peak_rate": meta.get("peak_rate"), "base_rate": meta.get("base_rate"),
+                     "K": meta.get("max_inflight"), "session": meta.get("session"),
+                     "fraction_bad": float(((~ok[w]) | (ms[w] > slo_ms)).mean()) if w.any() else None,
+                     "goodput_after_60s_rps": float(ok[late].sum()) / span,
+                     "accept_queue_max": max((q.get("max_recv_q", 0) for q in aq), default=None),
+                     "listen_overflows": overflows})
+    return rows
+
+
+def round_summary(ladders, slo, f):
+    """One K round: steps of every ladder of the round, per session and pooled."""
+    per_session = {}
+    for name, d in ladders:
+        per_session.setdefault(ladder_session(d["meta"]), []).extend(d["steps"])
+    sessions = {sess: derive(steps, slo, f) for sess, steps in sorted(per_session.items())}
+    pooled = derive([s for _, d in ladders for s in d["steps"]], slo, f)
+    cs = [v["C_SLO"] for v in sessions.values() if v.get("C_SLO")]
+    return {"ladders": [n for n, _ in ladders], "sessions": sessions, "pooled": pooled,
+            "C_SLO": min(cs) if cs else None,                      # the lower of the sessions (§19.3.3)
+            "C_SLO_session_spread": (max(cs) - min(cs)) / min(cs) if len(cs) >= 2 else None}
+
+
+def k_rounds(ladders, cfg, slo, f):
+    """M-4 / F21: N = 1 ladders grouped by (K, W) in time order = the rounds of the K <-> C loop."""
+    groups = {}
+    for name, d in ladders:
+        key = (ladder_k(d["meta"], cfg), d["meta"].get("slots"))
+        groups.setdefault(key, []).append((name, d))
+    ordered = sorted(groups.items(), key=lambda kv: min(d["meta"].get("start") or 0 for _, d in kv[1]))
+    rounds = [{"K": k, "W": w, **round_summary(lads, slo, f)} for (k, w), lads in ordered]
+    status = {"rounds": len(rounds)}
+    if not rounds or rounds[-1]["C_SLO"] is None:
+        return rounds, {**status, "converged": False, "K_final": None, "reason": "tidak ada C_SLO"}
+    last = rounds[-1]
+    k_implied = math.ceil(last["C_SLO"] * slo / 1000.0)
+    if len(rounds) >= 2 and rounds[-2]["C_SLO"] and abs(last["C_SLO"] - rounds[-2]["C_SLO"]) <= NEAR_C * rounds[-2]["C_SLO"]:
+        conv, reason = True, "C_SLO berubah <= 10% antara dua putaran berurutan"
+    elif last["K"] == k_implied:
+        conv, reason = True, "titik tetap: K putaran = ceil(C_SLO x SLO)"
+    elif len(rounds) >= 3:
+        conv, reason = False, "3 putaran tanpa konvergensi: K putaran terakhir dipakai, deviasi bertanggal"
+    else:
+        return rounds, {**status, "converged": False, "K_final": None, "next_K": k_implied,
+                        "reason": f"putaran berikutnya diperlukan dengan K = {k_implied}"}
+    return rounds, {**status, "converged": conv, "K_final": last["K"], "K_implied_by_last_C": k_implied, "reason": reason}
+
+
+def per_pod_curve(d, n):
+    """(per-pod rate, per-pod CPU) of an N-pod ladder."""
+    return [(rate / n, mean_of(reps, "cpu_cores_total") / n) for rate, reps in by_rate(d["steps"]).items()
+            if mean_of(reps, "cpu_cores_total") is not None]
+
+
+def n_pod_checks(lad_n, curve1, l_star, t_cpu, cfg):
+    """§19.3.1 trigger equivalence on N pods and g(N) (K-2 b): per-pod metric/target at 1.1 L* for H2p (CPU)
+    and H3/K1 (arrivals), and g(N) = CPU per pod(N) / CPU per pod(1) at L*."""
+    out = {}
+    if not curve1 or not l_star or not t_cpu:
+        return out
+    cpu1_l = float(np.interp(l_star, *zip(*curve1)))
+    for name, d in lad_n:
+        n = d["meta"]["replicas"]
+        pts = per_pod_curve(d, n)
+        if len(pts) < 2:
+            continue
+        cpu_n = lambda x: float(np.interp(x, *zip(*pts)))  # noqa: E731
+        arr = [(rate / n, mean_of(reps, "arrived_recorded_rps") / n) for rate, reps in by_rate(d["steps"]).items()
+               if mean_of(reps, "arrived_recorded_rps") is not None]
+        ratio_h3 = float(np.interp(1.1 * l_star, *zip(*arr))) / l_star if len(arr) >= 2 else None
+        ratio_h2p = cpu_n(1.1 * l_star) / t_cpu
+        out[f"N={n}"] = {"ladder": name, "g_N": cpu_n(l_star) / cpu1_l if cpu1_l else None,
+                         "ratio_h2p_at_1.1L": ratio_h2p, "ratio_h3_at_1.1L": ratio_h3,
+                         "equivalent": all(x is not None and abs(x - 1.1) <= TRIGGER_TOL for x in (ratio_h2p, ratio_h3))}
+    return out
+
+
+def calibrate(results: Path, cfg: dict):
+    """The numbers the frozen rules give (§19.3.1, §19.3.3, §19.3.5 c), with the v0.8.3 guards: all-replicates
+    rule for C_SLO, K rounds and K final, lower of two sessions, lambda_runtuh = min(blind, goodput collapse,
+    transient collapse) only from K final, censoring only after 6 x C_SLO, CPU1(lambda_p) interpolated on K final,
+    HPA replay for informativity, g(N), CPU-per-request repeatability."""
     slo, f = float(cfg.get("slo_ms", 1000)), float(cfg.get("f", 0.8))
+    base_limit = cfg.get("cpu_limit", "500m")
     lad = read_json(results / "analysis" / "ladders.json", {})
-    # Merge the N = 1 ladders with the same service, limit, K and W (e.g. a low-rate and a high-rate
-    # ladder); a later ladder wins for a rate measured twice.
-    latest = {}
-    for name, d in sorted(lad.items()):
-        m = d["meta"]
-        if m.get("replicas", 1) != 1:
-            continue
-        key = (m["service"], m.get("cpu_limit") or cfg.get("cpu_limit"))
-        prev = latest.get(key)
-        if prev and (prev["meta"].get("max_inflight"), prev["meta"].get("slots")) == (m.get("max_inflight"), m.get("slots")):
-            steps = {s["rate"]: s for s in prev["steps"]}
-            steps.update({s["rate"]: s for s in d["steps"]})
-            merged = sorted(steps.values(), key=lambda s: s["rate"])
-            d = {"meta": m, "steps": merged, "derived": derive(merged, slo, f), "merged_from": prev.get("merged_from", [prev.get("name")]) + [name]}
-        d.setdefault("name", name)
-        latest[key] = d
-    out = {"label": cfg.get("data_label"), "f": f, "slo_ms": slo, "services": {}}
-    ratios = []
+    trans = transient_rows(results, slo)
+    out = {"label": cfg.get("data_label"), "f": f, "slo_ms": slo, "services": {}, "transients": trans}
+    ratios, blocked = [], []
     for service in SERVICES:
-        base = latest.get((service, cfg.get("cpu_limit", "500m")))
-        if not base:
+        mine = [(n, d) for n, d in sorted(lad.items()) if d["meta"].get("service") == service]
+        n1 = [(n, d) for n, d in mine if d["meta"].get("replicas", 1) == 1
+              and (d["meta"].get("cpu_limit") or base_limit) == base_limit]
+        if not n1:
             continue
-        d, steps = base["derived"], base["steps"]
-        high = latest.get((service, "1000m"))
-        plateau_hi = max((s["goodput_rps"] for s in high["steps"]), default=None) if high else None
-        collapse = d.get("lambda_collapse_first_step")
-        top = max(s["rate"] for s in steps)
-        lam_runtuh = collapse if collapse else top   # not reached: the highest step is a lower bound
-        ratios.append(lam_runtuh / d["C_SLO"])
-        out["services"][service] = {
-            "C_SLO": d["C_SLO"], "L_star": d.get("L_star"), "T_CPU_m": round(1000 * d["T_CPU_cores"]) if d.get("T_CPU_cores") else None,
-            "lambda0": round(d["lambda0"], 1), "K": d.get("K"), "lambda_collapse": collapse,
-            "lambda_collapse_is_lower_bound": collapse is None, "highest_step": top,
-            "goodput_plateau_500m": d.get("goodput_plateau"), "goodput_plateau_1000m": plateau_hi,
-            "check_c_ratio_1000_over_500": (plateau_hi / d["goodput_plateau"]) if plateau_hi and d.get("goodput_plateau") else None,
-            "c_tolak": d.get("c_tolak"), "cpu_at_C": d.get("cpu_at_C")}
-    if ratios:
+        rounds, k_status = k_rounds(n1, cfg, slo, f)
+        e = {"rounds": [{k: v for k, v in r.items() if k != "pooled"} | {"C_SLO_pooled": r["pooled"].get("C_SLO")}
+                        for r in rounds], "K_status": k_status}
+        out["services"][service] = e
+        k_final = k_status.get("K_final")
+        if k_final is None:
+            e["guard"] = "K final belum ada: lambda_runtuh, c_tolak dan CPU1(lambda_p) tidak dihitung (M-4)"
+            blocked.append(service)
+            continue
+        fin = rounds[-1]
+        d = fin["pooled"]
+        c = fin["C_SLO"]
+        l_star = f * c
+        low = [(x, y) for x, y in d["cpu_curve"] if x <= c * 1.05]
+        t_cpu = float(np.interp(1.1 * l_star, *zip(*low))) / 1.1 if len(low) >= 2 else None
+        sess = fin["sessions"]
+        blind = [v.get("lambda_collapse_first_step") for v in sess.values() if v.get("lambda_collapse_first_step")]
+        good = [v.get("goodput_collapse_first_step") for v in sess.values() if v.get("goodput_collapse_first_step")]
+        b1_fail = [t["peak_rate"] for t in trans if t["service"] == service and t["config"] == "b1"
+                   and t["K"] == k_final and t["goodput_after_60s_rps"] < c]
+        observed = [x for x in (min(blind, default=None), min(good, default=None), min(b1_fail, default=None)) if x]
+        top = max(v.get("highest_step") or 0 for v in sess.values())
+        if observed:
+            lam, censored, valid = min(observed), False, True
+        else:
+            lam, censored = top, True
+            valid = top >= CENSOR_GRID_TOP * c
+        e.update({"K_final": k_final, "C_SLO": c, "C_SLO_session_spread": fin["C_SLO_session_spread"],
+                  "session_spread_exceeds_20pct": (fin["C_SLO_session_spread"] or 0) > SESSION_SPREAD_MAX,
+                  "replicates_near_C_ok": all(v.get("replicates_near_C_ok") for v in sess.values()),
+                  "L_star": l_star, "T_CPU_m": round(1000 * t_cpu) if t_cpu else None, "lambda0": round(0.2 * c, 1),
+                  "K_implied": math.ceil(c * slo / 1000.0),
+                  "lambda_runtuh": lam, "lambda_runtuh_parts": {"buta": min(blind, default=None),
+                                                                "runtuh_goodput": min(good, default=None),
+                                                                "transien_B1": min(b1_fail, default=None)},
+                  "lambda_runtuh_censored": censored, "lambda_runtuh_valid": valid, "highest_step": top,
+                  "c_tolak": d.get("c_tolak"), "cpu_at_C": d.get("cpu_at_C"), "goodput_plateau_500m": d.get("goodput_plateau"),
+                  "cpu_curve": d["cpu_curve"]})
+        if not valid:
+            e["guard"] = f"lambda_runtuh tidak tercapai dan grid hanya sampai {top} < 6 x C_SLO: naikkan grid (m-6)"
+            blocked.append(service)
+        else:
+            ratios.append(lam / c)
+        # K-2 (c): CPU per request at 1.1 L* in each session.
+        cpu_s = {}
+        for sname, v in sess.items():
+            if len(v["cpu_curve"]) >= 2:
+                cpu_s[sname] = float(np.interp(1.1 * l_star, *zip(*v["cpu_curve"])))
+        e["cpu_at_1.1L_per_session"] = cpu_s
+        if len(cpu_s) >= 2:
+            vals = list(cpu_s.values())
+            e["cpu_repeatability_ok"] = (max(vals) - min(vals)) / min(vals) <= CPU_REPEAT_TOL
+        # Check (c): plateau at limit 1000m on K final.
+        hi = [dd for _, dd in mine if dd["meta"].get("replicas", 1) == 1 and dd["meta"].get("cpu_limit") == "1000m"
+              and ladder_k(dd["meta"], cfg) == k_final]
+        plateau_hi = max((s["goodput_rps"] for dd in hi for s in dd["steps"]), default=None)
+        e["goodput_plateau_1000m"] = plateau_hi
+        ratio_c = plateau_hi / d["goodput_plateau"] if plateau_hi and d.get("goodput_plateau") else None
+        e["check_c_ratio_1000_over_500"] = ratio_c
+        e["check_c_slot_or_cpu_limited"] = (None if ratio_c is None else
+                                            ("dibatasi CPU (>= 1.5)" if ratio_c >= 1.5 else "dibatasi slot (< 1.5)"))
+        # §19.3.1 / K-2 (b): N-pod ladders on K final.
+        lad_n = [(n, dd) for n, dd in mine if (dd["meta"].get("replicas") or 1) > 1 and ladder_k(dd["meta"], cfg) == k_final]
+        e["n_pod"] = n_pod_checks(lad_n, d["cpu_curve"], l_star, t_cpu, cfg)
+    if ratios and not blocked:
         r = r_rule(ratios, f)
-        out["r"] = r
-        out["delta_min"] = S.delta_min(r)
+        out["r"], out["delta_min"] = r, S.delta_min(r)
+        import k2_replay as R
         for service, e in out["services"].items():
             peak = round(r * e["C_SLO"], 1)
             e["lambda_p"] = peak
-            # CPU of one pod at the peak, from the ladder step nearest to it (incl. the cost of shedding).
-            base = latest[(service, cfg.get("cpu_limit", "500m"))]
-            near = min(base["steps"], key=lambda s: abs(s["rate"] - peak))
-            e["cpu1_at_peak_cores"] = near["cpu_cores_total"]
-            e["cpu1_at_peak_from_step"] = near["rate"]
-            e["informativity"] = informativity(r, f, near["cpu_cores_total"], (e["T_CPU_m"] or 0) / 1000.0 or None)
-            e["check_c_slot_or_cpu_limited"] = (None if e["check_c_ratio_1000_over_500"] is None else
-                                                ("dibatasi CPU (>= 1.5)" if e["check_c_ratio_1000_over_500"] >= 1.5
-                                                 else "dibatasi slot (< 1.5)"))
+            # M-1 (b): CPU of one pod at the peak interpolated on the K-final curve (incl. the cost of shedding).
+            cpu1 = float(np.interp(peak, *zip(*e["cpu_curve"])))
+            e["cpu1_at_peak_cores"] = cpu1
+            e["informativity_static"] = informativity(r, f, cpu1, (e["T_CPU_m"] or 0) / 1000.0 or None)
+            trans_b1 = [t for t in trans if t["service"] == service and t["config"] == "b1" and t["K"] == e["K_final"]
+                        and t["peak_rate"] == peak]
+            e["transient_b1_at_lambda_p"] = trans_b1[-1] if trans_b1 else None
+            if e["T_CPU_m"]:
+                # M-1 (a): replay with the K-final curve; the B1 transient series replace it for the lone pod.
+                traces = transient_traces(results, trans_b1[-1]["name"]) if trans_b1 else None
+                e["informativity_replay"] = R.replay(
+                    c_slo=e["C_SLO"], l_star=e["L_star"], t_cpu=e["T_CPU_m"] / 1000.0, lambda0=e["lambda0"],
+                    lambda_p=peak, cpu_curve=R.interp_curve(e["cpu_curve"]), d_ready=float(cfg.get("pod_ready_s", 17.0)),
+                    traces=traces, samples=int(cfg.get("replay_samples", 400)))
+        # K-1 (d): B2 transient at lambda_p vs the steady N-pod step at the same total rate.
+        for t in trans:
+            if t["config"] != "b2":
+                continue
+            e = out["services"].get(t["service"], {})
+            floor = None
+            for name, dd in sorted(lad.items()):
+                m = dd["meta"]
+                if m.get("service") == t["service"] and m.get("replicas") == t["replicas"]:
+                    reps = by_rate(dd["steps"]).get(t["peak_rate"])
+                    if reps:
+                        floor = mean_of(reps, "fraction_bad")
+            t["floor_fraction_bad"] = floor
+            t["passes_floor_plus_delta_min"] = (None if floor is None or t["fraction_bad"] is None else
+                                                t["fraction_bad"] <= floor + out["delta_min"])
+    else:
+        out["r"] = None
+        out["r_blocked_by"] = blocked or ["tidak ada ladder"]
+    return out
+
+
+def transient_traces(results: Path, name):
+    """One-pod recording-rule series of a B1 transient run for the replay (k6 time)."""
+    import k2_replay as R
+    d = results / "transients" / name
+    t0 = k2_raw.load(d)["t0"]
+    out = {}
+    for sig, series in (("h2p", "k2_cpu_ready"), ("h3", "k2_arrived")):
+        cand = [tv for tv in prom_series(d, series).values()
+                if len(tv[0]) and (tv[0] - t0).min() < 100 and (tv[0] - t0).max() > 400]
+        if cand:
+            out[sig] = R.trace_from_series(cand[0][0], cand[0][1], t0)
+    return out
+
+
+def calibrate_cmd(args):
+    results = Path(args.dir)
+    cfg = read_json(results / "k2-config.json", {})
+    out = calibrate(results, cfg)
     (results / "analysis" / "calibration.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(json.dumps(out, indent=1, default=str))
 
@@ -831,13 +1180,17 @@ def report_cmd(args):
     cfg = read_json(results / "k2-config.json", {})
     slo = float(cfg["slo_ms"])
     rows = collect(results, slo)
-    cells = final_cells(rows)
+    skip = interrupted_blocks(results)
+    cells = final_cells(rows, exclude=skip)
     if cfg.get("r") is None:
         sys.exit("k2-config.json has no r: delta_min (and every decision level) depends on it (Part 19 §19.3.7)")
     dmin = S.delta_min(float(cfg["r"]))
     testable = {k: (True if v is None and cfg.get("platform") == "kind" else v) for k, v in (cfg.get("testable") or {}).items()}
-    inf = inference(cells, dmin, testable)
-    sens = sensitivity(rows, cells, dmin)
+    # K-1 (e): the auth reading pattern is fixed from the pilot (pilot-rules) before the freeze.
+    auth_pattern = cfg.get("auth_reading_pattern") or "spike"
+    inf = inference(cells, dmin, testable, auth_pattern)
+    inf["interrupted_blocks_excluded"] = sorted(skip)
+    sens = sensitivity(rows, cells, dmin, skip)
     rq3 = rq3_vs_b2(cells)
     reps = repeats_table(rows)
     ladder_md = []
@@ -853,14 +1206,25 @@ def report_cmd(args):
     print("figures:", made)
 
 
+def pilot_rules_cmd(args):
+    """K-1 (d, e): rules read from the pilot runs of DIR (analysis/pilot-rules.json). The auth reading pattern
+    is then copied into k2-config.json of the campaign by the operator before the freeze (gate 5)."""
+    results = Path(args.dir)
+    cfg = read_json(results / "k2-config.json", {})
+    cells = final_cells(collect(results, float(cfg["slo_ms"])), exclude=interrupted_blocks(results))
+    out = pilot_rules(cells, read_json(results / "analysis" / "calibration.json", {}))
+    (results / "analysis" / "pilot-rules.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(json.dumps(out, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("ladder", "calibrate", "report"):
+    for name in ("ladder", "calibrate", "report", "pilot-rules"):
         p = sub.add_parser(name)
         p.add_argument("dir")
     args = ap.parse_args()
-    {"ladder": ladder_cmd, "calibrate": calibrate_cmd, "report": report_cmd}[args.cmd](args)
+    {"ladder": ladder_cmd, "calibrate": calibrate_cmd, "report": report_cmd, "pilot-rules": pilot_rules_cmd}[args.cmd](args)
 
 
 if __name__ == "__main__":

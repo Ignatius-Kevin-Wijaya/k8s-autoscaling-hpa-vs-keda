@@ -4,10 +4,15 @@
 # `az` commands). The runner exits 0 when every planned run and every DQ repeat is done, 3 when a
 # session-stop rule fired (Part 19 §19.3.11); anything else is retried. Gives up after 4 attempts
 # without progress and still scales down.
+# Fixed order (v0.8.3, m-4): scale the pools up -> pre-pull every image onto the new nodes (scaling from 0
+# creates new VMs with new boot disks, so the images are gone) -> run. DQ9 repeats a run that pulled anyway.
 # Usage (on the VM, from ~/e-commerce): scripts/k2/gke/run-campaign-vm.sh <results-dir> [scale-down: yes|no]
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../../.." || exit 1
 DIR="$1"; SCALE_DOWN="${2:-yes}"
+K2_GKE_APPLY=1 scripts/k2/gke/scale-pools.sh up || exit 1
+kubectl wait --for=condition=Ready nodes --all --timeout=900s || exit 1
+scripts/k2/gke/prepull.sh "${DIR}/images.env" || exit 1
 progress() {
   python3 -c "import json,os; p='${DIR}/k2-state.json'; print(len(json.load(open(p))['done']) if os.path.exists(p) else 0)"
 }

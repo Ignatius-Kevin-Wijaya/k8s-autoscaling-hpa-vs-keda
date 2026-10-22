@@ -15,6 +15,11 @@ scripts/k2/tests/test_k2_dq.py (one injected defect per rule).
   DQ6 no pod Ready >= 60 s with < 20% of the mean arrival rate of the other pods (peak) -> repeat
       once; again -> stop the session
   DQ7 ScalingLimited/TooManyReplicas, or a test pod unschedulable     -> stop the session
+  DQ8 Kubernetes server and node versions equal at the start and the end of the run (v0.8.3, M-6) -> repeat
+  DQ9 no image pull (event reason Pulling) for a pod of the run's service (v0.8.3, m-4)            -> repeat
+
+Session stop (v0.8.3, M-5): every stop is immediate; the interrupted block is repeated whole in a later
+session (k2_runner.py) and never analysed. B2 drift is a flag, not a stop.
 """
 
 import json
@@ -221,6 +226,24 @@ def dq7(run_dir: Path, run: dict) -> dict:
             "unschedulable": unsched[:5]}
 
 
+def dq8(run_dir: Path, meta: dict) -> dict:
+    """M-6: the GKE control plane can be patched under a maintenance exclusion failure; a run whose server or
+    node versions changed between its start and its end is repeated."""
+    start = meta.get("versions_start") or {}
+    end_v = _read_json(run_dir / "versions.json", {})
+    end = {"server": ((end_v.get("kubernetes") or {}).get("serverVersion") or {}).get("gitVersion"),
+           "kubelets": sorted({n.get("kubelet") for n in end_v.get("nodes", [])})}
+    ok = bool(start.get("server")) and start.get("server") == end["server"] and start.get("kubelets") == end["kubelets"]
+    return {"pass": ok, "start": start, "end": end}
+
+
+def dq9(run_dir: Path, run: dict) -> dict:
+    """m-4: with digests + IfNotPresent and the pre-pull, no pod of the service pulls an image during the run."""
+    pulls = [e for e in _read_json(run_dir / "k8s-events.json", []) or []
+             if e.get("reason") == "Pulling" and str(e.get("object", "")).startswith(f"Pod/{run['service']}-")]
+    return {"pass": not pulls, "pulling_events": [e.get("object") for e in pulls][:5]}
+
+
 def evaluate_run(run_dir: Path, cfg: dict, write=False) -> dict:
     run_dir = Path(run_dir)
     meta = _read_json(run_dir / "metadata.json", {})
@@ -237,7 +260,9 @@ def evaluate_run(run_dir: Path, cfg: dict, write=False) -> dict:
     out["DQ5"] = dq5(run_dir)
     out["DQ6"] = dq6(run_dir, run, raw["t0"])
     out["DQ7"] = dq7(run_dir, run)
-    out["failed"] = [k for k in ("DQ1", "DQ2", "DQ3", "DQ4", "DQ5", "DQ6", "DQ7") if not out[k]["pass"]]
+    out["DQ8"] = dq8(run_dir, meta)
+    out["DQ9"] = dq9(run_dir, run)
+    out["failed"] = [k for k in ("DQ1", "DQ2", "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "DQ8", "DQ9") if not out[k]["pass"]]
     out["pass"] = not out["failed"]
     if "start" in raw and raw.get("t0") is not None:
         out["outcome"] = k2_raw.window_outcome(raw, float(cfg["slo_ms"]))
@@ -254,48 +279,77 @@ def _cpu_signature(cpu_info: dict):
 
 
 def session_stop(results: Path, plan: dict, state: dict, run: dict, dq: dict, cfg: dict):
-    """Reason to stop the session after this run, or None."""
+    """{"reason", "scope"} after this run, or None. scope "now": stop immediately (the block becomes interrupted and
+    is repeated whole later, M-5); scope "flag": record and continue (B2 drift, M-5; reference made from a run)."""
     failed = set(dq.get("failed", []))
     if "DQ7" in failed:
-        return f"DQ7 in {run['run_id']} (M or node capacity binding): fix capacity, dated deviation"
+        return {"reason": f"DQ7 in {run['run_id']} (M or node capacity binding): fix capacity, dated deviation", "scope": "now"}
     if "DQ6" in failed and run.get("attempt", 1) >= 2:
-        return f"DQ6 again in {run['run_id']} (connection pinning?)"
+        return {"reason": f"DQ6 again in {run['run_id']} (connection pinning?)", "scope": "now"}
     done = sorted(state["done"].items(), key=lambda kv: kv[1]["t"])
     if len(done) >= 2:
         prev = set(done[-2][1].get("failed", []))
         same = sorted(prev & failed)
         if same:
-            return f"{', '.join(same)} failed in two consecutive runs ({done[-2][0]}, {run['run_id']})"
+            return {"reason": f"{', '.join(same)} failed in two consecutive runs ({done[-2][0]}, {run['run_id']})",
+                    "scope": "now"}
     run_dir = results / ("runs" if run.get("block") else "singles") / run["run_id"]
     info = _read_json(run_dir / "cpu-info.json")
     ref_path = results / "cpu-reference.json"
     if info:
         if not ref_path.exists():
+            # m-8: the reference is written by the first ladder (k2_runner.py ladder); a run only fills a gap.
             ref_path.write_text(json.dumps(info, indent=1), encoding="utf-8")
-        elif _cpu_signature(info) != _cpu_signature(_read_json(ref_path, {})):
-            return f"CPU model or threads per core differ from cpu-reference.json in {run['run_id']}"
+            return {"reason": f"cpu-reference.json made from {run['run_id']} (no ladder reference)", "scope": "flag"}
+        if _cpu_signature(info) != _cpu_signature(_read_json(ref_path, {})):
+            return {"reason": f"CPU model or threads per core differ from cpu-reference.json in {run['run_id']}",
+                    "scope": "now"}
     if run["config"] == "b2" and dq.get("outcome", {}).get("fraction_bad") is not None:
         drift = b2_drift(results, state, run, dq["outcome"]["fraction_bad"], cfg)
         if drift:
-            return drift
+            return {"reason": drift, "scope": "flag"}
     return None
 
 
+# One-sided 80% upper confidence factor for an SD with nu degrees of freedom: sqrt(nu / chi2_0.20(nu)),
+# the factor of §19.3.7 (x 1.56 for nu = 4, Browne 1995). chi2 0.20 quantiles, nu = 1..10.
+_CHI2_020 = (0.0642, 0.4463, 1.0052, 1.6488, 2.3425, 3.0701, 3.8223, 4.5936, 5.3801, 6.1791)
+
+
+def sd_upper80(values):
+    nu = len(values) - 1
+    if nu < 1:
+        return None
+    nu_t = min(nu, len(_CHI2_020))
+    return statistics.stdev(values) * (nu_t / _CHI2_020[nu_t - 1]) ** 0.5
+
+
 def b2_drift(results: Path, state: dict, run: dict, value: float, cfg: dict):
-    """B2 of this block vs the median of earlier B2 runs of the same stratum (pilot included)."""
+    """M-5 (2026-10-22): B2 of this block vs the median of the earlier B2 values of the same stratum (pre-campaign
+    B2 at N final from the ladder transients and the pilot, plus the earlier campaign blocks). sigma_B2 = max(SD B2
+    K1, 80% upper bound of the pre-campaign SD, SD of >= 3 earlier campaign values). A flag, never a stop."""
     earlier = []
-    for path in sorted((results / "runs").glob("*/dq.json")) + sorted((results / "pilot-b2").glob("*/dq.json")):
+    for path in sorted((results / "runs").glob("*/dq.json")):
         d = _read_json(path, {})
         meta = _read_json(path.parent / "metadata.json", {}).get("run", {})
         if (d.get("run_id") != run["run_id"] and meta.get("config") == "b2" and meta.get("service") == run["service"]
                 and meta.get("pattern") == run["pattern"] and d.get("pass") and d.get("outcome")):
             earlier.append(d["outcome"]["fraction_bad"])
-    if not earlier:
+    pre = list(((cfg.get("b2_pre_campaign") or {}).get(run["service"]) or {}).get(run["pattern"]) or [])
+    for path in sorted((results / "pilot-b2").glob("*/dq.json")):
+        d = _read_json(path, {})
+        meta = _read_json(path.parent / "metadata.json", {}).get("run", {})
+        if (meta.get("service") == run["service"] and meta.get("pattern") == run["pattern"] and d.get("pass")
+                and d.get("outcome")):
+            pre.append(d["outcome"]["fraction_bad"])
+    ref = pre + earlier
+    if not ref:
         return None
     sd_k1 = float(cfg.get("b2_sd_k1", {}).get(run["service"], {}).get(run["pattern"], 0.0))
-    sd = max(sd_k1, statistics.stdev(earlier)) if len(earlier) >= 3 else sd_k1
-    med = statistics.median(earlier)
+    cands = [sd_k1, sd_upper80(pre) if len(pre) >= 2 else 0.0, statistics.stdev(earlier) if len(earlier) >= 3 else 0.0]
+    sd = max(c for c in cands if c is not None)
+    med = statistics.median(ref)
     if sd > 0 and abs(value - med) > 3 * sd:
         return (f"B2 drift in {run['run_id']}: fraction bad {value:.4f} vs median {med:.4f} "
-                f"(3 sigma = {3 * sd:.4f}); check CPU model, repeat the short ladder")
+                f"(3 sigma = {3 * sd:.4f}); flag: check lscpu, short ladder at the end of the session")
     return None

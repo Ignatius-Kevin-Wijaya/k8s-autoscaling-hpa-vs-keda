@@ -10,6 +10,11 @@
 #   every pool. Boot disks stay at the platform default (pd-balanced, 100 GB). Pools are labelled and
 #   tainted k2-pool=<pool> (the default pool cannot be renamed, so manifests never use
 #   cloud.google.com/gke-nodepool). infra = the default pool, without a taint.
+# v0.8.3 (2026-10-22, red-team M-6, m-5): the control plane is always upgraded on a regular basis and this
+# cannot be switched off (GKE "Cluster upgrades"); a recurring maintenance window outside the session hours
+# is set here and every active stage is covered by a "no_upgrades" exclusion (maintenance-exclusion.sh).
+# --hpa-profile is written out (performance = the platform default on qualifying clusters), so it is
+# recorded instead of left to the version.
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 require_real GCP_PROJECT GKE_VERSION
 
@@ -20,7 +25,10 @@ run gcloud container clusters create "${CLUSTER}" \
   --num-nodes 1 --machine-type "${INFRA_MACHINE}" \
   --min-cpu-platform "${MIN_CPU_PLATFORM}" --image-type "${IMAGE_TYPE}" \
   --node-labels k2-pool=infra \
-  --no-enable-managed-prometheus --logging SYSTEM --monitoring SYSTEM
+  --no-enable-managed-prometheus --logging SYSTEM --monitoring SYSTEM \
+  --maintenance-window-start "${MAINT_WINDOW_START}" --maintenance-window-end "${MAINT_WINDOW_END}" \
+  --maintenance-window-recurrence "${MAINT_WINDOW_RECURRENCE}" \
+  --hpa-profile "${HPA_PROFILE}"
 
 pool() {
   local name=$1 machine=$2

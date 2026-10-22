@@ -13,6 +13,7 @@ tests as an independent cross-check).
                    (used for the secondary gradual test, §19.4.8 decision of 2026-10-20).
   decision_level   the five levels of §19.4.8 for a directional test of S > 0.
   auth_reading, h2_reading, h1_verdict, h2_verdict   the pre-registered readings (§19.4.1, §19.4.2).
+  s_direction, cost_qualifier   direction of S and the quality-with-replicas sentence rule (S with S_R).
   delta_min(r)     (1 - 1/r) x 15 / 420 (§19.3.7).
 """
 
@@ -146,30 +147,80 @@ def auth_reading(hl: dict, dmin):
     return "tidak dapat disimpulkan"
 
 
+def _abs_bounds(hl):
+    """(smallest, largest) |x| over the interval [lower, upper]; smallest is 0 when it contains 0."""
+    lo, hi = hl["lower"], hl["upper"]
+    excludes_zero = lo > 0 or hi < 0
+    return (min(abs(lo), abs(hi)) if excludes_zero else 0.0), max(abs(lo), abs(hi)), excludes_zero
+
+
 def h2_reading(hl_s: dict, hl_e: dict):
-    """§19.4.2: 'sinyal > mekanisme', 'mekanisme > sinyal' or 'tidak tegas' for one service."""
+    """§19.4.2 (magnitude reading since v0.8.3, 2026-10-22, red-team M-3): 'sinyal > mekanisme' when the S
+    interval excludes 0 and its smallest |S| exceeds the largest |E| of the E interval; 'mekanisme > sinyal'
+    symmetrically; otherwise 'tidak tegas'. The direction of S is reported separately (s_direction)."""
     if hl_s.get("estimate") is None or hl_e.get("estimate") is None:
         return "tidak tegas"
-    e_max = max(abs(hl_e["lower"]), abs(hl_e["upper"]))
-    s_max = max(abs(hl_s["lower"]), abs(hl_s["upper"]))
-    if hl_s["lower"] > e_max:
+    s_min, s_max, s_excl = _abs_bounds(hl_s)
+    e_min, e_max, e_excl = _abs_bounds(hl_e)
+    if s_excl and s_min > e_max:
         return "sinyal > mekanisme"
-    e_excludes_zero = hl_e["lower"] > 0 or hl_e["upper"] < 0
-    e_min = min(abs(hl_e["lower"]), abs(hl_e["upper"])) if e_excludes_zero else 0.0
-    if e_excludes_zero and e_min > s_max:
+    if e_excl and e_min > s_max:
         return "mekanisme > sinyal"
     return "tidak tegas"
 
 
+def s_direction(hl_s: dict):
+    """Direction of S = H2p - H3 from its 95% interval (positive = CPU worse)."""
+    if hl_s.get("estimate") is None:
+        return "tidak tegas"
+    if hl_s["lower"] > 0:
+        return "S > 0 (laju lebih baik)"
+    if hl_s["upper"] < 0:
+        return "S < 0 (CPU lebih baik)"
+    return "tidak tegas"
+
+
+def cost_qualifier(better, hl_sr: dict):
+    """K-2 (a), 2026-10-22: the quality claim is always read with S_R = replica-seconds H2p - H3 in the load
+    window (HL, 95%). better = 'laju' (S > 0 established), 'CPU' (S < 0 established) or None.
+    'mengungguli' is not allowed when the configuration that is better on quality used more replicas."""
+    if better is None:
+        return None
+    if hl_sr.get("estimate") is None:
+        return f"{better} lebih baik pada mutu; S_R tidak tersedia"
+    other = "CPU" if better == "laju" else "laju"
+    # S_R > 0: H2p (CPU) used more replicas; S_R < 0: H3 (laju) used more.
+    more_by_better = hl_sr["lower"] > 0 if better == "CPU" else hl_sr["upper"] < 0
+    fewer_by_better = hl_sr["upper"] < 0 if better == "CPU" else hl_sr["lower"] > 0
+    if more_by_better:
+        return f"{better} lebih baik pada mutu dengan replika lebih banyak (bukan 'mengungguli')"
+    if fewer_by_better:
+        return f"{better} mengungguli {other}: mutu lebih baik dengan replika lebih sedikit"
+    return f"{better} lebih baik pada mutu; selisih replika tidak tegas"
+
+
+def better_from_level(level: str):
+    """Which signal a decision level (19.4.8) or an interval establishes as better on quality."""
+    if level.startswith("didukung"):
+        return "laju"
+    if level == "berlawanan":
+        return "CPU"
+    return None
+
+
 def h1_verdict(shipping_level: str, auth_level: str, testable=True):
+    """§19.4.1, order written down in v0.8.3 (2026-10-22, red-team m-9): (1) not testable; (2) shipping
+    berlawanan; (3) a refuted component refutes the conjunction: shipping 'tidak terbukti' or auth
+    'tidak kompetitif' -> 'tidak didukung', also when the other component is inconclusive; (4) shipping
+    inconclusive -> 'tidak dapat disimpulkan'; (5) shipping supported -> 'didukung' / 'didukung sebagian'."""
     if not testable:
         return "tidak dapat diuji"
     if shipping_level == "berlawanan":
         return "berlawanan"
-    if shipping_level in ("tidak dapat disimpulkan", "tidak dapat diputuskan"):
-        return "tidak dapat disimpulkan"
     if shipping_level == "tidak terbukti" or auth_level == "tidak kompetitif":
         return "tidak didukung"
+    if shipping_level in ("tidak dapat disimpulkan", "tidak dapat diputuskan"):
+        return "tidak dapat disimpulkan"
     if shipping_level.startswith("didukung"):
         return "didukung" if auth_level == "kompetitif" else "didukung sebagian"
     return "tidak dapat disimpulkan"

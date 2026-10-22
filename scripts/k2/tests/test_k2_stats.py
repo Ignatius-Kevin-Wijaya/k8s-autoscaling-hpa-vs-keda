@@ -111,6 +111,44 @@ def test_readings_and_verdicts():
     assert S.h2_verdict("tidak tegas", "tidak tegas") == "tidak tegas"
 
 
+def test_h2_reading_is_by_magnitude_and_direction_is_separate():
+    # M-3 (2026-10-22): a strongly negative S with E ~ 0 reads 'sinyal > mekanisme'; direction reported apart.
+    neg = {"estimate": -0.05, "lower": -0.07, "upper": -0.03}
+    e0 = {"estimate": 0.0, "lower": -0.01, "upper": 0.02}
+    assert S.h2_reading(neg, e0) == "sinyal > mekanisme"
+    assert S.s_direction(neg) == "S < 0 (CPU lebih baik)"
+    assert S.s_direction({"estimate": 0.05, "lower": 0.03, "upper": 0.07}) == "S > 0 (laju lebih baik)"
+    # An S interval that contains 0 never reads 'sinyal > mekanisme', however wide.
+    assert S.h2_reading({"estimate": 0.0, "lower": -0.2, "upper": 0.2}, e0) == "tidak tegas"
+    # Overlap of |S| and |E| ranges stays 'tidak tegas'.
+    assert S.h2_reading(neg, {"estimate": -0.03, "lower": -0.04, "upper": -0.02}) == "tidak tegas"
+    assert S.s_direction({"estimate": 0.0, "lower": -0.01, "upper": 0.01}) == "tidak tegas"
+
+
+def test_h1_refuted_component_wins_over_inconclusive():
+    # m-9 (2026-10-22): auth 'tidak kompetitif' refutes the conjunction even if shipping is inconclusive.
+    assert S.h1_verdict("tidak dapat disimpulkan", "tidak kompetitif") == "tidak didukung"
+    assert S.h1_verdict("tidak dapat diputuskan", "tidak kompetitif") == "tidak didukung"
+    assert S.h1_verdict("tidak dapat disimpulkan", "tidak dapat disimpulkan") == "tidak dapat disimpulkan"
+    assert S.h1_verdict("berlawanan", "tidak kompetitif") == "berlawanan"
+
+
+def test_cost_qualifier_sentence_rule():
+    # K-2 (a): S_R = replica-seconds H2p - H3.
+    h2p_more = {"estimate": 500.0, "lower": 200.0, "upper": 900.0}
+    h3_more = {"estimate": -500.0, "lower": -900.0, "upper": -200.0}
+    unclear = {"estimate": 10.0, "lower": -100.0, "upper": 150.0}
+    assert "bukan 'mengungguli'" in S.cost_qualifier("CPU", h2p_more)
+    assert S.cost_qualifier("CPU", h3_more).startswith("CPU mengungguli laju")
+    assert "bukan 'mengungguli'" in S.cost_qualifier("laju", h3_more)
+    assert S.cost_qualifier("laju", h2p_more).startswith("laju mengungguli CPU")
+    assert "tidak tegas" in S.cost_qualifier("laju", unclear)
+    assert S.cost_qualifier(None, unclear) is None
+    assert S.better_from_level("didukung (kecil)") == "laju"
+    assert S.better_from_level("berlawanan") == "CPU"
+    assert S.better_from_level("tidak terbukti") is None
+
+
 def test_delta_min_values_of_part19():
     assert round(S.delta_min(1.6), 3) == 0.013
     assert round(S.delta_min(1.8), 3) == 0.016

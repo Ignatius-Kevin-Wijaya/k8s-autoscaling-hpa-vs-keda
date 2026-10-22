@@ -19,7 +19,7 @@
 | 3 Pengembangan lokal (kind) | **C1–C8 terpenuhi (2026-10-22)** — lihat 21.0.1; status formal tetap TERBUKA sampai gerbang 1–2 lolos | 2026-10-21/22 | dicatat **lolos** setelah gerbang 1–2 lolos (19.12.3 B); bila versi GKE terpilih di gerbang 1 memakai minor selain 1.35, cek 1–6 diulang di kind |
 | 4 Pilot *cloud* + uji coba analisis | TERBUKA | — | akun GCP dibuat setelah gerbang 3 (19.6) |
 | 5 Pembekuan pra-registrasi | TERBUKA | — | — |
-| 6 Tinjauan *red team* | TERBUKA | — | tidak ada tinjauan sebelum gerbang 6 (keputusan pemilik 2026-10-19) |
+| 6 Tinjauan *red team* | TERBUKA | — | keputusan pemilik 2026-10-19 "tidak ada tinjauan sebelum gerbang 6" diubah pemilik 2026-10-22: satu tinjauan independen atas Part 19 v0.8.2 + hasil gerbang 3 (`19-review-redteam-k1-diperbaiki-v0.8.2-gerbang3.md`); itu **bukan** gerbang 6, yang tetap dijalankan atas rencana beku bersama data pilot |
 | 7 Daftar periksa peluncuran | TERBUKA | — | — |
 
 ### 21.0.1 Kriteria lolos gerbang 3 (19.12.3 C)
@@ -135,7 +135,7 @@ layanan yang ada di `sut` (F8).
 | F10 | b_perlu pada r = 3,0 = 11 (daya 0,803 pada 400.000 ulangan, tiga *seed*), bukan 12 | hitungan | tabel 19.3.7 dikoreksi; skrip aturan b memakai 200.000 ulangan | diterapkan |
 | F11 | Ukuran uji maksimum S *shipping spike* 0,0297–0,0300 pada 200.000 ulangan (kriteria ≤ 0,03; margin ≈ 0); 0,029 di 19.4.8 berasal dari 20.000 ulangan | hitungan | keputusan tetap (Wilcoxon); pilot makin penting untuk bentuk sebaran | dicatat (Part 19 §19.4.8) |
 | F12 | CPU per permintaan *auth* di kind ±4,9 ms (C_SLO 80 req/s pada 500m) vs ±40 ms di AKS K1 (C_SLO 6–8 req/s); CPU dasar 10m vs 52–64m. *Login* K1 pada beban rendah ±22 ms (median), konsisten dengan *bcrypt rounds* 6 seperti kode sekarang, jadi bukan *hash* lama; penyebab selisih belum diketahui [BD] | indikatif | angka keputusan dari *ladder* GKE; bila *auth* di GKE juga murah, C_SLO, λp, dan VU k6 jauh lebih besar dari K1 (cek ukuran `load` dan `sut` di *ladder*) | terbuka (gerbang 1–2) |
-| F13 | *Auth* satu *pod* (500m, K = 22) mengalami keruntuhan *goodput* metastabil pada 150 req/s (99% gagal) sementara penghitung, *scrape*, dan *probe* masih bekerja; penghitung baru buta pada 200 req/s. Definisi λ_runtuh 19.3.3 (buta) memberi 200, sehingga λp = 0,8 × λ_runtuh dapat melewati titik runtuh *goodput* | konstruk | dicatat untuk lembar konstruk | **diputuskan 2026-10-22: aturan λ_runtuh tidak diubah** (DEC, didelegasikan: aturan sudah dibekukan dan fokusnya kebutaan metrik; keruntuhan *goodput* dilaporkan dari langkah kelebihan beban *ladder*) |
+| F13 | *Auth* satu *pod* (500m, K = 22) mengalami keruntuhan *goodput* metastabil pada 150 req/s (99% gagal) sementara penghitung, *scrape*, dan *probe* masih bekerja; penghitung baru buta pada 200 req/s. Definisi λ_runtuh 19.3.3 (buta) memberi 200, sehingga λp = 0,8 × λ_runtuh dapat melewati titik runtuh *goodput* | konstruk | dicatat untuk lembar konstruk | **dibuka ulang 2026-10-22 (Part 19 v0.8.3, tinjauan independen K-1 b):** λ_runtuh = min(buta, runtuh *goodput*, transien B1); keputusan "aturan tetap" sebelumnya diganti; bukti mekanisme di 21.12 |
 | F14 | *Shipping* W = 10: CPU pada C 115m ≪ 500m; saat kelebihan beban CPU datar 130–190m sementara laju kedatangan naik; penghitung tepat sampai 75 req/s (3 × C) | indikatif | premis "dibatasi slot" terindikasi | dicatat |
 | F15 | Templat k6 K2 belum punya env `STEPS`; pembersihan *Job* k6 menghapus *Job* layanan lain; *thread watcher* tidak berhenti bila *run* gagal di tengah; dua ABORT berturut-turut tidak menghentikan sesi | *bug* | diperbaiki | diperbaiki |
 | F16 | Di bawah kelebihan beban, peringatan "Request Failed" k6 membuat kubelet me-*rotate* *log container*, sehingga baris `SCENARIO_START` (t0 semua analisis) hilang dari `kubectl logs` | implementasi | k6 menulis *log* ke `/results/k6.log` (`--log-output=file=`, didukung k6 0.46.0) yang diambil bersama data mentah; *fallback* t0 = mulai permintaan pertama (iterasi pertama *arrival-rate* berada di t = 0 skenario) | diperbaiki |
@@ -302,6 +302,50 @@ label langsung, dan tabel).
    *adapter* (*relist* 15 s, `metrics-max-age` 1 m, F19/F23) dan `ignoreNullValues` (F20), resolusi laju k6 0,1 req/s,
    daftar DaemonSet DQ4 GKE [BD].
 3. **Klaster kind** `k2` dihapus 2026-10-22 atas permintaan pemilik (`kind delete cluster --name k2`); penjaga WSL
-   dihentikan. Untuk mengulang cek di kind (misalnya bila minor GKE ≠ 1.35): `scripts/k2/kind-up.sh` lalu urutan 21.4.
+   dihentikan. Dibuat ulang 2026-10-22 untuk verifikasi v0.8.3 (21.12). Untuk mengulang cek di kind (misalnya bila minor GKE ≠ 1.35): `scripts/k2/kind-up.sh` lalu urutan 21.4.
    *Image* Docker (`kindest/node`, *image* layanan) masih ada di WSL.
 
+
+## 21.12 Perbaikan v0.8.3 dan verifikasi di kind (2026-10-22)
+
+Tindak lanjut tinjauan independen atas Part 19 v0.8.2 dan hasil gerbang 3
+([19-review-redteam-k1-diperbaiki-v0.8.2-gerbang3.md](19-review-redteam-k1-diperbaiki-v0.8.2-gerbang3.md), skor 6/10).
+Keputusan pemilik 2026-10-22: opsi yang direkomendasikan untuk K-1 (a, b, d, e), K-2 (a, b, c), M-3, serta M-4 dan M-5.
+Pemetaan lengkap: Part 19 §19.14. **Semua angka di bawah indikatif, bukan data tesis.**
+
+**Kode dan uji.** `k2_stats.py` (bacaan besaran, arah S, aturan kalimat S_R, urutan putusan Hipotesis 1), `k2_analysis.py`
+(`calibrate` baru dengan aturan semua ulangan, putaran K dan penjaga K final, dua sesi, sensor 6 × C_SLO, λ_runtuh tiga
+batas, CPU₁(λp) interpolasi, g(N), keterulangan CPU; `pilot-rules`; S_R, kovariat baru; blok terputus dikeluarkan),
+`k2_replay.py` (baru), `k2_dq.py` (DQ8, DQ9, *scope* henti, B2 = penanda), `k2_runner.py` (`transient`, `TRUNCATE
+sessions`, versi awal, *thread executor*, blok terputus dan *carry-over*, acuan CPU dari *ladder*), `auth-service`
+(`ASYNC_EXECUTOR_THREADS`), `scripts/k2/gke/` (jendela pemeliharaan, `--hpa-profile`, `maintenance-exclusion.sh` baru,
+*bootstrap* VM, urutan *up* → *pre-pull* → *run*). `run_tests.py`: **35/35 lolos** (2026-10-22). Skrip GKE hanya diuji
+kering; tidak ada perintah *cloud*.
+
+**Verifikasi di kind** (klaster dibuat ulang 2026-10-22 dari kode baru, DIR `experiment-results-k2-kind/v083`; *image
+auth* baru `k2-local/auth-service:479b36bcfa76`; konfigurasi sesi = konfigurasi kind gerbang 3: *auth* K = 80, λp = 152;
+*shipping* K = 25, λp = 47,5, B2 N = 2):
+
+| Fitur | Hasil | Status |
+|---|---|---|
+| `TRUNCATE sessions` saat *reset* (m-1) | jumlah baris sebelum *reset* tercatat (120 = *login pre-auth* pada DB baru) | berfungsi |
+| *Thread executor* (m-2) | `os.cpu_count()` 24 di kind, `ASYNC_EXECUTOR_THREADS` = 12 terpasang dan tercatat | berfungsi |
+| DQ8 versi awal = akhir (M-6) | v1.35.8 / v1.35.8 di kedua *run*; lolos | berfungsi |
+| DQ9 tanpa `Pulling` (m-4) | tidak ada *event* `Pulling` (*image* sudah dimuat ke *node*); lolos | berfungsi |
+| Transien B1 *auth* λ0 16 → λp 152, K = 80 (K-1 a) | fraksi buruk 0,983 (gagal 0,946, lambat 0,036, *shed* 0, `dropped_iterations` 0); *goodput* setelah 60 s 0,84 req/s ≪ C_SLO 80 → **gagal**, jadi pada aturan v0.8.3 152 menjadi batas (iii) λ_runtuh; antrean *accept* *pod* naik ke **810** koneksi (467 → 775 → ±760 selama tahan, kembali 0 setelah beban turun), `ListenOverflows` 0 (di bawah *backlog* 2048) | **K-1 terkonfirmasi dengan bukti langsung**: antrean tersembunyi berada di *backlog* TCP, di luar K |
+| Transien B2 *shipping* N = 2, λ0 5 → λp 47,5, K = 25 (K-1 d) | fraksi buruk 0,0165 (lambat 0,0156, *shed* 0,0009), *goodput* setelah 60 s 45,3 req/s, antrean *accept* maks 1 | berfungsi; lantai belum terukur di kind (tidak ada *ladder* N *pod*), tetapi fraksi buruk < δ_min 0,0169 sehingga lolos untuk lantai berapa pun ≥ 0; tidak ada antrean tersembunyi pada layanan yang dibatasi slot |
+
+**Fakta baru.**
+
+| # | Fakta | Jenis | Tindakan | Status |
+|---|---|---|---|---|
+| F27 | *node-exporter* (`hostNetwork: true`, `--path.procfs=/host/proc`) membaca tabel TCP *namespace* jaringan *node*: di kind ia melihat *listener node* (mis. 10249) tetapi tidak melihat *socket* LISTEN :8006 milik *pod shipping*, sedangkan di dalam *pod* *socket* itu ada [F, kind 2026-10-22]. Jadi *collector* netstat *node-exporter* yang diusulkan tinjauan K-1 a tidak dapat membuktikan antrean *pod* | konstruk pengukuran | antrean *accept* dan `TcpExt` dibaca per *pod* lewat `kubectl exec … cat /proc/net/tcp* /proc/net/netstat` tiap ±6–7 s, hanya di langkah transien (tidak di kampanye) | diterapkan |
+| F28 | Emulasi HPA `k2_replay.py` dengan deret satu *pod* terukur mereproduksi lintasan kind *shipping spike* 0–120 s setelah *onset*: H2p 1 → 2 → 3 berjarak 15 s, H3 langkah kedua 30–60 s kemudian (nyata: H2p +41/+56 s, H3 +53/+83 s). Dengan kurva *ladder* K = 48 saja urutannya terbalik (H2p 53 s, H3 43 s), karena CPU satu *pod* pada *run* (K = 25) ±2,8 × T_CPU, jauh di atas kurva *ladder* | validasi model | kurva harus dari K final (M-1 b) dan deret satu *pod* dari transien B1 | diterapkan |
+| F29 | Kode HPA `groupPods`: *pod* berfase *Pending* **diabaikan**, *pod* *Running* belum Ready tanpa metrik dihitung 0 saat *scale-up*; di kind H2p tetap naik 2 → 3 dengan *pod* baru belum Ready karena rasio *pod* lama ±2,8 [F, kode `replica_calculator.go` dan data kind] | konstruk | dimodelkan di `k2_replay.py` (*pod Pending* ±2 s) | diterapkan |
+| F30 | Analisis ulang data gerbang 3 dengan kode v0.8.3 (m-11): `calibrate` menolak menghitung λ_runtuh dan r karena K tidak konvergen (*ladder* K = 48 / 22, aturan memberi K = 25 / 80; putaran berikutnya diperlukan), sesuai F21; laporan dibuat dengan r = 1,9 dari konfigurasi sesi kind; tabel memuat S_R, arah S, dan kovariat baru | analisis | `experiment-results-k2-kind/analysis/` diperbarui (tidak di-*commit*) | selesai |
+| F31 | Setelah WSL dimulai ulang, klaster kind hilang (`docker ps -a` kosong) walau *image* tetap ada; `kind-up.sh` membangunnya lagi dalam ±8 menit | lingkungan | penjaga `sleep infinity` dijalankan sebelum klaster dibuat | dicatat |
+
+**Yang masih terbuka dari tinjauan** (tidak dapat diselesaikan tanpa *cloud*, dijadwalkan): kesegaran periode HPA dan
+profil HPA di GKE (m-5), kapasitas VM e2-micro (m-3, hari pertama gerbang 4), `os.cpu_count()` di *pod* GKE (m-2,
+gerbang 1), keterulangan CPU per permintaan antar-sesi (K-2 c, *ladder*), dan langkah transien di GKE (K-1 a). Tinjauan
+ini bukan gerbang 6.

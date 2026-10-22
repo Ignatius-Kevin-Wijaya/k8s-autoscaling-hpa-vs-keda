@@ -8,8 +8,10 @@ LEARNING NOTES:
 - A middleware attaches a DB session to every request so handlers can use it.
 """
 
+import asyncio
 import logging
 import os
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
@@ -27,6 +29,10 @@ DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://auth_user:change_
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 INTERNAL_GATEWAY_SECRET = os.getenv("INTERNAL_GATEWAY_SECRET", "dev_secret_gateway_key")
 LOG_LEVEL = os.getenv("LOG_LEVEL", "info").upper()
+# Off unless > 0. asyncio.to_thread (bcrypt) runs on the loop's default executor, which has
+# min(32, os.cpu_count() + 4) threads, so the bcrypt concurrency would follow the node size.
+# Kampanye 2 fixes it (thesis_blueprint Part 19 §19.3.3, v0.8.3).
+ASYNC_EXECUTOR_THREADS = int(os.getenv("ASYNC_EXECUTOR_THREADS", "0"))
 PROMETHEUS_LATENCY_BUCKETS = (
     0.01,
     0.025,
@@ -76,6 +82,10 @@ async_session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit
 async def lifespan(app: FastAPI):
     """Runs on startup: create tables. Runs on shutdown: close DB pool."""
     logger.info("🚀 Auth Service starting up...")
+    if ASYNC_EXECUTOR_THREADS > 0:
+        asyncio.get_running_loop().set_default_executor(
+            ThreadPoolExecutor(max_workers=ASYNC_EXECUTOR_THREADS, thread_name_prefix="to-thread"))
+        logger.info("Default executor fixed at %d threads", ASYNC_EXECUTOR_THREADS)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     logger.info("✅ Database tables ensured")

@@ -2,7 +2,8 @@
 # Rendered by scripts/k2/k2_runner.py; ${...} are filled from the session config and the run plan.
 # Container as K1 (experiments/auth-service/b1-underprovisioned.yaml) except: image by reference
 # (kind: local tag loaded into the nodes; GKE: Artifact Registry @sha256 digest) with
-# IfNotPresent (pre-pulled), placement on the `sut` pool, and MAX_INFLIGHT_REQUESTS = K.
+# IfNotPresent (pre-pulled), placement on the `sut` pool, MAX_INFLIGHT_REQUESTS = K and a fixed
+# bcrypt thread pool (ASYNC_EXECUTOR_THREADS).
 # REPLICAS = 1 for B1, H2p, H3, K1; N for B2.
 apiVersion: apps/v1
 kind: Deployment
@@ -64,6 +65,10 @@ spec:
                   key: internal-gateway-secret
             - name: MAX_INFLIGHT_REQUESTS
               value: "${MAX_INFLIGHT}"
+            # bcrypt thread pool fixed (Part 19 §19.3.3 v0.8.3, m-2): the Python default at the base
+            # `sut` size n2d-standard-8 (min(32, 8 + 4) = 12), so a larger node does not change it.
+            - name: ASYNC_EXECUTOR_THREADS
+              value: "${EXECUTOR_THREADS}"
           resources:
             requests:
               cpu: "${CPU_REQUEST}"
