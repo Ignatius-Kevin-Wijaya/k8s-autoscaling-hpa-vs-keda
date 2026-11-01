@@ -71,7 +71,7 @@ CENSOR_S = 420.0                      # T_cukup censoring: the load window after
 FLOOR_COLLAPSE = 0.95                 # §23.6 floor note
 RATE_TEMPLATES = ("h3-received", "h3-served")
 MIN_PAIRS = {"RM1_first_step": 7, "other": 6}   # §23.6: 1/2^n <= 0.0083 needs n >= 7; <= 0.025 needs n >= 6
-CACHE_VERSION = 103                   # topik A per-run outcomes (separate from the K2 cache versions)
+CACHE_VERSION = 104                   # topik A per-run outcomes (separate from the K2 cache versions)
 R59_WINDOW = (190.0, 540.0)           # k6 t window of the one-pod plateau (R59; MF-1, MF-3)
 HPA_SYNC_S, WINDOW_S = 15.0, 420.0    # H3' margin m = one HPA cycle in the primary outcome (Part 23 v0.6, R61)
 
@@ -301,6 +301,33 @@ def run_outcomes(run_dir: Path, slo_ms: float, cfg: dict) -> dict:
     for key, name in (("served_per_pod_r59", "k2_served"), ("cpu_ready_per_pod_r59", "k2_cpu_ready")):
         vals = [float(v) for ts, vs in A.prom_series(run_dir, name).values() for t, v in zip(ts, vs) if lo59 <= t < hi59]
         out[key] = float(np.median(vals)) if vals else None
+    # SR-9 (gate 5, 2026-11-01): before the first scale-up, the times at which the received rate per pod passes
+    # 1.1 x L* and the H2p CPU per pod passes 1.1 x T_CPU, and their difference in rule evaluations (15 s). Read in
+    # every run; B1-hidup (no HPA) shows both signals over the whole window.
+    t_up = min((s_["ts"] for s_ in snaps if s_["ts"] >= onset and len(service_pods(s_)) > 1), default=b)
+    l_run = out["l_star_run"]
+    t_run = (out["t_cpu_m_run"] or 0) / 1000.0 or None
+
+    def first_cross(name, thr):
+        if not thr:
+            return None
+        pts = sorted((float(t), float(v)) for ts, vs in A.prom_series(run_dir, name).values() for t, v in zip(ts, vs)
+                     if onset <= t < t_up)
+        return next((t - onset for t, v in pts if v > 1.1 * thr), None)
+    t_rate, t_cpu_x = first_cross("k2_received", l_run), first_cross("k2_cpu_ready", t_run)
+    out.update(t_received_over_1_1_s=t_rate, t_h2p_over_1_1_s=t_cpu_x,
+               delta_eval_s=(t_cpu_x - t_rate) if t_rate is not None and t_cpu_x is not None else None)
+    out["delta_eval_n"] = round(out["delta_eval_s"] / HPA_SYNC_S) if out["delta_eval_s"] is not None else None
+    # SR-18: CPU per request at lambda0 (k6 t 60-120 s, after the 1 m rate window has filled), a per-run covariate of
+    # the host (Part 24 §24.16.6).
+    cpu_all = A.prom_series(run_dir, "k2_cpu_all")
+    cpr = []
+    for t in sorted({float(t) for ts, _ in cpu_all.values() for t in ts if t0 + 60.0 <= t < onset}):
+        tot = sum(v for ts, vs in cpu_all.values() for v in [_latest((ts, vs), t)] if v is not None)
+        rate = (np.searchsorted(k6_starts, t) - np.searchsorted(k6_starts, t - 60.0)) / 60.0
+        if rate > 0:
+            cpr.append(1000.0 * tot / rate)
+    out["cpu_per_request_lambda0_ms"] = float(np.median(cpr)) if cpr else None
     dq = A.read_json(run_dir / "dq.json", {})
     out["dq6_shares_outcome"] = (dq.get("DQ6") or {}).get("shares_outcome")
     out["ready_pods_max"] = max((len([p for p in service_pods(s_) if is_ready(p)]) for s_ in snaps
@@ -398,7 +425,8 @@ def h1_verdict(h1a_level, h1b, p_h1_rejected):
 SENT_RM1_H1 = {
     ("didukung", "tidak terbukti"): "Tanpa *shedding*, HPA laju yang dihitung aplikasi tidak memberi manfaat praktis "
                                     "(keduanya runtuh), juga bila metrik dilayani di *thread* terpisah. *Shedding* adalah "
-                                    "prasyarat sinyal laju yang dihitung aplikasi pada layanan ini.",
+                                    "prasyarat sinyal laju yang dihitung aplikasi pada layanan ini, pada ambang di atas "
+                                    "laju penerimaan aplikasi saat kewalahan (S14).",
     ("didukung", "didukung"): "Tanpa *shedding*, HPA laju buta karena *endpoint* metrik berbagi jalur permintaan: dengan "
                               "*endpoint* terpisah, laju lebih baik. *Shedding* adalah prasyarat hanya untuk metrik yang "
                               "dilayani jalur permintaan.",
@@ -744,6 +772,30 @@ def _interval(h):
     return f"[{fmt(h.get('lower'))}, {fmt(h.get('upper'))}]"
 
 
+def h3_mechanism(blks):
+    """SR-9 (gate 5, 2026-11-01): descriptive H3' mechanism per block. Delta_trigger = first time over 1.1 x target of
+    CPU-hidup minus laju-hidup (HPA reading); Delta_eval = rule evaluations between the received rate and H2p passing
+    1.1 x their targets in B1-hidup, where no HPA changes the pod count."""
+    d_trig, d_eval = [], []
+    for blk in blks.values():
+        c = blk["configs"]
+        cpu, rate, b1 = c.get("cpu-hidup"), c.get("laju-hidup"), c.get("b1-hidup")
+        if cpu and rate and cpu.get("t_first_ratio_over_1_1_s") is not None and rate.get("t_first_ratio_over_1_1_s") is not None:
+            d_trig.append(cpu["t_first_ratio_over_1_1_s"] - rate["t_first_ratio_over_1_1_s"])
+        if b1 and b1.get("delta_eval_n") is not None:
+            d_eval.append(b1["delta_eval_n"])
+    return {"delta_trigger_s": d_trig, "delta_trigger_median_s": float(np.median(d_trig)) if d_trig else None,
+            "delta_eval_n": d_eval, "delta_eval_median": float(np.median(d_eval)) if d_eval else None,
+            "share_delta_eval_ge_1": (sum(1 for x in d_eval if x >= 1) / len(d_eval)) if d_eval else None}
+
+
+def h3_mechanism_line(blks):
+    m = h3_mechanism(blks)
+    return (f"- Mekanisme H3′ (SR-9, deskriptif): Δ_pemicu CPU-hidup − laju-hidup median {fmt(m['delta_trigger_median_s'], 1)} s "
+            f"(n = {len(m['delta_trigger_s'])}); Δ_eval B1-hidup median {fmt(m['delta_eval_median'], 1)} evaluasi, "
+            f"porsi ≥ 1 = {fmt(m['share_delta_eval_ge_1'], 2)} (n = {len(m['delta_eval_n'])}).")
+
+
 def block_rule_lines(calib):
     """Block-rule line of Table 23.7. A calibration.json written before v0.6 has no `b_perlu_H3_berarah`: its b_perlu is
     the directional H3 number, so the report warns instead of printing it as b′_perlu (gate 3 offline check 2026-11-01)."""
@@ -828,6 +880,7 @@ def tables_md(cfg, rows, blks, inf, desc, calib):
               f"S13 terpenuhi: {lv['delta']['RM4']['condition_S13']}). Rasio per blok penuh (MF-3): "
               + (", ".join(f"{k} {fmt(v, 3)}" for k, v in lv["delta"]["RM4"]["saturation_ratio_per_block"].items()) or "—") + ".",
               f"- Kalibrasi CPU per sesi (MF-1): {lv['delta']['RM2']['calibration_note']}.",
+              h3_mechanism_line(blks),
               f"- HL H3 per sesi (kepekaan pra-registrasi, MF-1): "
               + ("; ".join(f"{s_}: n = {v['n']}, HL = {fmt(v.get('estimate'))} {_interval(v)}"
                            for s_, v in lv["delta"]["RM2"]["HL_per_session"].items()) or "—") + ".",

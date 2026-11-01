@@ -764,3 +764,27 @@ def test_behavior_findings_of_cek_6():
                                          "b": {"behavior": True, "tolerance": False},
                                          "c": {"behavior": True, "tolerance": True}}
     assert [L.autoscaler_template(c) for c in C.BEHAVIOR_CONFIGS] == ["cpu", "h2p", "h3-received", "h3-served"]
+
+
+def test_cadvisor_scrape_ignores_the_kubelet_timestamps():
+    """F-P1 (Part 24 §24.22.5, owner 2026-11-01): the cAdvisor job scrapes with honor_timestamps false, so the H2p and
+    all-pods CPU series do not depend on the evaluation phase of their rule group."""
+    text = (L.K2_DIR / "helm" / "prometheus-values.yaml").read_text(encoding="utf-8")
+    job = text[text.index("  kubernetes-cadvisor:"):text.index("  kube-state-metrics:\n    static_configs")]
+    assert "\n    honor_timestamps: false\n" in job
+    assert "metrics_path: /metrics/cadvisor" in job
+
+
+def test_sr9_h3_mechanism_and_sr18_covariate_keys():
+    """Gate 5 (2026-11-01): SR-9 Delta_trigger / Delta_eval per block and the SR-18 lambda0 covariate per run."""
+    blks = {1: {"type": "full", "configs": {"cpu-hidup": {"t_first_ratio_over_1_1_s": 48.0},
+                                            "laju-hidup": {"t_first_ratio_over_1_1_s": 57.0},
+                                            "b1-hidup": {"delta_eval_n": 1}}},
+            2: {"type": "full", "configs": {"cpu-hidup": {"t_first_ratio_over_1_1_s": 49.0},
+                                            "laju-hidup": {"t_first_ratio_over_1_1_s": 50.0},
+                                            "b1-hidup": {"delta_eval_n": 0}}}}
+    m = TA.h3_mechanism(blks)
+    assert m["delta_trigger_s"] == [-9.0, -1.0] and m["delta_trigger_median_s"] == -5.0
+    assert m["delta_eval_median"] == 0.5 and m["share_delta_eval_ge_1"] == 0.5
+    assert "Mekanisme H3′ (SR-9" in TA.h3_mechanism_line(blks)
+    assert TA.h3_mechanism({})["delta_eval_median"] is None

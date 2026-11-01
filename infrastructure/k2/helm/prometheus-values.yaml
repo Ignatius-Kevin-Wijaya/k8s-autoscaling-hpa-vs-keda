@@ -71,6 +71,11 @@ scrapeConfigs:
   # this name, but scraped directly (the chart's kubernetes-nodes-cadvisor form): the chart's ClusterRole
   # grants nodes/metrics, not the nodes/proxy K1's API-server-proxy path needed (403 in kind, 2026-10-21).
   kubernetes-cadvisor:
+    # F-P1 (Part 24 §24.22.5, owner 2026-11-01): the kubelet's cAdvisor samples carry their own collection
+    # timestamps, 1-15 s behind the scrape and irregularly spaced. With them rate(...[1m]) depends on the second at
+    # which a rule group evaluates (extrapolation in promql/functions.go): -22% for H2p on the pilot cluster, 0.90-1.14
+    # x median by phase in kind. Scrape timestamps instead: 0.94-1.00 in kind.
+    honor_timestamps: false
     scheme: https
     tls_config:
       ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt

@@ -1698,3 +1698,433 @@ penghapusan klaster (P1); ±6,4 jam di 24.19 juga belum memuatnya.
 | Kriteria henti | 24.20.4 |
 | Deviasi aktif | D15 (S-L5 dilewati untuk pilot) |
 | Tidak termasuk | kampanye; perubahan desain; pemakaian data pilot untuk uji |
+
+## 24.21 Log pilot P1, 2026-11-01 (gerbang 4; BUKAN DATA TESIS)
+
+**Ringkasan.**
+- Pilot dijalankan menurut lembar perintah 24.20, pada klaster EKS baru (P1) di akun baru. Paket disetujui pemilik
+  (24.20.6).
+- Hasil langkah:
+  - langkah 0 dan BD-1 lolos;
+  - SR-1 lolos: *pod* dengan *shedding* bertahan sampai 90 req/s;
+  - R09: C_SLO ≥ 49,5 req/s (tersensor);
+  - cek pemicu menemukan F-P1 (di bawah);
+  - **17 dari 17 *run* lolos DQ pada percobaan pertama**.
+- Klaster dihapus tanpa sisa, dan VM *runner* dimatikan. Jam klaster **8,65 jam**, di bawah batas lunak 9 jam.
+- Uji coba analisis (`k2_analysis.py report`) jalan ujung ke ujung.
+- Dengan n = 2 pasangan, semua uji "tidak dapat diputuskan", sesuai aturan n minimum. Data pilot tidak dipakai untuk uji
+  (R33).
+
+Data: `experiment-results-topik-a-eks/pilot-P1/` (±185 MB, 17 *run*, `analysis/tables.md`, `results.json`) dan
+`…/pilot-P1-r09/` (±50 MB, *ladder* R09/SR-1 dan cek pemicu). Keduanya tidak di-*commit* (ID akun, I-18). Salinan
+sementara selama pilot ada di `…/pilot-P1-interim/`.
+
+### 24.21.1 Linimasa (UTC)
+
+| Waktu | Kejadian |
+|---|---|
+| 00:55 | sesi `aws login` profil `topik-a` kedaluwarsa; pemilik login (±00:57) |
+| 00:59:28 | langkah 0 baca-saja lolos: akun baru, PAID ACTIVE, kredit di atas lantai, tanpa Organization dan Identity Center, kuota 32; sisa sumber daya hanya VM (*stopped*), disknya, ECR, *key pair*, *role*, dan SG |
+| 01:00:26 | `runner-vm.sh start` (*credit guard* lolos); 01:00:46 `build-push.sh`: *digest* sama dengan *ladder* |
+| 01:01:00 | `create-cluster.sh` mulai (jam klaster) |
+| 01:0x | kunci *host* VM di IP baru sama dengan 10-31; `copy` 01:05, `push` 01:06 |
+| 01:17:22 | eksctl: klaster dan 4 *node group* terbentuk |
+| 01:19:00 | `ExpiredTokenException` saat eksctl menunggu *add-on* EBS CSI (rc 1), dan CLI laptop juga kedaluwarsa (**E16**) |
+| ±01:29 | pemilik login ulang; *add-on* ternyata ACTIVE; 01:31:31 `create-cluster.sh --finish` rc 0 (E11) |
+| 01:31:57–01:36:12 | `install-stack.sh`, *pre-pull*, `step0-checks.sh` rc 0 (BD-1, BD-2, BD-9, BD-12 lolos) |
+| 01:32 | `runner-vm.sh access` dan `bootstrap` (VM melihat 4 *node* Ready) |
+| 01:36:35–±02:10 | langkah 6: *ladder* R09/SR-1, `ladder`, dan `calibrate` |
+| 02:11–02:30:22 | langkah 7: cek pemicu dan `calibrate` |
+| ±02:30–03:58 | diagnosa F-P1 dan pertanyaan ke pemilik; klaster menganggur ±1,4 jam |
+| ±03:58 | pemilik: "Ikuti aturan: 190m"; `t_cpu_m` 304 → 190 (salinan `k2-config.before-tcpu.json`) |
+| 03:59:29–09:29:10 | langkah 8: `run-campaign-vm.sh pilot-P1 yes`. Tanpa *scale-up* (semua *node group* sudah 1); 17 *run* masing-masing 1.150–1.172 s; *runner* keluar 0; *node group* turun ke 0 |
+| 05:18 | atas permintaan pemilik: salinan baca-saja 4 *run* selesai dianalisis di laptop (`pilot-P1-interim/`) |
+| 09:31:53–09:39:59 | `delete-cluster.sh` rc 0: `prometheus-server` ke 0 (E15), PVC terhapus tanpa tertahan, klaster terhapus 09:39:56; daftar volume dan *stack* kosong |
+| 09:30–09:4x | `runner-vm.sh fetch` (pilot-P1, pilot-P1-r09, log VM ke `pilot-P1/vm-logs/`) |
+| 09:40:52 | inventaris A6: hanya VM dan disk 20 GiB-nya |
+| 09:48:43 | `runner-vm.sh stop`; plan PAID ACTIVE (angka di `private/`) |
+
+### 24.21.2 Versi dan kriteria henti
+
+- **Versi = *ladder* 10-31:**
+  - EKS 1.35 eks.27 (`upgradePolicy` EXTENDED), server v1.35.9-eks-577a51e, kubelet v1.35.8;
+  - kernel 7.0.0-1014-aws, Ubuntu 24.04.5, containerd 2.2.1, AMI ami-039098a23ec4192f1;
+  - *add-on* vpc-cni v1.22.4-eksbuild.10, kube-proxy v1.35.3-eksbuild.62, coredns v1.13.2-eksbuild.62,
+    aws-ebs-csi-driver v1.67.2-eksbuild.1;
+  - *platform version* eks.27 di 34 catatan `eks-platform-version.log` sepanjang langkah 8.
+- **Kriteria henti:**
+  - A1 tidak terjadi;
+  - A2 lolos: AMD EPYC 7R13 di semua *node*; DQ model CPU lolos di 17 *run*;
+  - A3 lolos;
+  - A4 lolos: tanpa `dropped_iterations`;
+  - A5 lolos: `prom_restarts` tanpa perubahan di 17 *run*;
+  - A6 lolos;
+  - A8 tidak terjadi.
+- **Titik henti pilot:** BD-1 lolos; SR-1 lolos; *runner* tidak berhenti sesi.
+
+### 24.21.3 Langkah 6: R09 dan SR-1
+
+| Langkah (req/s, K = 50) | *Goodput* | p95 | *Shed* | `up` / Ready | Buta |
+|---|---|---|---|---|---|
+| 40,5 ×3 | 40,5 | 919 ms | 0% | 1 / 1 | tidak |
+| 45 ×3 | 45,0 | 914–920 ms | 0% | 1 / 1 | tidak |
+| 49,5 ×3 | 49,5 | 918–923 ms | 0% | 1 / 1 | tidak |
+| 80 | 43,32 | — (*shed*) | 45,9% | 1 / 1 | tidak |
+| 85 | 43,07 | — | 49,3% | 1 / 1 | tidak |
+| 90 | 43,30 | — | 51,9% | 1 / 1 | tidak |
+
+`calibrate` (dengan salinan putaran 1 10-30):
+
+| Angka | Pilot (klaster hari ini) | *Ladder* 10-31 | *Ladder* 10-30 |
+|---|---|---|---|
+| C_SLO | **≥ 49,5** (tersensor di puncak *grid*) | 45 | 50 |
+| P | 43,30 | 41,82 | 43,89 |
+| λ_runtuh_hidup | **> 90** (tersensor) | 100 | 125 |
+| T_CPU (kurva) | 244m | 304m | 232m |
+| CPU per permintaan pada C | 6,41 ms | 8,25 ms | 6,11 ms |
+
+- **SR-1:** margin terbukti ≥ 90 / 67,5 = 1,33 ≥ 1,25. Syarat R03 terpenuhi di klaster ini.
+- **R09:** pergeseran C ≥ +10% terhadap 45, tepat satu langkah. Aturan "> 1 langkah" tidak terpicu secara harfiah, tetapi
+  nilainya tersensor. Penggantian angka turunan adalah keputusan pemilik sebelum gerbang 5.
+- **Antarklaster:** klaster ini mirip 10-30. Jadi klaster 10-31 yang menyimpang (24.16.6). Dengan tiga klaster, CPU per
+  permintaan pada C bernilai 6,1 / 8,3 / 6,4 ms.
+
+### 24.21.4 Langkah 7: cek pemicu dan temuan F-P1
+
+| Jalur (target 304m untuk CPU) | Rasio 3 ulangan | Rerata | Toleransi R18 | Di dalam 1,10 ± toleransi |
+|---|---|---|---|---|
+| laju diterima | 1,100 / 1,100 / 1,100 | 1,100 | ±0,03 | ya |
+| laju selesai | 1,100 / 1,100 / 1,099 | 1,100 | ±0,03 | ya |
+| H2p | 0,691 / 0,660 / 0,711 | 0,687 | ±0,051 | tidak |
+| Resource | 0,876 / 0,879 / 0,881 | 0,879 | ±0,03 | tidak |
+
+- T_CPU sesi (MF-1, dari H2p) = **190m** (galat baku relatif 2,15%). Batas rasio di sesi ini: CPU 2,07, laju 1,875.
+- **F-P1 (temuan, penyebab [P]):**
+  - Pada langkah 39,6 req/s, CPU semua *pod* (`k2:container_cpu_usage_cores:rate1m`, grup `k2-diagnostics`) dan
+    *metrics-server* (Resource) sama-sama membaca 0,266 *core*. H2p (`…:rate1m_ready`, grup `k2-autoscaling-signals`)
+    membaca 0,202.
+  - Rasio berpasangan *ready/all* bermedian 0,782; pada 10-31 nilainya 1,003.
+  - Ekspresinya sama. Yang berbeda hanya grup aturan dan fase evaluasinya: *signals* pada detik 10,0 dari siklus 15 s,
+    *diagnostics* pada 0,1 s. Durasi grup ≤ 2 ms, dan hanya ada satu deret cAdvisor per kontainer.
+  - Dugaan [P]: fase evaluasi terhadap stempel waktu sampel cAdvisor.
+- **Keputusan pemilik (±03:58):** "Ikuti aturan: 190m" (R17/MF-1: satu T_CPU untuk CPU-hidup dan CPU-mati).
+  - Akibatnya, CPU-mati (Resource) membaca 0,266 / 0,190 = 1,40 pada 1,1 × L\*, sehingga memicu lebih awal daripada
+    pemicu yang setara.
+  - Di *run*, CPU-mati pertama melewati 1,1 × target pada +18 s dan +41 s; laju-hidup pada +50–57 s.
+  - Hal ini dicatat untuk gerbang 5. Pilihannya: T_CPU per jalur (R17), atau memperbaiki fase grup aturan. Keduanya
+    mengubah templat atau *values*, jadi gerbang 3 terbuka lagi.
+
+### 24.21.5 Langkah 8: hasil 17 *run* (deskriptif, n = 2 per konfigurasi; bukan data tesis)
+
+| Konfigurasi | Fraksi buruk (median [min, maks]) | Replika maks | T_cukup-Ready (s) | Pertama > 1,1 × target (s) | Sinyal |
+|---|---|---|---|---|---|
+| B1-mati | 0,989 [0,989; 0,990] | 1 | — | — | — |
+| CPU-mati | 0,145 [0,131; 0,158] | 5 | 38; 61 | 18; 41 | tersedia; `up` = 0 di 7–9% sampel |
+| laju-mati | 0,990 [0,990; 0,990] | 1 | tidak tercapai | — | buta ±93% |
+| laju-mati-T | 0,990 [0,990; 0,990] | 1 | tidak tercapai | — | *scrape* bertahan; penghitung kurang |
+| B1-hidup | 0,811 [0,799; 0,822] | 1 | — | — | — |
+| CPU-hidup | 0,111 [0,106; 0,117] | 3 | 68; 69 | 48; 49 | tersedia |
+| laju-hidup | 0,120 [0,112; 0,127] | 2 | 77; 70 | 57; 50 | tersedia (buta 2–8%) |
+| dilayani-hidup | 0,144 [0,139; 0,148] | 2 | 81; 86 | 66; 66 | tersedia (kurang 7%) |
+| dilayani-mati (n = 1) | 0,990 | 1 | tidak tercapai | — | buta 95% |
+
+**Selisih per blok (blok 1; blok 2) dan SD:**
+
+| Kontras | Blok 1; blok 2 | SD | HL | Catatan |
+|---|---|---|---|---|
+| S1a = B1-hidup − laju-hidup | 0,672; 0,710 | 0,027 | 0,691 | — |
+| S1b = B1-mati − laju-mati | −0,0001; −0,0012 | 0,0008 | — | di lantai |
+| S5 = laju-mati − laju-mati-T | −0,0001; 0,0005 | 0,0004 | — | sesuai prediksi SR-5 "tidak terbukti" |
+| S2 = laju-mati − CPU-mati | 0,859; 0,832 | 0,019 | — | CPU-mati diuntungkan F-P1 |
+| S3 = CPU-hidup − laju-hidup | −0,022; 0,004 | 0,018 | −0,0085 | di dalam ±m |
+| S4a = dilayani-hidup − laju-hidup | 0,021; 0,027 | 0,004 | 0,024 | — |
+
+**Angka untuk gerbang 5:**
+- m sementara = 0,811 × 15 / 420 = **0,0290**. Di transien 10-31 nilainya 0,0338.
+- Rasio jenuh RM4 dari B1-hidup per blok penuh: 1,114 / 1,108, jadi baris "≥ 1". Syarat S13 tidak terpenuhi di klaster
+  ini.
+- Efek perlindungan langsung *shedding* (B1-mati − B1-hidup) = 0,178.
+- Perbandingan dengan proksi: SD S3 dari 2 blok 0,018, sedangkan proksi K1 0,024 (SR-10). Dua pasangan belum cukup untuk
+  memilih b.
+
+### 24.21.6 Jam dan biaya [H, tarif 24.13.5]
+
+| Pos | Jam | US$ |
+|---|---|---|
+| *Node* (±01:13 sampai *scale-down* ±09:30) | ±8,3 | ±4,2 |
+| *Control plane* (01:01:00–09:39:56) | 8,65 | ±0,87 |
+| VM *runner* (01:00:26–09:48:43) | 8,8 | ±0,17 |
+| **Total** | **klaster 8,65 jam** | **±US$5,2** |
+
+Biaya ini di atas perkiraan paket (±US$4,3, terburuk ±US$4,8), tetapi di bawah plafon batas keras (±US$7,5).
+Penyebabnya klaster menganggur ±1,4 jam saat menunggu keputusan F-P1, dan ±10 menit saat menunggu login ulang (E16).
+Semua dibayar dari kredit. Tagihan sebenarnya dibaca pemilik di Billing → Credits ±24 jam kemudian.
+
+### 24.21.7 Temuan dan deviasi
+
+- **E16 sesi `aws login` kedaluwarsa** ±16–22 menit setelah login: eksctl berhenti dengan `ExpiredTokenException`, dan
+  CLI laptop juga. Penyebabnya [BD]: pada 10-31 sesi bertahan ±4 jam.
+  - Pemulihan: login ulang, lalu `create-cluster.sh --finish` (E11).
+  - Langkah panjang aman karena berjalan di VM dengan *role* *instance*.
+  - Usul: login tepat sebelum `create-cluster.sh`, dan cek `sts` sebelum setiap langkah laptop.
+- **F-P1 H2p ≠ Resource** (24.21.4): keputusan pemilik "Ikuti aturan". Perbaikannya diputuskan sebelum gerbang 5.
+- **Batas lunak:** tidak terlewati (8,65 jam).
+- **Tanpa deviasi desain.** Semua langkah mengikuti 24.20.3. Waktu tunggu bukan deviasi.
+- **Sisa perkakas:**
+  - `run-campaign-vm.sh` melewati *scale-up* dengan benar;
+  - E15 bekerja;
+  - E10 tidak terpicu;
+  - E11 terbukti.
+
+### 24.21.8 Status gerbang 4 dan langkah berikutnya
+
+- **Sudah:**
+  - gladi lengkap jalur kampanye;
+  - DQ 17/17;
+  - uji coba analisis lengkap (`analysis/tables.md`);
+  - R09 dan SR-1 terukur;
+  - kalibrasi MF-1;
+  - angka awal m dan rasio jenuh.
+- **Belum (pekerjaan gerbang 4, tanpa biaya *cloud*):**
+  1. simulasi daya b (SR-10) dengan varians pilot, lalu keputusan b_H3′;
+  2. m dibekukan (R61, `h3_margin`);
+  3. keputusan atas F-P1 (T_CPU per jalur atau perbaikan fase), R09 (C ≥ 49,5 tersensor), dan baris H4a (rasio ≥ 1 di
+     klaster ini);
+  4. draf tabel dan gambar BAB 4 dari `tables.md`;
+  5. saran tinjauan yang dijadwalkan sebelum gerbang 5 (Part 23 §23.18).
+- **Sesudah itu:**
+  - gerbang 5: pembekuan, *commit* + *tag*;
+  - gerbang 6: *red team* bersama pembimbing; S-L5 tetap dibutuhkan;
+  - gerbang 7: daftar periksa peluncuran;
+  - kampanye.
+
+## 24.22 Analisis gerbang 4 sesudah pilot (2026-11-01, tanpa biaya *cloud*)
+
+**Permintaan pemilik:** "Ya, lanjutkan" (simulasi daya b dan keputusan F-P1). Data: `experiment-results-topik-a-eks/pilot-P1/`
+(`analysis/results.json`). Kode yang dipakai: `k2_topik_a.b_rule_equiv` (R47 v0.6), tanpa perubahan.
+
+### 24.22.1 m (R61), dari aturan tertulis
+
+m = median fraksi buruk B1-hidup pilot × 15 / 420 = 0,8108 × 15 / 420 = **0,0290** (B1-hidup 0,7994 dan 0,8223).
+- Sebagai pembanding, transien 10-31 memberi 0,0338.
+- Menurut R61, nilai ini dibekukan sebagai `h3_margin` sebelum gerbang 5.
+
+### 24.22.2 Varians dan simulasi daya b′ (SR-10)
+
+**Derau per *run*** dihitung dari empat konfigurasi hidup yang tidak di lantai: CPU-hidup, laju-hidup, dilayani-hidup, dan
+B1-hidup, masing-masing 2 *run*.
+- SD gabungan per *run* = 0,0108 (df 4).
+- SD selisih di dalam blok = √2 × 0,0108 = **0,0153**. Ini mengasumsikan tanpa korelasi di dalam blok, jadi konservatif.
+- Dari dua blok langsung: SD S3 = 0,0183 (df 1).
+
+**Simulasi** b′_perlu = b terkecil dengan P(setara) ≥ 0,8, dengan S3 = δ = 0,0119, m = 0,0290, uji eksak HL 95% (TOST),
+20.000 ulangan [H]:
+
+| SD selisih | Asal | b′_perlu | P(setara) pada b = 10 |
+|---|---|---|---|
+| 0,0153 | titik estimasi pilot | 10 | 0,86 |
+| 0,0183 | dua blok pilot | 13 | 0,73 |
+| **0,0238** | **batas atas 80% satu sisi dari SD pilot (df 4)** | **19** | 0,51 |
+| 0,0240 | proksi K1 (R47) | 19 | 0,50 |
+| 0,0296 | batas atas 90% | 27 | 0,33 |
+| 0,0363 | batas atas 95% | 40 | 0,18 |
+
+**Dasar aturan batas atas:** Browne, R. H. (1995). On the use of a pilot sample for sample size determination.
+*Statistics in Medicine*, 14(17), 1933–1940, doi:10.1002/sim.4780141709 [F, metadata dan abstrak Crossref dibaca
+2026-11-01].
+- Abstraknya menyebut bahwa SD pilot apa adanya kemungkinan besar memberi daya sebenarnya di bawah rencana.
+- Batas atas satu sisi 100(1 − γ)% dari SD memberi ukuran sampel yang cukup pada sedikitnya 100(1 − γ)% studi.
+- Tingkat γ tidak ditetapkan di abstrak, jadi γ = 0,2 (80%) adalah pilihan konvensi [DEC; teks lengkap tidak dapat
+  dibuka].
+
+**Kepekaan:** b′_perlu sangat peka terhadap SD (10 → 40). Dua *run* per konfigurasi memberi df kecil.
+
+**Akibat biaya** [H]: satu blok H3 = 2 *run* ≈ 0,65 jam klaster ≈ US$0,4.
+- b_H3′ = 19 berarti 9 blok H3, bukan 3. Kampanye menjadi 10 × 8 + 9 × 2 + 3 = **101 *run***, ±37 jam klaster, +±US$2,4
+  terhadap b = 13.
+
+### 24.22.3 Opsi atas F-P1, R09, dan baris H4a
+
+| Butir | Opsi | Dasar | Kepekaan | Rekomendasi |
+|---|---|---|---|---|
+| **F-P1** (H2p ±22% di bawah Resource) | **(a) T_CPU per jalur:** CPU-hidup memakai T dari H2p dan CPU-mati memakai T dari Resource, keduanya = bacaan jalur pada 1,1 × L\* / 1,1 | rumus R17 diterapkan per jalur; cek pemicu sudah mengukur keduanya (R18) | memulihkan "pemicu tunak setara" untuk H2 dan H3′. Butuh kunci konfigurasi baru, templat `cpu.yaml`, `k2_checks trigger`, dan uji, sehingga gerbang 3 terbuka lagi (cek kind, ±½ hari, tanpa biaya *cloud*) | **ya** |
+| | (b) cari dan perbaiki sumber selisih (fase grup aturan) | penyebab [P] | memindahkan aturan H2p keluar dari grup sinyal merusak syarat "satu grup" H3′; hasilnya belum pasti | tidak sekarang; dapat dicek di kind |
+| | (c) tetap satu T_CPU dari H2p (aturan sekarang) + batasan BAB 5 | R17 apa adanya | CPU-mati memicu pada ±0,79 × beban pemicu setara. Arah H2 kokoh (laju-mati buta), tetapi besar S2 dibesar-besarkan, padahal H2 dibaca sebagai besar efek | tidak |
+| **R09** (C ≥ 49,5 tersensor vs 45) | **tetap angka *ladder* 10-31** (L\* 36, λp 67,5, K 50); T_CPU per sesi (MF-1) | R09: diganti hanya bila bergeser > 1 langkah, dan di sini tepat 1 langkah; mengganti angka berarti transien R03 baru | variasi antarklaster dilaporkan per sesi (batas rasio, rezim RM4) | **ya** |
+| **H4a** (rasio jenuh 1,11 di klaster ini) | tanpa perubahan; baris RM4 ditentukan kampanye (MF-3) | aturan 23.6 sudah memuat baris "≥ 1" dan "kedua sisi 1" | klaim RM4 (3) kemungkinan tidak dapat dibuat; uji tetap jalan | **ya** (SR-14 tetap tidak direkomendasikan) |
+
+### 24.22.4 Pembahasan dengan pemilik (2026-11-01): dasar tiap opsi
+
+Pemilik menunda keputusan dan meminta dasarnya dulu ("Untuk batas atas 90% ada referensinya? … Bisa jelaskan F-P1? … R09
+solusi yang paling tepat apa?").
+
+**Tingkat batas atas SD pilot.**
+- Literatur:
+  - Browne (1995), doi:10.1002/sim.4780141709;
+  - Kieser & Wassmer (1996), *Biometrical Journal* 38(8), 941–949, doi:10.1002/bimj.4710380806.
+- Keduanya menyatakan bahwa batas atas satu sisi 100(1 − γ)% memberi daya rencana dengan peluang ≥ 1 − γ [F, abstrak
+  Crossref dibaca 2026-11-01]. Tidak satu pun abstrak menetapkan γ.
+- Jadi 80% dan 90% sama-sama penerapan aturan yang berbasis. Yang berbeda hanya **tingkatnya**, dan tingkat itu pilihan
+  pemilik [DEC].
+- 80% sejalan dengan konvensi daya 0,8 yang sudah dipakai (Cohen 1988, R47).
+- Sim & Lewis (2012), doi:10.1016/j.jclinepi.2011.07.011, mengutip keduanya, tetapi abstraknya tidak tersedia di Crossref.
+
+**F-P1, dasar yang terverifikasi** [F, kode `promql/functions.go` dan `rules/group.go` cabang `main`, serta dok konfigurasi,
+dibaca 2026-11-01]:
+- `rate()` mengekstrapolasi ke tepi jendela hanya bila jarak sampel ke tepi < 1,1 × rerata jarak antarsampel. Bila jarak
+  itu ≥ ambang, ekstrapolasi hanya setengah rerata jarak.
+- `honor_timestamps` bawaan `true`: stempel waktu dari target dipakai.
+- Fase evaluasi grup aturan = hash (nama, berkas) modulo *interval*. Jadi fasenya tetap per grup dan berbeda antargrup.
+  Grup mendukung `query_offset`.
+
+**F-P1, yang belum terverifikasi** [BD]: apakah sampel `container_cpu_usage_seconds_total` dari kubelet/cAdvisor membawa
+stempel waktu sendiri (sumber cAdvisor tidak terbuka).
+
+**F-P1, dugaan mekanisme** [P]: bila sampel CPU membawa stempel waktu pengumpulan kubelet yang lebih tua daripada saat
+*scrape*, maka pada fase evaluasi tertentu sampel terbaru di jendela 60 s berumur ≥ 16,5 s.
+- Ekstrapolasi ujung lalu hanya 7,5 s, sehingga `rate` membaca rendah sekitar (gap − 7,5) / 60. Contoh: gap 20 s → −21%,
+  cocok dengan −22% yang teramati.
+- Grup lain dengan fase berbeda tidak terkena.
+- *metrics-server* menghitung dari dua sampel tanpa ekstrapolasi, jadi bacaannya benar.
+
+**F-P1, rekomendasi direvisi:**
+1. Verifikasi di kind (tanpa biaya): bandingkan `timestamp(container_cpu_usage_seconds_total)` dengan waktu *scrape*, dan
+   rasio *ready/all* pada beberapa fase atau `query_offset`.
+2. Bila terbukti, perbaiki di sumber dengan `honor_timestamps: false` untuk *job* cAdvisor. Kedua jalur CPU lalu membaca
+   nilai yang benar. Perubahan ini menyentuh *values* Prometheus, jadi gerbang 3 terbuka lagi. MF-1 tetap jadi pengaman.
+3. T_CPU per jalur hanya menambal, dan tidak menangani bias yang berbeda per *pod* sesudah *scale-up*.
+
+**R09, rekomendasi:**
+- Tetap pakai angka mutlak *ladder* 10-31 (L\* 36, λp 67,5, K 50), sesuai aturan tertulis.
+- Jadikan ukur ulang R09 + margin SR-1 sebagai cek awal setiap sesi kampanye dengan aturan henti yang dipra-registrasi
+  (±35 menit per sesi).
+- Laporkan C_SLO, batas rasio, dan rezim RM4 per sesi.
+- Alternatif yang ditimbang: menurunkan angka dari klaster pilot (perlu transien R03 baru dan margin ≥ 93,75 req/s, ±1–1,5
+  jam *cloud*), atau angka relatif per sesi (perubahan desain).
+
+### 24.22.5 Verifikasi F-P1 di kind (2026-11-01; DATA KIND, BUKAN DATA TESIS)
+
+**Pemilik:** "Ya, verifikasi di kind". Data: `experiment-results-topik-a-kind/fp1-2026-11-01/` (`probe-a-honor-true.json`,
+`probe-b-honor-false.json`, `honor-false-override.yaml`, log *ladder*). Skrip: `fp1probe.py` (baca-saja ke Prometheus).
+- Klaster kind dibuat ulang dengan `kind-up.sh` (topik A). Rasio jam WSL 1,045 tidak memengaruhi cek ini, karena yang
+  dibandingkan stempel waktu di jam yang sama.
+- Beban: *ladder* 20 req/s (K = 50) pada satu *pod*. *Ladder* pertama gagal di `rollout status` (180 s) sebelum k6 jalan,
+  jadi diulang.
+
+| Ukuran (beban 20 req/s, satu *pod*) | `honor_timestamps` bawaan (`true`) | `honor_timestamps: false` (*job* `kubernetes-cadvisor`) |
+|---|---|---|
+| Waktu *scrape* − stempel waktu sampel `container_cpu_usage_seconds_total` | 1,1–14,9 s | 0,0 s |
+| Jarak antarsampel | 13,8–19,5 s | 15,0–16,6 s |
+| `rate(…[1m])` per detik evaluasi dalam siklus 15 s, sebagai × median (5 menit) | **0,90–1,14** (rendah di detik 14, tinggi di detik 8–11) | **0,94–1,00** |
+| Rasio H2p / semua *pod* (fase grup kind: sinyal 4,3 s, diagnostik 9,4 s) | 1,00 (kebetulan) | 1,00 |
+
+**Kesimpulan [F, kind]:**
+- Sampel CPU dari kubelet/cAdvisor membawa stempel waktu sendiri yang tertinggal dan tidak teratur, dan Prometheus
+  memakainya. Ditambah aturan ekstrapolasi `rate()` (24.22.4), hasil `rate[1m]` bergantung pada detik evaluasi grup aturan
+  sampai ±10–14%.
+- Di klaster pilot, grup sinyal (H2p) jatuh pada fase rendah (−22%), sedangkan grup diagnostik tidak.
+- `honor_timestamps: false` menghapus selisih stempel waktu dan mempersempit rentang per fase dari 24% menjadi 6%. Sisa
+  ±6% berasal dari nilai kubelet yang belum diperbarui di antara dua *scrape* [P].
+- *metrics-server* tidak terkena, karena menghitung dari dua sampel bertimestamp.
+
+**Usulan (keputusan pemilik):**
+- `honor_timestamps: false` untuk *job* `kubernetes-cadvisor` di `infrastructure/k2/helm/prometheus-values.yaml`.
+  Ini perubahan implementasi pada jalur ukur, untuk kedua jalur CPU.
+- MF-1 tetap jalan, dan cek pemicu per sesi menjadi pengaman: rasio H2p dan Resource harus berada di dalam toleransi R18.
+- T_CPU per jalur tidak diperlukan selama kedua jalur sepakat.
+- Gerbang 3 terbuka lagi sampai *pipeline* dicek di kind dengan *values* baru: cek pemicu + satu blok + laporan, ±1–2 jam,
+  tanpa biaya *cloud*.
+- Klaster kind dibiarkan menyala untuk cek itu.
+
+### 24.22.6 Keputusan pemilik dan cek ulang gerbang 3 di kind (2026-11-01)
+
+**Keputusan pemilik** (sesudah 24.22.4–24.22.5):
+
+| Butir | Kata pemilik | Akibat |
+|---|---|---|
+| F-P1 | "Terapkan + cek kind" | `honor_timestamps: false` untuk *job* `kubernetes-cadvisor` di `infrastructure/k2/helm/prometheus-values.yaml`; uji `test_cadvisor_scrape_ignores_the_kubelet_timestamps`; `run_tests.py` 81/81; Part 23 R20 |
+| Blok H3′ | "Batas atas 80%: b = 19" | b_H3′ = 19, b_max ≥ 19; BB SD SR-10 ditutup (Part 23 R47) |
+| R09 | "Tetap + cek per sesi" | angka *ladder* 10-31 tetap; *ladder* R09 + SR-1 di awal setiap sesi dengan aturan henti (Part 23 R09) |
+| m | aturan R61 | m = 0,0290 dibekukan dari pilot |
+
+Hasilnya Part 23 v0.6.2 (kampanye 101 *run*, ±40 jam klaster). Perubahan *values* Prometheus membuka gerbang 3 lagi.
+
+**Cek ulang gerbang 3 di kind** (`experiment-results-topik-a-kind/fp1-2026-11-01/`, `gate3.log`, DATA KIND):
+
+| Cek | Hasil |
+|---|---|
+| `install-stack.sh` (topik A) dengan *values* *repo* | rc 0; konfigurasi Prometheus yang dimuat memuat `job_name: kubernetes-cadvisor` dengan `honor_timestamps: false` |
+| Cek pemicu (`k2_checks.py trigger`; bagian *live* di WSL, analisis `--reuse` di Windows karena Python WSL tanpa numpy) | 48/48 *poll* memuat keempat `currentMetrics`. Rasio terhadap target: laju diterima 1,059 / 1,055 / 1,044 dan laju selesai 1,059 / 1,055 / 1,044 (kind meregang waktu, rasio jam WSL 1,045); **H2p 0,949 / 0,939 / 0,984 (rerata 0,957) dan Resource 0,939 / 0,959 / 0,967 (0,955) → H2p / Resource = 1,00**; di klaster pilot sebelum perbaikan 0,78 |
+| *Run* tunggal CPU-hidup *spike* (`singles/g3-ship-cpu-hidup-spike-115617`) | DQ1–DQ9 lolos; deret `k2_cpu_all`, `k2_cpu_ready`, dan *throttling* terekspor; tanpa `dropped_iterations`; fraksi buruk 0,138 (kind, indikatif) |
+| Laporan analisis | tidak berubah oleh perbaikan ini; sudah diuji ujung ke ujung (24.19.1, 24.21) |
+
+Dua kesalahan operator terjadi, dan keduanya bukan cacat perkakas:
+- bagian analisis cek pemicu dijalankan dengan Python WSL tanpa numpy, lalu diulang dengan `--reuse` di Windows;
+- *tag* *run* tunggal berhuruf besar ("G3") ditolak Kubernetes, lalu diulang dengan "g3".
+
+**Gerbang 3 lolos lagi 2026-11-01** (pemilik: "Ya, tutup"). Klaster kind dihapus sesudah cek ini.
+
+## 24.23 Gerbang 4 dan 5; gerbang 6 dan S-L5 dilewati (2026-11-01)
+
+**Keputusan pemilik:** "Lakukan gerbang 5 dan gerbang 4. Skip gerbang 6, dan S-L5." Tidak ada perintah *cloud* dan
+tidak ada biaya.
+
+### 24.23.1 Gerbang 4 (pilot dan uji coba analisis): LOLOS 2026-11-01
+
+| Syarat protokol | Bukti |
+|---|---|
+| Pilot *cloud* | pilot P1, 17/17 *run* lolos DQ (24.21) |
+| Analisis lengkap dan draf tabel/gambar | `pilot-P1/analysis/tables.md` (semua tabel 23.6, 23.7, 23.5.5, 23.5.6); gambar draf `pilot-P1/analysis/figures/fig-pilot-fraksi-buruk.png` (fraksi buruk per konfigurasi dan blok) dan `fig-pilot-pod-ready-blok1.png` (*pod* Ready per konfigurasi hidup) |
+| Cek definisi keluaran | lihat di bawah |
+| Varians dan jumlah ulangan lewat simulasi | 24.22.2: b_H3′ = 19 (batas atas 80% SD pilot) |
+| Pembekuan m | m = 0,0290 (24.22.1) |
+
+**Cek definisi keluaran** (data pilot, 17 *run*):
+
+| Keluaran | Definisi dan satuan | Cek |
+|---|---|---|
+| Fraksi permintaan buruk (primer) | porsi permintaan k6 dengan mulai di t [120, 540) s yang gagal (status ≠ 2xx/3xx, termasuk 503 *shed* dan *timeout*) atau lambat (> SLO 1.000 ms); tanpa satuan | identitas fraksi buruk = gagal + lambat: selisih maksimum 1,1 × 10⁻¹⁶ |
+| *Error rate* | porsi gagal = ditolak (503) + gagal lain | identitas tepat (selisih 0,0); **rangkap dengan fraksi buruk**, jadi hanya sekunder (komposisi) |
+| *Goodput* | permintaan sukses per detik di jendela (req/s) | CPU-mati 58,5, laju-mati 1,2 req/s pada k6 66,8 req/s, wajar |
+| T_cukup-Ready / -sehat | detik sejak *onset* sampai *pod* Ready ≥ N_perlu (dan sehat), disensor 420 s | CPU-hidup 68–69 s, laju-hidup 70–77 s; tanpa HPA tersensor 420 s |
+| Waktu pertama > 1,1 × target | detik sejak *onset*, dari bacaan HPA (`status.currentMetrics`) | yang diukur adalah bacaan HPA, bukan deret Prometheus; deret Prometheus dibaca terpisah oleh SR-9 (`t_received_over_1_1_s`, `t_h2p_over_1_1_s`) |
+| Status sinyal tiga komponen | porsi *snapshot* HPA dengan metrik tak tersedia / kurang / *pod* NotReady (detik-*pod*) | laju-mati tak tersedia 0,93; laju-mati-T 0 tak tersedia tetapi 0,39 kurang; konsisten dengan mekanismenya |
+| Replika-detik, CPU-detik | integral di jendela (*pod*·s, *core*·s) | CPU-mati 1.875 *pod*·s (maks 5 *pod*) |
+| Δ_pemicu, Δ_eval (SR-9) | detik dan jumlah evaluasi 15 s | pilot: Δ_pemicu median −4,8 s; Δ_eval B1-hidup 1 dan 0 |
+| CPU per permintaan pada λ0 (SR-18) | ms per permintaan, k6 t 60–120 s | 5,3–6,4 ms (klaster pilot) |
+
+Tidak ada keluaran yang mengukur hal di luar definisinya. Satu rangkap (*error rate* di dalam fraksi buruk) dicatat sebagai
+komposisi, bukan uji.
+
+### 24.23.2 Gerbang 5 (pembekuan pra-registrasi): LOLOS 2026-11-01
+
+- **Saran tinjauan yang dijadwalkan sudah diterapkan** (Part 23 §23.21):
+  - teks: SR-3 (S14 dan anak kalimat H1, juga di kode `SENT_RM1_H1`), SR-5, SR-7, SR-11 (S15), SR-13, SR-15, SR-17, SR-19;
+  - kode: SR-9 (`run_outcomes`: `t_received_over_1_1_s`, `t_h2p_over_1_1_s`, `delta_eval_s`, `delta_eval_n`; `h3_mechanism`
+    dan baris laporan) dan SR-18 (`cpu_per_request_lambda0_ms`); `CACHE_VERSION` 104;
+  - uji `run_tests.py` 82/82.
+- **Yang dibekukan:** hipotesis dan aturan keputusan (23.4–23.7), register (23.11), dan 23.21, sebagai Part 23 v0.7.
+- **Isi pembekuan:**
+  - satu keluaran primer;
+  - uji dan keluarga Holm;
+  - margin kesetaraan H1b (δ) dan H3′ (m = 0,0290);
+  - aturan DQ dan ulang;
+  - b_H3′ = 19;
+  - angka *ladder* dan aturan sesi (R09, MF-1, F-P1).
+- **Commit dan *tag* `topik-a-prereg-v0.7`** (lihat `git log`). Perubahan sesudah ini ditulis sebagai eksploratori atau
+  deviasi bertanggal.
+
+### 24.23.3 Deviasi: gerbang 6 dan S-L5 dilewati
+
+| # | Waktu | Deviasi | Kata pemilik | Risiko yang diterima |
+|---|---|---|---|---|
+| D16 | 2026-11-01 | Gerbang 6 (*red team* independen atas rencana beku bersama pembimbing) dilewati. Tinjauan pasca-*ladder* 2026-10-31 (D11) dan perbaikannya sudah ada, tetapi bukan atas rencana beku dan bukan bersama pembimbing | "Skip gerbang 6" | cacat yang baru terlihat oleh penguji atau pembimbing sesudah kampanye; tidak ada daftar *must-fix* gerbang 6 |
+| D17 | 2026-11-01 | S-L5 (persetujuan prinsip pembimbing atas judul, rumusan masalah, dan hipotesis) dilewati juga untuk kampanye, bukan hanya *ladder* dan pilot (D1, D15). Rumusan kini memuat H3′ dan H5 | "Skip … S-L5" | pembimbing menolak atau meminta perubahan rumusan sesudah ±US$25–30 dan ±40 jam klaster terpakai |
+
+**Status gerbang:** gerbang 1–5 lolos; gerbang 6 dilewati (D16). Gerbang 7 (daftar periksa peluncuran) adalah langkah
+berikutnya sebelum kampanye. Isinya:
+- persetujuan biaya, batas, dan kriteria henti oleh pemilik;
+- versi yang ditangkap otomatis;
+- isolasi *pool*;
+- *pod* baru tiap *run*;
+- urutan acak per sesi.
