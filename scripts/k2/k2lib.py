@@ -28,6 +28,47 @@ AUTOSCALED = ("h2p", "h3", "k1")
 PATTERNS = ("spike", "gradual")
 SHORT = {"auth-service": "auth", "shipping-rate-service": "ship"}
 
+# ── Topik A (Part 23 §23.5.1, §23.5.3): configurations and block types ─────────
+# Session config key "design": "topik-a" selects them; without it everything is K2. Per configuration: the HPA
+# template (None = no autoscaler, 1 pod), shedding on (MAX_INFLIGHT_REQUESTS = K) or off (0), and where the pod
+# serves its metrics ("thread" = METRICS_PORT daemon-thread server, laju-mati-T only).
+TOPIK_A = {
+    "b1-mati": {"autoscaler": None, "shedding": False, "metrics": "service"},
+    "cpu-mati": {"autoscaler": "cpu", "shedding": False, "metrics": "service"},
+    "laju-mati": {"autoscaler": "h3-received", "shedding": False, "metrics": "service"},
+    "laju-mati-t": {"autoscaler": "h3-received", "shedding": False, "metrics": "thread"},
+    "b1-hidup": {"autoscaler": None, "shedding": True, "metrics": "service"},
+    "cpu-hidup": {"autoscaler": "h2p", "shedding": True, "metrics": "service"},
+    "laju-hidup": {"autoscaler": "h3-received", "shedding": True, "metrics": "service"},
+    "dilayani-hidup": {"autoscaler": "h3-served", "shedding": True, "metrics": "service"},
+    "dilayani-mati": {"autoscaler": "h3-served", "shedding": False, "metrics": "service"},   # descriptive (23.5.6 B)
+}
+TOPIK_A_BLOCKS = {
+    "full": ("b1-mati", "cpu-mati", "laju-mati", "laju-mati-t", "b1-hidup", "cpu-hidup", "laju-hidup", "dilayani-hidup"),
+    "h3": ("cpu-hidup", "laju-hidup"),
+    "lp2": ("b1-mati", "cpu-mati", "laju-mati", "b1-hidup", "cpu-hidup", "laju-hidup"),
+}
+TOPIK_A_SERVED_OFF = "dilayani-mati"
+TOPIK_A_HPAS = ("h2p", "cpu", "h3-received", "h3-served", "trigger", "fresh")   # HPA name suffixes (templates)
+# The CPU-mati metric path (Resource metrics API), watched by DQ5 in topik A (owner decision 2026-10-28, Part 24 G-3):
+# metrics-server (kind: the chart of kind-up.sh; EKS since Part 23 v0.5.3: the same chart, install-stack.sh; GKE: the
+# managed Deployment) and gke-metrics-agent (GKE only, Performance HPA profile; no such pods on kind or EKS). Pods in
+# kube-system whose name starts with one of these prefixes.
+TOPIK_A_METRIC_PATH_NS = "kube-system"
+TOPIK_A_METRIC_PATH_PREFIXES = ("metrics-server", "gke-metrics-agent")
+
+
+def design(cfg: dict) -> str:
+    return "topik-a" if cfg.get("design") == "topik-a" else "k2"
+
+
+def is_autoscaled(config: str) -> bool:
+    return config in AUTOSCALED or (config in TOPIK_A and TOPIK_A[config]["autoscaler"] is not None)
+
+
+def autoscaler_template(config: str) -> str:
+    return TOPIK_A[config]["autoscaler"] if config in TOPIK_A else config
+
 
 class K2Error(RuntimeError):
     pass

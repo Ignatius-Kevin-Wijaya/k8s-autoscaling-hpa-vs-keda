@@ -3,6 +3,9 @@
 # b1-underprovisioned.yaml) except: image by reference with IfNotPresent (pre-pulled), placement on
 # the `sut` pool, MAX_INFLIGHT_REQUESTS = K and BULKHEAD_SLOTS = W (the new slot-limited design,
 # §19.3.5; 0 = the K1 behaviour). REPLICAS = 1 for B1, H2p, H3, K1; N for B2.
+# Topik A (Part 23): METRICS_MODE "thread" + METRICS_PORT > 0 only for laju-mati-T (metrics from a daemon-thread
+# server; Prometheus then scrapes only that port, prometheus-values.yaml). Every other configuration, and K2,
+# renders METRICS_MODE "service" and METRICS_PORT 0 (= off, the service default): no change in behaviour.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -21,6 +24,9 @@ spec:
       labels:
         app: shipping-rate-service
         k2-run: ${RUN_LABEL}
+        k2-metrics: ${METRICS_MODE}
+      annotations:
+        k2-metrics-port: "${METRICS_PORT}"
     spec:
       nodeSelector:
         k2-pool: sut
@@ -53,6 +59,8 @@ spec:
               value: "${MAX_INFLIGHT}"
             - name: BULKHEAD_SLOTS
               value: "${BULKHEAD_SLOTS}"
+            - name: METRICS_PORT
+              value: "${METRICS_PORT}"
           resources:
             requests:
               cpu: "${CPU_REQUEST}"

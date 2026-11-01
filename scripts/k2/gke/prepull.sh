@@ -12,7 +12,11 @@ source "${1:?usage: prepull.sh <images.env>}"
 
 containers=""
 i=0
-for img in "${AUTH_IMAGE}" "${SHIPPING_IMAGE}" "${CARRIER_IMAGE}" "${K6_IMAGE}" "${POSTGRES_IMAGE}"; do
+# Topik A (K2_DESIGN=topik-a, Part 23) has no auth-service and no auth-db: their images are not pulled.
+images=("${AUTH_IMAGE:-}" "${SHIPPING_IMAGE}" "${CARRIER_IMAGE}" "${K6_IMAGE}" "${POSTGRES_IMAGE}")
+[[ "${K2_DESIGN:-k2}" == topik-a ]] && images=("${SHIPPING_IMAGE}" "${CARRIER_IMAGE}" "${K6_IMAGE}")
+for img in "${images[@]}"; do
+  [[ -n "${img}" ]] || continue
   containers+="
         - name: pull-${i}
           image: ${img}

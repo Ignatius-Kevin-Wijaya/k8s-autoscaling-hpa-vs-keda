@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from prometheus_fastapi_instrumentator import Instrumentator
 
+from app.metrics_server import start_metrics_server
 from internal.handler.health_handler import router as health_router
 from internal.handler.shipping_handler import router as shipping_router
 from internal.middleware.admission_control import AdmissionControlMiddleware
@@ -49,6 +50,8 @@ app = FastAPI(
 # The default low-resolution histogram tops out at 1s, which clips the
 # wait-dominant shipping workload during thesis experiments.
 Instrumentator().instrument(app, latency_lowr_buckets=PROMETHEUS_LATENCY_BUCKETS).expose(app)
+# Same registry from a daemon thread on METRICS_PORT; no-op unless METRICS_PORT > 0 (app/metrics_server.py).
+app.add_event_handler("startup", start_metrics_server)
 
 
 @app.middleware("http")

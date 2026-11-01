@@ -132,6 +132,15 @@ scrapeConfigs:
         regex: (.+);(.+)
         replacement: $1:$2
         target_label: __address__
+      # Topik A laju-mati-T (Part 23 §23.5.1, R50): a pod labelled k2-metrics=thread serves its metrics from a
+      # daemon-thread server on the port in its annotation k2-metrics-port (METRICS_PORT). Only that port is
+      # scraped, so the pod stays ONE target (one declared container port) and no series is duplicated; every
+      # other pod keeps its service port.
+      - source_labels: [__meta_kubernetes_pod_label_k2_metrics, __meta_kubernetes_pod_ip, __meta_kubernetes_pod_annotation_k2_metrics_port]
+        action: replace
+        regex: thread;(.+);(.+)
+        replacement: $1:$2
+        target_label: __address__
       - source_labels: [__meta_kubernetes_pod_name]
         target_label: pod
       - source_labels: [__meta_kubernetes_namespace]
@@ -144,6 +153,8 @@ serverFiles:
     groups:
       # The autoscaling signals. H3 (adapter, per pod) and K1 (KEDA, sum over pods) read
       # k2:http_requests_arrived:rate1m; H2p (adapter, per pod) reads k2:container_cpu_usage_cores:rate1m_ready.
+      # Topik A (Part 23 §23.5.1) adds the received rate (laju-*) and the completed ("served") rate (dilayani-*),
+      # in this group so every signal has the same window, group and interval.
       - name: k2-autoscaling-signals
         interval: 15s
         rules:
@@ -168,6 +179,27 @@ serverFiles:
               )
               and on (namespace, pod) (min_over_time(kube_pod_status_ready{namespace="ecommerce", condition="true"}[1m]) == 1)
               and on (namespace, pod) ((time() - kube_pod_status_ready_time{namespace="ecommerce"}) >= 60)
+          # Topik A received rate (R15): http_requests_received_total counts every non-exempt request when it
+          # enters the app, before the admission-control check and also when K = 0.
+          - record: k2:http_requests_received:rate1m
+            expr: >-
+              sum by (namespace, job, pod) (
+                rate(http_requests_received_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service"}[1m])
+              )
+          # Completed rate (R52; topik A dilayani-*): requests counted by Instrumentator when the app finished them
+          # (also timed-out clients and 5xx; shed requests never reach it). Moved here from k2-diagnostics.
+          # The handler series of http_requests_total only exists after the pod's first completed load request, so
+          # before the load the rule had no series and the dilayani HPA was FailedGetPodsMetric until ~60 s into the
+          # warm-up (DQ3 failed by construction, kind 2026-10-28, Part 24 F-T12). `or 0 x received` gives 0 for a
+          # scraped pod that has completed nothing yet, the same way the K2 arrival rule falls back on the unlabelled
+          # shed counter; once a request completed, the handler series is used.
+          - record: k2:http_requests_served:rate1m
+            expr: >-
+              sum by (namespace, job, pod) (
+                rate(http_requests_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service", handler!~"/metrics|/ready|/health.*"}[1m])
+              )
+              or
+              0 * sum by (namespace, job, pod) (http_requests_received_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service"})
       # Descriptive series for the checks and exports; no autoscaler reads them.
       - name: k2-diagnostics
         interval: 15s
@@ -183,11 +215,6 @@ serverFiles:
                 rate(container_cpu_usage_seconds_total{namespace="ecommerce", container=~"auth-service|shipping-rate-service"}[1m])
               )
               and on (namespace, pod) (min_over_time(kube_pod_status_ready{namespace="ecommerce", condition="true"}[1m]) == 1)
-          - record: k2:http_requests_served:rate1m
-            expr: >-
-              sum by (namespace, job, pod) (
-                rate(http_requests_total{namespace="ecommerce", job=~"auth-service|shipping-rate-service", handler!~"/metrics|/ready|/health.*"}[1m])
-              )
           - record: k2:http_requests_shed:rate1m
             expr: >-
               sum by (namespace, job, pod) (

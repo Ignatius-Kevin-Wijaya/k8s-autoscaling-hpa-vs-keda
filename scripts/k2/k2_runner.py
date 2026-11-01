@@ -12,6 +12,13 @@ Usage (from the repository root, with kubectl pointing at the K2 cluster):
                                      [--session L1]
   scripts/k2/k2_runner.py DIR transient --service S --config b1|b2 --peak X [--replicas N]
                                         [--max-inflight K] [--session L1]
+Topik A (Part 23; k2-config.json "design": "topik-a", shipping only):
+  scripts/k2/k2_runner.py DIR plan-topik-a --session S [--full N] [--full-start G] [--h3 N] [--lp2 N]
+                                           [--campaign-seed C] [--served-off-count 3] [--full-total 10]
+                                           [--lp2-configs a,b] [--seed N]
+  ladder: --max-inflight 0 (round 1), --metrics-thread (round 1b, laju-mati-T), --sample-accept-queue
+  single / transient: --config takes the topik A names (b1-mati, cpu-mati, laju-mati, laju-mati-t, b1-hidup,
+  cpu-hidup, laju-hidup, dilayani-hidup, dilayani-mati); transient --config b1-mati|b1-hidup
 
 DIR holds k2-config.json (session parameters, see thesis_blueprint/21-catatan-gerbang-k2.md §21.4)
 and images.env (image references). Per run (Part 19 §19.3.10):
@@ -70,6 +77,10 @@ class Session:
     def log(self, msg):
         L.log(msg, self.logfile)
 
+    @property
+    def design(self):
+        return L.design(self.cfg)
+
     def check_cluster(self, need_rates=True):
         """The deployed carrier-mock scale must be the session's; run parameters must be filled."""
         dep = L.kjson("get", "deployment", "carrier-mock-service", "-n", L.NAMESPACE)
@@ -80,9 +91,11 @@ class Session:
         if dep.get("status", {}).get("readyReplicas") != 5:
             raise L.K2Error("carrier-mock is not at 5 ready replicas")
         if need_rates:
+            keys = ("l_star", "t_cpu_m", "base_rate", "peak_rate", "max_inflight", "b2_replicas")
+            if self.design == "topik-a":   # one pod or HPA from one pod; no B2 (Part 23 §23.5.1)
+                keys = ("c_slo", "l_star", "t_cpu_m", "base_rate", "peak_rate", "max_inflight")
             for service, sc in self.cfg["services"].items():
-                missing = [k for k in ("l_star", "t_cpu_m", "base_rate", "peak_rate", "max_inflight", "b2_replicas")
-                           if sc.get(k) in (None, "")]
+                missing = [k for k in keys if sc.get(k) in (None, "")]
                 if missing:
                     raise L.K2Error(f"k2-config.json: {service} has no {missing} (filled from the ladder)")
 
@@ -96,18 +109,31 @@ class Session:
 
 # ── Objects ───────────────────────────────────────────────────────────────────
 
+def config_max_inflight(s: Session, service, config):
+    """K of a configuration: topik A shedding off = 0, on = K of the session; K2 always K."""
+    k = s.svc(service)["max_inflight"]
+    if config in L.TOPIK_A:
+        return k if L.TOPIK_A[config]["shedding"] else 0
+    return k
+
+
 def deployment_yaml(s: Session, service, config, run_label, replicas=None, cpu_limit=None,
-                    max_inflight=None, slots=None):
+                    max_inflight=None, slots=None, metrics_thread=None):
     sc = s.svc(service)
     if replicas is None:
         replicas = sc["b2_replicas"] if config == "b2" else 1
     values = dict(
         CONFIG=config, REPLICAS=replicas, RUN_LABEL=run_label, IMAGE=s.image(service),
-        MAX_INFLIGHT=sc["max_inflight"] if max_inflight is None else max_inflight,
+        MAX_INFLIGHT=config_max_inflight(s, service, config) if max_inflight is None else max_inflight,
         CPU_REQUEST=s.cfg["cpu_request"], CPU_LIMIT=cpu_limit or s.cfg["cpu_limit"],
     )
     if service == "shipping-rate-service":
         values["BULKHEAD_SLOTS"] = sc["bulkhead_slots"] if slots is None else slots
+        # Topik A laju-mati-T (R50): metrics from the daemon-thread server; everything else "service", port 0.
+        if metrics_thread is None:
+            metrics_thread = L.TOPIK_A.get(config, {}).get("metrics") == "thread"
+        values["METRICS_MODE"] = "thread" if metrics_thread else "service"
+        values["METRICS_PORT"] = int(s.cfg.get("metrics_port", 9464)) if metrics_thread else 0
     else:
         values["EXECUTOR_THREADS"] = sc.get("executor_threads", s.cfg.get("executor_threads", 12))
     return L.render(L.TEMPLATES / f"deployment-{service}.yaml", **values)
@@ -115,24 +141,28 @@ def deployment_yaml(s: Session, service, config, run_label, replicas=None, cpu_l
 
 def autoscaler_yaml(s: Session, service, config, max_replicas=None):
     sc = s.svc(service)
-    values = dict(SERVICE=service, MAX_REPLICAS=max_replicas or s.cfg["max_replicas"])
-    if config == "h2p":
+    template = L.autoscaler_template(config)
+    values = dict(SERVICE=service, MAX_REPLICAS=max_replicas or s.cfg["max_replicas"], CONFIG=config)
+    if template in ("h2p", "cpu", "trigger-check"):
         values["T_CPU_M"] = sc["t_cpu_m"]
-    else:
+    if template != "h2p":
         values["L_STAR"] = sc["l_star"]
-    return L.render(L.TEMPLATES / f"{config}.yaml", **values)
+    return L.render(L.TEMPLATES / f"{template}.yaml", **values)
 
 
-def autoscaler_objects(service):
-    """(kind, name) of every autoscaler K2 may create for the service, incl. KEDA's HPA."""
+def autoscaler_objects(service, design="k2"):
+    """(kind, name) of every autoscaler the design may create for the service, incl. KEDA's HPA (K2 only; topik A
+    installs no KEDA, so there is no ScaledObject resource type to ask for)."""
+    if design == "topik-a":
+        return [("hpa", f"{service}-{h}") for h in L.TOPIK_A_HPAS]
     return [("hpa", f"{service}-h2p"), ("hpa", f"{service}-h3"),
             ("scaledobject", f"{service}-k1"), ("hpa", f"keda-hpa-{service}-k1")]
 
 
 def delete_autoscalers(s: Session, service):
-    for kind, name in autoscaler_objects(service):
+    for kind, name in autoscaler_objects(service, s.design):
         L.kubectl("delete", kind, name, "-n", L.NAMESPACE, "--ignore-not-found", "--wait=false", check=False)
-    ok = all(L.wait_deleted(kind, name, 60) for kind, name in autoscaler_objects(service))
+    ok = all(L.wait_deleted(kind, name, 60) for kind, name in autoscaler_objects(service, s.design))
     if not ok:
         raise L.K2Error(f"autoscalers of {service} still present after 60 s")
 
@@ -303,9 +333,9 @@ def accept_queue_sampler(service, path: Path, stop: threading.Event, interval=5.
 class Watcher(threading.Thread):
     """Every interval: pods + HPAs + ScaledObjects in ecommerce; every 3rd tick: pods on `sut`."""
 
-    def __init__(self, run_dir: Path, interval: float, sut_nodes):
+    def __init__(self, run_dir: Path, interval: float, sut_nodes, keda=True):
         super().__init__(daemon=True)
-        self.run_dir, self.interval, self.sut_nodes = run_dir, interval, sut_nodes
+        self.run_dir, self.interval, self.sut_nodes, self.keda = run_dir, interval, sut_nodes, keda
         self.stop_event = threading.Event()
         self.errors = 0
 
@@ -321,7 +351,7 @@ class Watcher(threading.Thread):
                 hpas = L.kjson("get", "hpa", "-n", L.NAMESPACE, timeout=30).get("items", [])
                 L.append_jsonl(self.run_dir / "hpa-timeline.jsonl",
                                {"ts": t, "hpas": [L.hpa_summary(h) for h in hpas]})
-                sos = L.kjson("get", "scaledobjects", "-n", L.NAMESPACE, timeout=30).get("items", [])
+                sos = L.kjson("get", "scaledobjects", "-n", L.NAMESPACE, timeout=30).get("items", []) if self.keda else []
                 if sos:
                     L.append_jsonl(self.run_dir / "scaledobject-timeline.jsonl",
                                    {"ts": t, "scaledobjects": [{"name": o["metadata"]["name"],
@@ -382,13 +412,17 @@ def cpu_info_per_node():
     return out
 
 
-def infra_snapshot():
-    """Pods of the metric path and the dependencies: uid + restarts, for DQ5."""
+def infra_snapshot(design="k2"):
+    """Pods of the metric path and the dependencies: uid + restarts, for DQ5. Topik A adds the CPU-mati metric path
+    (metrics-server / gke-metrics-agent in kube-system; owner decision 2026-10-28, Part 24 G-3)."""
     snap = []
     for ns in INFRA_NAMESPACES:
         snap += [L.pod_summary(p) for p in L.kjson("get", "pods", "-n", ns).get("items", [])]
     for app in DEPS_APPS:
         snap += [L.pod_summary(p) for p in L.kjson("get", "pods", "-n", L.NAMESPACE, "-l", f"app={app}").get("items", [])]
+    if design == "topik-a":
+        snap += [L.pod_summary(p) for p in L.kjson("get", "pods", "-n", L.TOPIK_A_METRIC_PATH_NS).get("items", [])
+                 if p["metadata"]["name"].startswith(L.TOPIK_A_METRIC_PATH_PREFIXES)]
     return snap
 
 
@@ -486,10 +520,22 @@ def finish_job_logs(job_name, pod, run_dir: Path):
                                            encoding="utf-8")
 
 
-def export_queries(service):
+def export_queries(service, design="k2"):
     svc, ns = service, L.NAMESPACE
     pods = f'pod=~"{svc}-.*"'
-    return {
+    extra = {}
+    if design == "topik-a":
+        # Part 23 §23.5.1, §23.5.5: the received and completed signals per pod, the raw counters (exact counts for
+        # the kind checks of §23.12 butir 5) and the scrape duration of the service target (H5 mechanism).
+        extra = {
+            "k2_received": f'k2:http_requests_received:rate1m{{job="{svc}"}}',
+            "k2_received_total": f'sum(k2:http_requests_received:rate1m{{job="{svc}"}})',
+            "received_counter": f'sum by (pod) (http_requests_received_total{{job="{svc}"}})',
+            "served_counter": f'sum by (pod) (http_requests_total{{job="{svc}",handler!~"/metrics|/ready|/health.*"}})',
+            "shed_counter": f'sum by (pod) (http_requests_shed_total{{job="{svc}"}})',
+            "scrape_duration": f'scrape_duration_seconds{{job="{svc}"}}',
+        }
+    return extra | {
         # The three autoscaling signals exactly as recorded (check 2; the per-pod series H2p/H3 read).
         "k2_arrived": f'k2:http_requests_arrived:rate1m{{job="{svc}"}}',
         "k2_cpu_ready": f'k2:container_cpu_usage_cores:rate1m_ready{{{pods}}}',
@@ -530,9 +576,9 @@ def export_queries(service):
     }
 
 
-def export_prometheus(service, run_dir: Path, start: float, end: float) -> dict:
+def export_prometheus(service, run_dir: Path, start: float, end: float, design="k2") -> dict:
     status = {}
-    for name, expr in export_queries(service).items():
+    for name, expr in export_queries(service, design).items():
         try:
             data = L.prom_range(expr, start, end, step=5)
             L.write_json(run_dir / f"prom_{name}.json", data)
@@ -554,9 +600,9 @@ def export_events(run_dir: Path, since: float):
     L.write_json(run_dir / "k8s-events.json", sorted(keep, key=lambda x: x["t"]))
 
 
-def export_objects(service, run_dir: Path):
+def export_objects(service, run_dir: Path, design="k2"):
     objs = {}
-    for kind, name in [("deployment", service), *autoscaler_objects(service)]:
+    for kind, name in [("deployment", service), *autoscaler_objects(service, design)]:
         o = L.kjson("get", kind, name, "-n", L.NAMESPACE, check=False)
         if o:
             o.get("metadata", {}).pop("managedFields", None)
@@ -566,11 +612,12 @@ def export_objects(service, run_dir: Path):
 
 # ── One run ───────────────────────────────────────────────────────────────────
 
-def k6_env(s: Session, service, pattern, inject=None):
+def k6_env(s: Session, service, pattern, inject=None, peak_rate=None):
+    """peak_rate: the run's own lambda_p (topik A lambda_p2 blocks, Part 23 §23.5.6 A); else the session's."""
     sc = s.svc(service)
     inject = inject or {}
     env = {"PATTERN": pattern, "BASE_RATE": inject.get("base_rate", sc["base_rate"]),
-           "PEAK_RATE": inject.get("peak_rate", sc["peak_rate"])}
+           "PEAK_RATE": inject.get("peak_rate", sc["peak_rate"] if peak_rate is None else peak_rate)}
     if "vu_factor" in inject:
         env["VU_FACTOR"] = inject["vu_factor"]
     if service == "auth-service":
@@ -619,6 +666,9 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
                 k: s.cfg[k] for k in ("slo_ms", "request_timeout", "vu_factor", "max_replicas", "cpu_request",
                                       "cpu_limit", "carrier_delay_scale", "waits")}},
             "images": s.images, "timings": {}}
+    if s.design == "topik-a":
+        meta.update(design="topik-a", metrics_port=s.cfg.get("metrics_port", 9464),
+                    topik_a=L.TOPIK_A.get(config), block_type=run.get("block_type"))
     T = meta["timings"]
     T["start"] = L.now()
     s.log(f"run {run['run_id']} ({service} {config} {pattern}) -> {run_dir}")
@@ -627,7 +677,7 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
 
     delete_k6_jobs()
     L.write_json(run_dir / "cpu-info.json", cpu_info_per_node())
-    infra_before = infra_snapshot()
+    infra_before = infra_snapshot(s.design)
 
     # Reset (Part 19 §19.3.10). The other service leaves `sut` entirely (DQ4: only the run's test pods).
     for other in L.SERVICES:
@@ -657,7 +707,7 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
                                  max_inflight=run.get("max_inflight")))
     L.kubectl("rollout", "status", f"deployment/{service}", "-n", L.NAMESPACE, "--timeout=180s", timeout=200)
     T["deployment_ready"] = L.now()
-    watcher = Watcher(run_dir, s.watch_interval, sut_nodes)
+    watcher = Watcher(run_dir, s.watch_interval, sut_nodes, keda=s.design != "topik-a")
     watcher.start()
     holder["watcher"] = watcher
     meta["pods_at_start"] = [L.pod_summary(p) for p in
@@ -665,14 +715,16 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
     if service == "auth-service":
         meta["executor_threads"] = executor_threads(service)
     sc = s.svc(service)
+    # max_inflight 0 (shedding off) is a value, not "unset".
     meta.update(replicas=run.get("replicas") or (sc["b2_replicas"] if config == "b2" else 1),
-                max_inflight=run.get("max_inflight") or sc["max_inflight"],
+                max_inflight=(run["max_inflight"] if run.get("max_inflight") is not None
+                              else config_max_inflight(s, service, config)),
                 base_rate=(run.get("inject") or {}).get("base_rate", sc["base_rate"]),
-                peak_rate=(run.get("inject") or {}).get("peak_rate", sc["peak_rate"]))
+                peak_rate=(run.get("inject") or {}).get("peak_rate", run.get("peak_rate") or sc["peak_rate"]))
     inject = run.get("inject") or {}
     if inject:
         meta["inject"] = inject
-    if config in L.AUTOSCALED:
+    if L.is_autoscaled(config):
         L.apply_yaml(autoscaler_yaml(s, service, config, inject.get("max_replicas")))
         T["autoscaler_applied"] = L.now()
     s.log(f"  STABILIZE_WAIT {s.stabilize_wait} s")
@@ -690,7 +742,7 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
     # Load.
     job = f"k6-k2-{run_label}"[:63].rstrip("-")
     apply_k6_configmaps()
-    L.apply_yaml(k6_job_yaml(s, service, job, k6_env(s, service, pattern, inject)))
+    L.apply_yaml(k6_job_yaml(s, service, job, k6_env(s, service, pattern, inject, run.get("peak_rate"))))
     T["k6_job_created"] = L.now()
     fault_stop, fault_log = threading.Event(), []
     if inject.get("foreign_pod") or inject.get("restart_adapter"):
@@ -712,11 +764,11 @@ def _execute_run(s: Session, run: dict, run_dir: Path, dq, holder) -> dict:
         if fault_log:
             meta["faults_injected"] = fault_log
     T["export_start"] = L.now()
-    meta["prom_exports"] = export_prometheus(service, run_dir, T["start"] - 60, L.now())
+    meta["prom_exports"] = export_prometheus(service, run_dir, T["start"] - 60, L.now(), s.design)
     export_events(run_dir, T["start"])
-    export_objects(service, run_dir)
+    export_objects(service, run_dir, s.design)
     L.write_json(run_dir / "infra-before.json", infra_before)
-    L.write_json(run_dir / "infra-after.json", infra_snapshot())
+    L.write_json(run_dir / "infra-after.json", infra_snapshot(s.design))
     if inject.get("foreign_pod"):
         L.kubectl("delete", "pod", FOREIGN_POD, "-n", "default", "--ignore-not-found", "--wait=false", check=False)
     L.write_json(run_dir / "versions.json", versions())
@@ -761,6 +813,56 @@ def make_plan(s: Session, strata, blocks_per_stratum, session_id, seed, carry=()
                          "plan_seed": seed})
         plan["blocks"].append({"block": b, "service": service, "pattern": pattern, "runs": runs,
                                "repeats_interrupted": carried})
+    return plan
+
+
+def served_off_blocks(campaign_seed, full_total=10, count=3):
+    """Part 23 §23.5.3: dilayani-mati joins `count` of the `full_total` full blocks of the campaign, drawn with the
+    campaign seed before the campaign; numbers are campaign-wide full-block numbers 1..full_total."""
+    if not count:
+        return []
+    return sorted(random.Random(campaign_seed).sample(range(1, full_total + 1), count))
+
+
+def make_plan_topik_a(s: Session, session_id, seed, full=0, full_start=1, h3=0, lp2=0, campaign_seed=None,
+                      served_off_count=3, full_total=10, lp2_configs=None, carry=()):
+    """Topik A session plan (Part 23 §23.5.3): full blocks (8 configurations, + dilayani-mati in the full blocks drawn
+    by served_off_blocks), H3 blocks (CPU-hidup, laju-hidup) and lambda_p2 blocks (6 base configurations at
+    lambda_p2, descriptive, §23.5.6 A). Block order and the order inside each block are shuffled with the plan seed;
+    every block keeps its type, so a test only pairs runs of one block. full_start: campaign-wide number of this
+    session's first full block. lp2_configs: subset of the lambda_p2 block (gate-3 kind checks only).
+    carry: interrupted blocks of earlier sessions, repeated whole (same type and full-block number)."""
+    service = "shipping-rate-service"
+    rng = random.Random(seed)
+    off = set(served_off_blocks(seed if campaign_seed is None else campaign_seed, full_total, served_off_count))
+    order = [("full", full_start + i, None) for i in range(full)] + [("h3", None, None)] * h3 + [("lp2", None, None)] * lp2
+    order += [(c["block_type"], c.get("full_number"), f'{c["session"]}:{c["block"]}') for c in carry]
+    rng.shuffle(order)
+    sc = s.svc(service)
+    plan = {"seed": seed, "session": session_id, "created": L.now(), "design": "topik-a",
+            "campaign_seed": campaign_seed, "served_off_full_blocks": sorted(off), "blocks": []}
+    tag = {"full": "f", "h3": "h", "lp2": "l"}
+    for b, (btype, full_no, carried) in enumerate(order, start=1):
+        configs = list(lp2_configs) if btype == "lp2" and lp2_configs else list(L.TOPIK_A_BLOCKS[btype])
+        if btype == "full" and full_no in off:
+            configs.append(L.TOPIK_A_SERVED_OFF)
+        rng.shuffle(configs)
+        peak = None
+        if btype == "lp2":
+            peak = sc.get("peak_rate_2")
+            if peak in (None, ""):
+                raise L.K2Error("k2-config.json: shipping-rate-service has no peak_rate_2 (lambda_p2, Part 23 §23.5.6 A)")
+        runs = []
+        for pos, config in enumerate(configs, start=1):
+            run = {"run_id": f"{session_id.lower()}-b{b:02d}{tag[btype]}-p{pos}-{config}",
+                   "block": b, "position": pos, "service": service, "config": config, "pattern": "spike",
+                   "block_type": btype, "full_number": full_no, "session": session_id, "attempt": 1,
+                   "delay_s": round(rng.uniform(0, s.delay_max), 3), "plan_seed": seed}
+            if peak is not None:
+                run["peak_rate"] = float(peak)
+            runs.append(run)
+        plan["blocks"].append({"block": b, "service": service, "pattern": "spike", "block_type": btype,
+                               "full_number": full_no, "runs": runs, "repeats_interrupted": carried})
     return plan
 
 
@@ -826,7 +928,8 @@ def run_plan(s: Session, max_runs=None, repeat=True):
                     # M-5: the block is interrupted; it is repeated whole in the next session plan.
                     state.setdefault("interrupted_blocks", []).append(
                         {"session": plan["session"], "block": block["block"], "service": block["service"],
-                         "pattern": block["pattern"], "reason": stop, "t": L.now(), "carried_to": None})
+                         "pattern": block["pattern"], "reason": stop, "t": L.now(), "carried_to": None,
+                         **{k: block[k] for k in ("block_type", "full_number") if k in block}})
                 save_state(s, state)
                 s.log(f"SESSION STOP: {stop}")
                 return 3
@@ -845,6 +948,9 @@ def run_ladder(s: Session, args):
             "cpu_limit": args.cpu_limit or s.cfg["cpu_limit"], "max_inflight": args.max_inflight,
             "slots": args.slots, "label": s.cfg.get("data_label"), "images": s.images, "start": L.now(),
             "session": args.session, "versions_start": server_versions()}
+    if s.design == "topik-a":
+        meta.update(design="topik-a", metrics_mode="thread" if args.metrics_thread else "service",
+                    metrics_port=s.cfg.get("metrics_port", 9464) if args.metrics_thread else 0)
     s.log(f"ladder {service} N={args.replicas} rates {args.rates} -> {out}")
     delete_k6_jobs(service)
     delete_autoscalers(s, service)
@@ -854,7 +960,8 @@ def run_ladder(s: Session, args):
     L.kubectl("delete", "deployment", service, "-n", L.NAMESPACE, "--ignore-not-found", check=False)
     L.wait_pods_gone(f"app={service}", 180)
     L.apply_yaml(deployment_yaml(s, service, "ladder", f"ladder-{ts}", replicas=args.replicas,
-                                 cpu_limit=args.cpu_limit, max_inflight=args.max_inflight, slots=args.slots))
+                                 cpu_limit=args.cpu_limit, max_inflight=args.max_inflight, slots=args.slots,
+                                 metrics_thread=bool(args.metrics_thread)))
     L.kubectl("rollout", "status", f"deployment/{service}", "-n", L.NAMESPACE, "--timeout=180s", timeout=200)
     time.sleep(args.settle)
     L.write_json(out / "cpu-info.json", cpu_info_per_node())
@@ -870,11 +977,19 @@ def run_ladder(s: Session, args):
         env["NUM_TEST_USERS"] = s.cfg["num_test_users"]
     L.apply_yaml(k6_job_yaml(s, service, job, env))
     meta["k6_job_created"] = L.now()
-    pod = wait_k6_done(job, 6 * 3600)
-    meta["raw"] = fetch_raw(pod, out)
-    finish_job_logs(job, pod, out)
+    stop = threading.Event()
+    if args.sample_accept_queue:
+        # Part 23 §23.8 butir 1b: the accept queue of the pod during the laju-mati-T steps.
+        threading.Thread(target=accept_queue_sampler, args=(service, out / "accept-queue.jsonl", stop),
+                         daemon=True).start()
+    try:
+        pod = wait_k6_done(job, 6 * 3600)
+        meta["raw"] = fetch_raw(pod, out)
+        finish_job_logs(job, pod, out)
+    finally:
+        stop.set()
     time.sleep(s.export_wait)
-    meta["prom_exports"] = export_prometheus(service, out, meta["start"] - 60, L.now())
+    meta["prom_exports"] = export_prometheus(service, out, meta["start"] - 60, L.now(), s.design)
     meta["end"] = L.now()
     L.write_json(out / "versions.json", versions())
     L.write_json(out / "metadata.json", meta)
@@ -897,9 +1012,21 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--max-runs", type=int)
     r.add_argument("--no-repeat", action="store_true")
+    pa = sub.add_parser("plan-topik-a", help="topik A session plan (Part 23 §23.5.3)")
+    pa.add_argument("--session", required=True)
+    pa.add_argument("--full", type=int, default=0, help="full blocks in this session")
+    pa.add_argument("--full-start", type=int, default=1, help="campaign-wide number of the first full block")
+    pa.add_argument("--h3", type=int, default=0, help="H3 blocks (CPU-hidup, laju-hidup)")
+    pa.add_argument("--lp2", type=int, default=0, help="lambda_p2 blocks (descriptive)")
+    pa.add_argument("--campaign-seed", type=int, help="seed of the dilayani-mati draw (fixed before the campaign)")
+    pa.add_argument("--served-off-count", type=int, default=3)
+    pa.add_argument("--full-total", type=int, default=10)
+    pa.add_argument("--lp2-configs", default="", help="subset of the lambda_p2 block (gate-3 kind checks only)")
+    pa.add_argument("--seed", type=int, default=None)
     g = sub.add_parser("single")
     g.add_argument("--service", required=True, choices=L.SERVICES)
-    g.add_argument("--config", required=True, choices=L.CONFIGS)
+    g.add_argument("--config", required=True, choices=(*L.CONFIGS, *L.TOPIK_A))
+    g.add_argument("--peak-rate", type=float, help="the run's lambda_p (default: the session's)")
     g.add_argument("--pattern", required=True, choices=tuple(SCENARIO_SECONDS))
     g.add_argument("--tag", default="single")
     g.add_argument("--delay", type=float, default=None)
@@ -917,9 +1044,12 @@ def main():
     d.add_argument("--max-inflight", type=int)
     d.add_argument("--slots", type=int)
     d.add_argument("--session", help="ladder session label (two sessions on different days, §19.3.3)")
+    d.add_argument("--metrics-thread", action="store_true",
+                   help="topik A round 1b: metrics from the METRICS_PORT daemon thread (laju-mati-T)")
+    d.add_argument("--sample-accept-queue", action="store_true", help="sample the pod accept queue every 5 s")
     t = sub.add_parser("transient")
     t.add_argument("--service", required=True, choices=L.SERVICES)
-    t.add_argument("--config", required=True, choices=("b1", "b2"))
+    t.add_argument("--config", required=True, choices=("b1", "b2", "b1-mati", "b1-hidup"))
     t.add_argument("--peak", required=True, type=float, help="lambda_p to test (req/s, total)")
     t.add_argument("--pattern", default="spike", choices=("spike", "gradual"))
     t.add_argument("--replicas", type=int)
@@ -930,7 +1060,27 @@ def main():
     if args.cmd in ("run", "single", "ladder", "transient"):
         s.check_cluster(need_rates=args.cmd not in ("ladder", "transient"))
 
+    if args.cmd == "plan-topik-a":
+        if s.design != "topik-a":
+            raise L.K2Error('plan-topik-a needs "design": "topik-a" in k2-config.json')
+        seed = args.seed if args.seed is not None else int.from_bytes(hashlib.sha256(args.session.encode()).digest()[:4], "big")
+        state = load_state(s)
+        carry = [b for b in state.get("interrupted_blocks", []) if not b.get("carried_to")]
+        plan = make_plan_topik_a(s, args.session, seed, full=args.full, full_start=args.full_start, h3=args.h3,
+                                 lp2=args.lp2, campaign_seed=args.campaign_seed, served_off_count=args.served_off_count,
+                                 full_total=args.full_total,
+                                 lp2_configs=[c for c in args.lp2_configs.split(",") if c] or None, carry=carry)
+        for b in carry:
+            b["carried_to"] = args.session
+        if carry:
+            state["stopped"] = None
+            save_state(s, state)
+        L.write_json(s.dir / "plan.json", plan)
+        print(json.dumps([[r["run_id"] for r in b["runs"]] for b in plan["blocks"]], indent=1))
+        return 0
     if args.cmd == "plan":
+        if s.design == "topik-a":
+            raise L.K2Error("a topik A session is planned with plan-topik-a")
         seed = args.seed if args.seed is not None else int.from_bytes(hashlib.sha256(args.session.encode()).digest()[:4], "big")
         state = load_state(s)
         carry = [b for b in state.get("interrupted_blocks", []) if not b.get("carried_to")]
@@ -956,6 +1106,8 @@ def main():
             inject["max_replicas"] = int(inject["max_replicas"])
         run = {"run_id": rid, "block": None, "position": None, "service": args.service, "config": args.config,
                "pattern": args.pattern, "session": args.tag, "attempt": 1, "delay_s": delay, "inject": inject}
+        if args.peak_rate is not None:
+            run["peak_rate"] = args.peak_rate
         res = execute_run(s, run, s.dir / "singles" / rid, dq=not args.no_dq)
         print(json.dumps(res.get("dq", {}), indent=1))
         return 0

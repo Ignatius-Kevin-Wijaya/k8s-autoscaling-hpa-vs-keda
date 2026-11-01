@@ -124,13 +124,15 @@ def sign_test(d, conf=0.95):
             "min_p_one_sided": 0.5 ** n if n else 1.0, "decidable": n > 0 and 0.5 ** n <= ALPHA_ONE_SIDED}
 
 
-def decision_level(test: dict, estimate, upper, dmin):
-    """§19.4.8 levels for S > 0 (test from wilcoxon_exact or sign_test)."""
-    if not test.get("decidable"):
+def decision_level(test: dict, estimate, upper, dmin, alpha=ALPHA_ONE_SIDED):
+    """§19.4.8 levels for S > 0 (test from wilcoxon_exact or sign_test). alpha: the one-sided level the test is read
+    at (topik A, Part 23 §23.6: the alpha of the hypothesis' Holm step); the minimum attainable p must reach it."""
+    decidable = test.get("decidable") if alpha == ALPHA_ONE_SIDED else test.get("min_p_one_sided", 1.0) <= alpha
+    if not decidable:
         return "tidak dapat diputuskan"
-    if test["p_less"] <= ALPHA_ONE_SIDED:
+    if test["p_less"] <= alpha:
         return "berlawanan"
-    if test["p_greater"] <= ALPHA_ONE_SIDED:
+    if test["p_greater"] <= alpha:
         return "didukung (bermakna)" if estimate >= dmin else "didukung (kecil)"
     if upper is not None and upper < dmin:
         return "tidak terbukti"

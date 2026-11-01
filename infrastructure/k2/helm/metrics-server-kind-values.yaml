@@ -1,0 +1,12 @@
+# Topik A (Part 23) on kind only — kubernetes-sigs/metrics-server chart values (version in versions.env).
+# CPU-mati is an HPA on the Resource metric `cpu` (Part 23 §23.5.1, R17), which needs the resource metrics API.
+# GKE provides that API itself, so this chart is installed by scripts/k2/kind-up.sh only (K2_DESIGN=topik-a) and is
+# a recorded kind-only difference (thesis_blueprint/24-catatan-gerbang-topik-a.md).
+#   - chart defaults otherwise, incl. --metric-resolution=15s (chart defaultArgs)
+#   - --kubelet-insecure-tls: kind kubelets serve self-signed certificates ("for testing purposes only",
+#     metrics-server README); never used on GKE
+#   - on the `infra` pool next to Prometheus and the adapter (the metric path stays off `sut`, DQ4)
+args:
+  - --kubelet-insecure-tls
+nodeSelector:
+  k2-pool: infra

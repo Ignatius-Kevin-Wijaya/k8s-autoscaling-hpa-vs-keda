@@ -18,6 +18,12 @@ when shedding ran inside those layers, a shipping pod still collapsed above
 2026-10-06). As a side effect http_requests_total keeps counting only served
 requests, the same signal H3/K1 used in the closed-loop campaign; shed
 requests are counted in http_requests_shed_total.
+
+http_requests_received_total (topik A, Part 23 §23.5.1, R15) counts every
+non-exempt HTTP request when it enters the app: before the cap check and also
+when the cap is off (K = 0), so the received rate means the same with and
+without shedding. With shedding it equals served + shed. Requests still waiting
+in the kernel accept queue are not counted ("received by the app").
 """
 
 import json
@@ -30,7 +36,8 @@ except ImportError:  # unit tests without the service dependencies
 
 MAX_INFLIGHT_REQUESTS = int(os.getenv("MAX_INFLIGHT_REQUESTS", "0") or 0)
 
-# Probes and scrapes must keep working while the pod is saturated.
+# Probes and scrapes must keep working while the pod is saturated. The same list is
+# excluded from http_requests_received_total.
 EXEMPT_PREFIXES = ("/metrics", "/health", "/ready")
 
 _SHED_TOTAL = (
@@ -39,6 +46,14 @@ _SHED_TOTAL = (
     else None
 )
 _INFLIGHT = Gauge("http_requests_inflight", "Requests currently admitted") if Gauge else None
+_RECEIVED_TOTAL = (
+    Counter(
+        "http_requests_received_total",
+        "HTTP requests that entered the app, counted before admission control (all paths except the exempt ones)",
+    )
+    if Counter
+    else None
+)
 
 _SHED_BODY = json.dumps({"detail": "Service overloaded, retry later"}).encode()
 _SHED_HEADERS = [
@@ -57,11 +72,15 @@ class AdmissionControlMiddleware:
         self.inflight = 0
 
     async def __call__(self, scope, receive, send):
-        if (
-            scope["type"] != "http"
-            or self.max_inflight <= 0
-            or scope.get("path", "").startswith(EXEMPT_PREFIXES)
-        ):
+        if scope["type"] != "http" or scope.get("path", "").startswith(EXEMPT_PREFIXES):
+            await self.app(scope, receive, send)
+            return
+
+        # Counted on entry, before the cap and also when the cap is off (topik A, R15).
+        if _RECEIVED_TOTAL is not None:
+            _RECEIVED_TOTAL.inc()
+
+        if self.max_inflight <= 0:
             await self.app(scope, receive, send)
             return
 

@@ -78,3 +78,7 @@ calib-logs/
 
 # Kampanye 2: GKE project settings (private IDs)
 scripts/k2/gke/gke.env
+# Topik A on EKS: AWS account settings (private IDs, key names, IP ranges)
+scripts/k2/aws/aws.env
+# Topik A EKS results hold the account ID (images.env, private/); never committed before it is masked (Part 24 I-18)
+experiment-results-topik-a-eks/

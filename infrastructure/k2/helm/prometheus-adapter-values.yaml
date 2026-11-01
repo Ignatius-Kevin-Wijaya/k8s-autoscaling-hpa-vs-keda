@@ -1,10 +1,12 @@
 # Kampanye 2 (K2) — prometheus-community/prometheus-adapter chart values (version in infrastructure/k2/versions.env).
 #
-# Serves exactly two per-pod custom metrics, both straight from the K2 recording rules
-# (prometheus-values.yaml), so the adapter never lists the wide container_* universe that made
-# K1's single adapter pod OOM (monitoring/prometheus-adapter-values.yaml):
-#   k2_http_requests_arrived_per_second  <- k2:http_requests_arrived:rate1m            (H3)
-#   k2_cpu_usage_cores_ready             <- k2:container_cpu_usage_cores:rate1m_ready   (H2p)
+# Serves exactly four per-pod custom metrics, all straight from the recording rules of the group
+# k2-autoscaling-signals (prometheus-values.yaml), so the adapter never lists the wide container_* universe that
+# made K1's single adapter pod OOM (monitoring/prometheus-adapter-values.yaml):
+#   k2_http_requests_arrived_per_second  <- k2:http_requests_arrived:rate1m            (K2 H3)
+#   k2_cpu_usage_cores_ready             <- k2:container_cpu_usage_cores:rate1m_ready   (K2 H2p = topik A CPU-hidup)
+#   k2_http_requests_received_per_second <- k2:http_requests_received:rate1m           (topik A laju-*, R15)
+#   k2_http_requests_served_per_second   <- k2:http_requests_served:rate1m             (topik A dilayani-*, R52)
 # The metricsQuery only selects the recorded value per pod; the rate window and the Ready filter
 # live in the rule, so H2p, H3 and K1 (KEDA, sum of the same arrival series) share one series shape.
 prometheus:
@@ -61,4 +63,26 @@ rules:
       name:
         matches: "^k2:container_cpu_usage_cores:rate1m_ready$"
         as: "k2_cpu_usage_cores_ready"
+      metricsQuery: 'sum(<<.Series>>{<<.LabelMatchers>>}) by (<<.GroupBy>>)'
+    - seriesQuery: 'k2:http_requests_received:rate1m{namespace!="",pod!=""}'
+      resources:
+        overrides:
+          namespace:
+            resource: namespace
+          pod:
+            resource: pod
+      name:
+        matches: "^k2:http_requests_received:rate1m$"
+        as: "k2_http_requests_received_per_second"
+      metricsQuery: 'sum(<<.Series>>{<<.LabelMatchers>>}) by (<<.GroupBy>>)'
+    - seriesQuery: 'k2:http_requests_served:rate1m{namespace!="",pod!=""}'
+      resources:
+        overrides:
+          namespace:
+            resource: namespace
+          pod:
+            resource: pod
+      name:
+        matches: "^k2:http_requests_served:rate1m$"
+        as: "k2_http_requests_served_per_second"
       metricsQuery: 'sum(<<.Series>>{<<.LabelMatchers>>}) by (<<.GroupBy>>)'

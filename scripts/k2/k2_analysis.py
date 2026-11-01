@@ -13,6 +13,9 @@ Subcommands
                         DIR/analysis/{results.json, tables.md, figures/*.png}
   pilot-rules DIR       rules read from the pilot (auth reading pattern, B2 N + 1) -> analysis/pilot-rules.json
 
+Topik A (k2-config.json "design": "topik-a", Part 23): ladder, calibrate and report run the rules of Part 23
+(scripts/k2/k2_topik_a.py); the K2 code paths below are unchanged.
+
 Every table and figure carries cfg["data_label"] (kind: "DATA KIND - BUKAN DATA TESIS"). Analysis
 choices are the frozen ones: primary outcome = fraction bad in k6 t [120, 540) (§19.3.8), uji =
 exact signed-rank + HL for S shipping spike, sign test + order-statistic interval for S shipping
@@ -93,11 +96,11 @@ def pctl(values, q):
 
 # ── Per-run outcomes ──────────────────────────────────────────────────────────
 
-def run_outcomes(run_dir: Path, slo_ms: float) -> dict:
+def run_outcomes(run_dir: Path, slo_ms: float, raw=None) -> dict:
     meta = read_json(run_dir / "metadata.json", {})
     run = meta.get("run", {})
     dq = read_json(run_dir / "dq.json", {})
-    raw = k2_raw.load(run_dir)
+    raw = raw if raw is not None else k2_raw.load(run_dir)
     t0 = raw["t0"]
     out = {"run_id": run.get("run_id"), "service": run.get("service"), "config": run.get("config"),
            "pattern": run.get("pattern"), "block": run.get("block"), "position": run.get("position"),
@@ -239,7 +242,9 @@ def run_outcomes(run_dir: Path, slo_ms: float) -> dict:
     return out
 
 
-def collect(results: Path, slo_ms: float, folder="runs"):
+def collect(results: Path, slo_ms: float, folder="runs", outcomes=None, version=CACHE_VERSION):
+    """outcomes(run_dir, slo_ms): the per-run function (topik A passes its own; K2 run_outcomes by default)."""
+    outcomes = outcomes or run_outcomes
     cache_dir = results / "analysis" / "cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -249,14 +254,14 @@ def collect(results: Path, slo_ms: float, folder="runs"):
         cache = cache_dir / f"{run_dir.name}.json"
         stamp = (run_dir / "k6-results.json.gz").stat().st_mtime
         cached = read_json(cache)
-        if cached and cached.get("_stamp") == stamp and cached.get("_slo") == slo_ms and cached.get("_v") == CACHE_VERSION:
+        if cached and cached.get("_stamp") == stamp and cached.get("_slo") == slo_ms and cached.get("_v") == version:
             rows.append(cached)
             continue
         try:
-            row = run_outcomes(run_dir, slo_ms)
+            row = outcomes(run_dir, slo_ms)
         except (OSError, EOFError, ValueError) as exc:
             row = {"run_id": run_dir.name, "error": str(exc)}
-        row["_stamp"], row["_slo"], row["_v"] = stamp, slo_ms, CACHE_VERSION
+        row["_stamp"], row["_slo"], row["_v"] = stamp, slo_ms, version
         cache.write_text(json.dumps(row, indent=1), encoding="utf-8")
         rows.append(row)
     return rows
@@ -723,7 +728,9 @@ def figures(results: Path, cfg, rows, cells, inf):
 
 # ── Ladders ───────────────────────────────────────────────────────────────────
 
-def ladder_steps(ladder_dir: Path, slo_ms: float):
+def ladder_steps(ladder_dir: Path, slo_ms: float, counter="arrived"):
+    """counter: the counter whose shortfall makes one pod 'blind' (K2: arrivals = served + shed; topik A: received,
+    Part 23 §23.8 definitions). The received columns appear only when the ladder exported them (topik A)."""
     meta = read_json(ladder_dir / "metadata.json", {})
     raw = k2_raw.load(ladder_dir)
     step_s = k2_raw_duration(meta.get("step", "2m"))
@@ -738,6 +745,7 @@ def ladder_steps(ladder_dir: Path, slo_ms: float):
     thr = prom_series(ladder_dir, "cpu_throttled_ratio")
     up = prom_series(ladder_dir, "up_services")
     ready = prom_series(ladder_dir, "pod_ready")
+    received = prom_series(ladder_dir, "k2_received") if (ladder_dir / "prom_k2_received.json").exists() else None
     steps = []
     for name, t_start in sorted(raw["starts"].items(), key=lambda kv: kv[1]):
         rate = float(name.split("_")[1].replace("rps", "").replace("p", "."))
@@ -776,9 +784,12 @@ def ladder_steps(ladder_dir: Path, slo_ms: float):
                               if ((ts >= a) & (ts < b)).any()), default=None),
         })
         st_ = steps[-1]
+        if received is not None:
+            st_["received_recorded_rps"] = mean_over(received, t_start + 75, b + 5)
         # §19.3.3: one pod is "blind" when the arrival counter, the scrape or the readiness probe fails.
-        st_["counter_blind"] = (st_["arrived_recorded_rps"] is not None and st_["k6_rps_same_window"] > 0
-                                and st_["arrived_recorded_rps"] < 0.95 * st_["k6_rps_same_window"])
+        rec = st_["received_recorded_rps"] if counter == "received" and received is not None else st_["arrived_recorded_rps"]
+        st_["counter_blind"] = (rec is not None and st_["k6_rps_same_window"] > 0
+                                and rec < 0.95 * st_["k6_rps_same_window"])
         st_["blind"] = bool(st_["counter_blind"] or (st_["up_min"] is not None and st_["up_min"] < 1)
                             or (st_["ready_min"] is not None and st_["ready_min"] < 1))
     return meta, steps
@@ -901,6 +912,9 @@ def informativity(r, f, cpu1_at_peak, t_cpu):
 def ladder_cmd(args):
     results = Path(args.dir)
     cfg = read_json(results / "k2-config.json", {})
+    if cfg.get("design") == "topik-a":
+        import k2_topik_a
+        return k2_topik_a.ladder_cmd(results, cfg)
     slo = float(cfg.get("slo_ms", 1000))
     out, md = {}, []
     for d in sorted((results / "ladders").glob("*")):
@@ -930,8 +944,9 @@ def ladder_cmd(args):
     return md
 
 
-def transient_rows(results: Path, slo_ms: float):
-    """K-1 (a): B1/B2 runs lambda0 -> lambda_p (k2_runner.py transient), one row per run."""
+def transient_rows(results: Path, slo_ms: float, design="k2"):
+    """K-1 (a): B1/B2 runs lambda0 -> lambda_p (k2_runner.py transient), one row per run. design "topik-a" adds the
+    R03 inputs of Part 23 in the R59 window (k6 t 190-540 s): up, Ready and received counter / k6 rate."""
     rows = []
     for d in sorted((results / "transients").glob("*")):
         meta = read_json(d / "metadata.json", {})
@@ -960,6 +975,9 @@ def transient_rows(results: Path, slo_ms: float):
                      "goodput_after_60s_rps": float(ok[late].sum()) / span,
                      "accept_queue_max": max((q.get("max_recv_q", 0) for q in aq), default=None),
                      "listen_overflows": overflows})
+        if design == "topik-a":
+            import k2_topik_a
+            rows[-1].update(k2_topik_a.transient_extras(d, t0, start))
     return rows
 
 
@@ -1170,7 +1188,11 @@ def transient_traces(results: Path, name):
 def calibrate_cmd(args):
     results = Path(args.dir)
     cfg = read_json(results / "k2-config.json", {})
-    out = calibrate(results, cfg)
+    if cfg.get("design") == "topik-a":
+        import k2_topik_a
+        out = k2_topik_a.calibrate(results, cfg)
+    else:
+        out = calibrate(results, cfg)
     (results / "analysis" / "calibration.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(json.dumps(out, indent=1, default=str))
 
@@ -1178,6 +1200,9 @@ def calibrate_cmd(args):
 def report_cmd(args):
     results = Path(args.dir)
     cfg = read_json(results / "k2-config.json", {})
+    if cfg.get("design") == "topik-a":
+        import k2_topik_a
+        return k2_topik_a.report(results, cfg)
     slo = float(cfg["slo_ms"])
     rows = collect(results, slo)
     skip = interrupted_blocks(results)

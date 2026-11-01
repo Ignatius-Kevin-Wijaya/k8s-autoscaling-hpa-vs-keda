@@ -1,0 +1,34 @@
+{
+ "_comment": [
+  "Topik A (Part 23 v0.5.3) session config for EKS (copy to <results>/k2-config.json). Same keys and values as the GKE",
+  "example (k2-config.topik-a.gke.example.json) except platform and dq4_allowed_daemonsets. Every null is filled from",
+  "the EKS ladder by the written rules of Part 23 §23.8 (`k2_analysis.py calibrate`) and dated in the gate record",
+  "(Part 24); nothing here is decided by this file.",
+  "design topik-a: shipping-rate-service only, configurations of Part 23 §23.5.1, no KEDA and no auth-db.",
+  "max_replicas_explicit_limit: R58 rule 3 (true only when the explicit maxReplicas cap of §23.10 is in force; then",
+  "ScalingLimited/TooManyReplicas is an outcome, not DQ7).",
+  "dq4_allowed_daemonsets on EKS (infrastructure/k2/aws/eksctl-cluster.yaml): VPC CNI (aws-node), kube-proxy, the EBS",
+  "CSI node plugin, and node-exporter of the Prometheus chart [BD: the DaemonSets on `sut` are listed in gate 1]."
+ ],
+ "design": "topik-a",
+ "data_label": "",
+ "platform": "eks",
+ "slo_ms": 1000,
+ "f": 0.8,
+ "r": null,
+ "request_timeout": "5s",
+ "vu_factor": 1.5,
+ "max_replicas": 100,
+ "max_replicas_explicit_limit": false,
+ "cpu_request": "250m",
+ "cpu_limit": "500m",
+ "carrier_delay_scale": 1.0,
+ "metrics_port": 9464,
+ "k6_resources": {"requests": {"cpu": "1000m", "memory": "1Gi"}, "limits": {"cpu": "2000m", "memory": "4Gi"}},
+ "waits": {"reset_s": 120, "stabilize_s": 120, "export_s": 30, "random_delay_max_s": 15, "watch_interval_s": 5},
+ "dq4_allowed_daemonsets": ["aws-node-", "kube-proxy-", "ebs-csi-node-", "prometheus-prometheus-node-exporter-"],
+ "services": {
+  "shipping-rate-service": {"c_slo": null, "l_star": null, "t_cpu_m": null, "base_rate": null, "peak_rate": null,
+                            "peak_rate_2": null, "max_inflight": null, "bulkhead_slots": 0}
+ }
+}

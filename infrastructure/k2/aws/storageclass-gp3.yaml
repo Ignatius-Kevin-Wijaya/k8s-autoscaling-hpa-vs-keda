@@ -1,0 +1,16 @@
+# Topik A (Part 23 v0.5.3) on EKS — the StorageClass of the Prometheus PVC (10 GiB as in K1, helm/prometheus-values.yaml).
+# Whether EKS still marks a default StorageClass is not documented for 1.35 [BD], so install-stack.sh (K2_PLATFORM=eks)
+# creates this class and names it for the Prometheus PVC; prometheus-values.yaml stays the same on kind, GKE and EKS.
+#   - provisioner ebs.csi.aws.com: the aws-ebs-csi-driver add-on of infrastructure/k2/aws/eksctl-cluster.yaml
+#   - gp3: 3,000 IOPS and 125 MB/s included (EBS pricing page, read 2026-10-29)
+#   - WaitForFirstConsumer: the volume is created in the AZ of the infra node (all node groups in one AZ)
+#   - Delete: the volume goes with the PVC; scripts/k2/aws/delete-cluster.sh deletes the PVC before the cluster
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: k2-gp3
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+parameters:
+  type: gp3

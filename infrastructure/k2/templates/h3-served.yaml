@@ -1,0 +1,26 @@
+# Topik A (Part 23) — dilayani-hidup, dilayani-mati: the H3 shape reading the COMPLETED ("served") rate per pod
+# (http_requests_total of the load handler, counted by Instrumentator when the app finished the request; shed
+# requests never reach it; R52) through prometheus-adapter — the K1 H3 signal and the prometheus-adapter
+# walkthrough form. Same L* as the received rate. No `behavior`/`tolerance`.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ${SERVICE}-h3-served
+  namespace: ecommerce
+  labels:
+    k2-config: ${CONFIG}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ${SERVICE}
+  minReplicas: 1
+  maxReplicas: ${MAX_REPLICAS}
+  metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: k2_http_requests_served_per_second
+        target:
+          type: AverageValue
+          averageValue: "${L_STAR}"

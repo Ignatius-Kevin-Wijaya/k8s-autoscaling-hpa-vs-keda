@@ -20,6 +20,17 @@ scripts/k2/tests/test_k2_dq.py (one injected defect per rule).
 
 Session stop (v0.8.3, M-5): every stop is immediate; the interrupted block is repeated whole in a later
 session (k2_runner.py) and never analysed. B2 drift is a flag, not a stop.
+
+Topik A (k2-config.json "design": "topik-a"; Part 23 §23.10, R35, R58), the only changes:
+  DQ3 the topik A HPA configurations count as autoscaled; one pod is expected for every configuration
+  DQ5 without KEDA and auth-db (not installed in that design), with the CPU-mati metric path (metrics-server,
+      gke-metrics-agent in kube-system; owner decision 2026-10-28, Part 24 G-3)
+  DQ6 only for the configurations with shedding on, on the RECEIVED series (k2:http_requests_received:rate1m); for
+      the shedding-off ones it is not evaluated (pass, "skipped") and the per-pod shares are reported as an outcome
+  DQ7 when the explicit maxReplicas cap of R58 rule 3 is in force (k2-config.json max_replicas_explicit_limit),
+      ScalingLimited/TooManyReplicas is an outcome (counted, never a failure); a Pending pod still fails DQ7
+Failed scrapes, up = 0, ScalingActive=False and NotReady pods after the onset are outcomes in every design (DQ3
+looks only before the onset).
 """
 
 import json
@@ -27,10 +38,14 @@ import statistics
 from pathlib import Path
 
 import k2_raw
+import k2lib as L
 
 AUTOSCALED = ("h2p", "h3", "k1")
 INFRA_DQ5 = ("monitoring", "keda")
 DEPS_DQ5 = ("auth-db", "carrier-mock-service")
+# Topik A (Part 23 §23.10): no KEDA, no auth-db.
+INFRA_DQ5_TOPIK_A = ("monitoring",)
+DEPS_DQ5_TOPIK_A = ("carrier-mock-service",)
 READY_MIN_AGE = 60.0
 SHARE_MIN = 0.20
 
@@ -60,6 +75,10 @@ def _jsonl(path: Path):
 
 def _expected_replicas(cfg, service, config):
     return int(cfg["services"][service]["b2_replicas"]) if config == "b2" else 1
+
+
+def _autoscaled(config):
+    return config in AUTOSCALED or L.is_autoscaled(config)
 
 
 def dq1(run_dir: Path, meta: dict) -> dict:
@@ -103,7 +122,7 @@ def dq3(run_dir: Path, run: dict, cfg: dict, t0) -> dict:
         if n != expected:
             bad.append({"ts": snap["ts"], "replicas": n})
     hpa_bad, hpa_snaps = [], 0
-    if config in AUTOSCALED:
+    if _autoscaled(config):
         for snap in _jsonl(run_dir / "hpa-timeline.jsonl"):
             if not lo <= snap["ts"] < hi:
                 continue
@@ -116,7 +135,7 @@ def dq3(run_dir: Path, run: dict, cfg: dict, t0) -> dict:
             active = (h.get("conditions") or {}).get("ScalingActive", {}).get("status")
             if active != "True" or (h.get("desired") not in (None, 1)):
                 hpa_bad.append({"ts": snap["ts"], "ScalingActive": active, "desired": h.get("desired")})
-    ok = snaps > 0 and not bad and (config not in AUTOSCALED or (hpa_snaps > 0 and not hpa_bad))
+    ok = snaps > 0 and not bad and (not _autoscaled(config) or (hpa_snaps > 0 and not hpa_bad))
     return {"pass": ok, "expected": expected, "snapshots": snaps, "replica_violations": bad[:5],
             "hpa_snapshots": hpa_snaps, "hpa_violations": hpa_bad[:5]}
 
@@ -147,12 +166,16 @@ def dq4(run_dir: Path, run: dict, cfg: dict) -> dict:
             "foreign_pods": uniq[:10], "test_pods_off_sut": off_pool[:5]}
 
 
-def dq5(run_dir: Path) -> dict:
+def dq5(run_dir: Path, design="k2") -> dict:
     before = _read_json(run_dir / "infra-before.json", [])
     after = _read_json(run_dir / "infra-after.json", [])
+    infra, deps = (INFRA_DQ5_TOPIK_A, DEPS_DQ5_TOPIK_A) if design == "topik-a" else (INFRA_DQ5, DEPS_DQ5)
+    metric_path = L.TOPIK_A_METRIC_PATH_PREFIXES if design == "topik-a" else ()
 
     def watched(p):
-        return p.get("ns") in INFRA_DQ5 or p.get("app") in DEPS_DQ5
+        return (p.get("ns") in infra or p.get("app") in deps
+                or (p.get("ns") == L.TOPIK_A_METRIC_PATH_NS and str(p.get("name", "")).startswith(metric_path)
+                    if metric_path else False))
 
     b = {p["uid"]: p for p in before if watched(p)}
     a = {p["uid"]: p for p in after if watched(p)}
@@ -160,7 +183,9 @@ def dq5(run_dir: Path) -> dict:
     new = sorted(p["name"] for uid, p in a.items() if uid not in b)
     restarted = sorted(p["name"] for uid, p in a.items() if uid in b and p["restarts"] > b[uid]["restarts"])
     ok = bool(b) and not gone and not new and not restarted
-    return {"pass": ok, "pods_watched": len(b), "gone": gone, "new": new, "restarted": restarted}
+    return {"pass": ok, "pods_watched": len(b), "gone": gone, "new": new, "restarted": restarted,
+            "watched": {"namespaces": list(infra), "apps": list(deps),
+                        **({"metric_path": [f"{L.TOPIK_A_METRIC_PATH_NS}/{x}*" for x in metric_path]} if metric_path else {})}}
 
 
 def _ready_since(run_dir: Path, service):
@@ -178,12 +203,14 @@ def _ready_since(run_dir: Path, service):
     return since
 
 
-def dq6(run_dir: Path, run: dict, t0) -> dict:
+def dq6(run_dir: Path, run: dict, t0, export="k2_arrived", evaluate=True) -> dict:
+    """export: the per-pod rate export the shares are computed on (K2: arrivals; topik A: received). evaluate=False
+    (topik A, shedding off): the shares are computed and reported as an outcome, the rule itself is not applied."""
     if t0 is None:
-        return {"pass": False, "reason": "no scenario start"}
-    prom = _read_json(run_dir / "prom_k2_arrived.json")
+        return {"pass": False, "reason": "no scenario start"} if evaluate else {"pass": True, "skipped": "no scenario start"}
+    prom = _read_json(run_dir / f"prom_{export}.json")
     if not prom:
-        return {"pass": False, "reason": "no arrival export"}
+        return {"pass": False, "reason": f"no {export} export"} if evaluate else {"pass": True, "skipped": f"no {export} export"}
     a, b = (t0 + x for x in k2_raw.PEAK_WINDOWS[run["pattern"]])
     since = _ready_since(run_dir, run["service"])
     series = {r["metric"].get("pod"): {float(t): float(v) for t, v in r["values"]}
@@ -201,11 +228,19 @@ def dq6(run_dir: Path, run: dict, t0) -> dict:
                 shares.setdefault(p, []).append(series[p][t] / mean_others)
     mean_share = {p: sum(v) / len(v) for p, v in shares.items()}
     low = {p: round(v, 3) for p, v in mean_share.items() if v < SHARE_MIN}
-    return {"pass": not low, "pods_checked": len(mean_share), "low_share": low,
-            "min_share": round(min(mean_share.values()), 3) if mean_share else None}
+    out = {"pass": not low, "pods_checked": len(mean_share), "low_share": low,
+           "min_share": round(min(mean_share.values()), 3) if mean_share else None}
+    if not evaluate:
+        # Part 23 §23.10: without shedding a collapsing pod receives less or is not scraped; that is the phenomenon,
+        # so the shares are an outcome and DQ6 is not applied.
+        out.update({"pass": True, "skipped": "shedding mati (Part 23 §23.10): porsi per pod = keluaran",
+                    "shares_outcome": {p: round(v, 3) for p, v in mean_share.items()}})
+    out["series"] = export
+    return out
 
 
-def dq7(run_dir: Path, run: dict) -> dict:
+def dq7(run_dir: Path, run: dict, explicit_limit=False) -> dict:
+    """explicit_limit (topik A R58 rule 3): TooManyReplicas against the explicit maxReplicas cap is an outcome."""
     service = run["service"]
     limited, unsched = [], []
     for snap in _jsonl(run_dir / "hpa-timeline.jsonl"):
@@ -222,8 +257,11 @@ def dq7(run_dir: Path, run: dict) -> dict:
             sched = (p.get("conditions") or {}).get("PodScheduled", {})
             if sched.get("status") == "False":
                 unsched.append({"ts": snap["ts"], "pod": p["name"], "reason": sched.get("reason")})
-    return {"pass": not limited and not unsched, "too_many_replicas_snapshots": len(limited),
-            "unschedulable": unsched[:5]}
+    out = {"pass": not unsched and (explicit_limit or not limited), "too_many_replicas_snapshots": len(limited),
+           "unschedulable": unsched[:5]}
+    if explicit_limit:
+        out["too_many_replicas_is_outcome"] = True
+    return out
 
 
 def dq8(run_dir: Path, meta: dict) -> dict:
@@ -255,11 +293,17 @@ def evaluate_run(run_dir: Path, cfg: dict, write=False) -> dict:
     except (OSError, EOFError) as exc:
         raw = {"dropped": [(0, 1.0)], "t0": k2_raw.scenario_start(run_dir), "error": str(exc)}
     out["DQ2"] = dq2(raw)
+    design = L.design(cfg)
     out["DQ3"] = dq3(run_dir, run, cfg, raw["t0"])
     out["DQ4"] = dq4(run_dir, run, cfg)
-    out["DQ5"] = dq5(run_dir)
-    out["DQ6"] = dq6(run_dir, run, raw["t0"])
-    out["DQ7"] = dq7(run_dir, run)
+    out["DQ5"] = dq5(run_dir, design)
+    if design == "topik-a":
+        shedding_on = (L.TOPIK_A.get(run.get("config")) or {}).get("shedding", False)
+        out["DQ6"] = dq6(run_dir, run, raw["t0"], export="k2_received", evaluate=shedding_on)
+        out["DQ7"] = dq7(run_dir, run, explicit_limit=bool(cfg.get("max_replicas_explicit_limit")))
+    else:
+        out["DQ6"] = dq6(run_dir, run, raw["t0"])
+        out["DQ7"] = dq7(run_dir, run)
     out["DQ8"] = dq8(run_dir, meta)
     out["DQ9"] = dq9(run_dir, run)
     out["failed"] = [k for k in ("DQ1", "DQ2", "DQ3", "DQ4", "DQ5", "DQ6", "DQ7", "DQ8", "DQ9") if not out[k]["pass"]]

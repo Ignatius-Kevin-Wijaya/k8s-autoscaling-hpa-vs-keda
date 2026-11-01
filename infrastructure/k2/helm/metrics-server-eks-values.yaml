@@ -1,0 +1,13 @@
+# Topik A (Part 23 v0.5.3) on EKS — kubernetes-sigs/metrics-server chart values (version in versions.env).
+# CPU-mati is an HPA on the Resource metric `cpu` (Part 23 §23.5.1, R17), so EKS needs the resource metrics API, which
+# EKS itself does not deploy ("isn't deployed by default in Amazon EKS clusters", AWS "View resource usage with the
+# Kubernetes Metrics Server", read 2026-10-29). Installed by scripts/k2/install-stack.sh with K2_PLATFORM=eks and
+# K2_DESIGN=topik-a; the eksctl default metrics-server add-on is off (infrastructure/k2/aws/eksctl-cluster.yaml).
+# Same chart, version and arguments as kind (metrics-server-kind-values.yaml, Part 24 §24.4) except:
+#   - no --kubelet-insecure-tls: AWS documents the upstream manifest without it; whether metrics-server accepts the
+#     kubelet serving certificates of the Ubuntu 24.04 EKS nodes is [BD] and checked at S-L4 (APIService Available,
+#     `kubectl top nodes`); the fallback is written in Part 24 §24.13 (an owner decision, not a silent flag)
+#   - chart defaults otherwise, incl. --metric-resolution=15s (chart defaultArgs)
+#   - on the `infra` node group next to Prometheus and the adapter (the metric path stays off `sut`, DQ4)
+nodeSelector:
+  k2-pool: infra

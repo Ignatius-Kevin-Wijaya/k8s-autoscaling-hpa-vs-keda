@@ -1,0 +1,26 @@
+# Topik A (Part 23) — CPU-mati: HPA on the Resource metric `cpu` read by HPA from the platform (kubelet ->
+# metrics-server; on GKE possibly gke-metrics-agent with the Performance HPA profile, R21), §23.5.1, R17.
+# Target type AverageValue = T_CPU in millicores: "If a target raw value is set, the raw metric values are used
+# directly" (HPA docs). For Resource metrics HPA applies its readiness rules (cpu-initialization-period 5 min,
+# initial-readiness-delay 30 s; R43). No `behavior` and no `tolerance` (check 6); M = maxReplicas.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ${SERVICE}-cpu
+  namespace: ecommerce
+  labels:
+    k2-config: ${CONFIG}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ${SERVICE}
+  minReplicas: 1
+  maxReplicas: ${MAX_REPLICAS}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: AverageValue
+          averageValue: "${T_CPU_M}m"

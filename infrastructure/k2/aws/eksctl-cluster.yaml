@@ -1,0 +1,88 @@
+# Topik A (Part 23 v0.5.3) — the EKS cluster of scripts/k2/aws/create-cluster.sh (eksctl ClusterConfig).
+# The dollar-brace placeholders are filled from scripts/k2/aws/aws.env and infrastructure/k2/versions.env by
+# create-cluster.sh (k2lib.render: every placeholder must be filled). Basis per line: thesis_blueprint/24-catatan-gerbang-topik-a.md §24.13.
+#   - version = K8S_MINOR (1.35; EKS standard support to 2027-03-27), the minor of the kind gate-3 node image, so the
+#     kind checks stay valid (versions.env rule)
+#   - two AZs for the cluster (EKS needs subnets in at least two AZs) and every node group in ONE AZ (NODE_AZ): the
+#     Prometheus EBS volume is zonal and all runs share one zone, like the GKE zonal cluster
+#   - no NAT gateway: node groups use the public subnets eksctl creates (its default), so images are pulled through the
+#     internet gateway and nothing in the private subnets needs the internet
+#   - default add-ons off and listed explicitly: vpc-cni, kube-proxy, coredns, aws-ebs-csi-driver (Prometheus PVC). NOT
+#     the metrics-server add-on that eksctl >= 0.201.0 installs by default: install-stack.sh (K2_PLATFORM=eks) installs
+#     the chart version that ran in kind (R21)
+#   - OIDC on, so the add-ons get IAM roles with the recommended policies (IRSA); no Pod Identity agent DaemonSet on `sut`
+#   - access entries (API) next to the aws-auth ConfigMap, for the runner VM role (runner-vm.sh access)
+#   - four managed node groups like the GKE pools (Part 19 §19.3.8): label k2-pool=<pool>, taint k2-pool=<pool>:NoSchedule
+#     except infra; one node each, min 0 so scale-nodegroups.sh can stop them between stages
+#   - node OS Ubuntu 24.04 (amiFamily Ubuntu2404, EKS >= 1.31): K1 continuity, the same reason as GKE ubuntu_containerd
+#     (Part 19 §19.3.8, P27); the AMI ID is recorded in gate 1
+#   - boot volume at the platform default and node auto repair off (EKS default): both recorded in gate 1
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: ${CLUSTER}
+  region: ${AWS_REGION}
+  version: "${K8S_MINOR}"
+  tags:
+    k2-design: topik-a
+
+availabilityZones: ["${CLUSTER_AZ_1}", "${CLUSTER_AZ_2}"]
+
+vpc:
+  nat:
+    gateway: Disable
+
+iam:
+  withOIDC: true
+
+accessConfig:
+  authenticationMode: API_AND_CONFIG_MAP
+
+addonsConfig:
+  disableDefaultAddons: true
+addons:
+  - name: vpc-cni
+  - name: kube-proxy
+  - name: coredns
+  - name: aws-ebs-csi-driver
+
+managedNodeGroups:
+  - name: infra
+    instanceType: ${INFRA_TYPE}
+    amiFamily: ${AMI_FAMILY}
+    availabilityZones: ["${NODE_AZ}"]
+    desiredCapacity: 1
+    minSize: 0
+    maxSize: 1
+    labels: {k2-pool: infra}
+  - name: sut
+    instanceType: ${SUT_TYPE}
+    amiFamily: ${AMI_FAMILY}
+    availabilityZones: ["${NODE_AZ}"]
+    desiredCapacity: 1
+    minSize: 0
+    maxSize: 1
+    labels: {k2-pool: sut}
+    taints:
+      - {key: k2-pool, value: sut, effect: NoSchedule}
+  - name: load
+    instanceType: ${LOAD_TYPE}
+    amiFamily: ${AMI_FAMILY}
+    availabilityZones: ["${NODE_AZ}"]
+    desiredCapacity: 1
+    minSize: 0
+    maxSize: 1
+    labels: {k2-pool: load}
+    taints:
+      - {key: k2-pool, value: load, effect: NoSchedule}
+  - name: deps
+    instanceType: ${DEPS_TYPE}
+    amiFamily: ${AMI_FAMILY}
+    availabilityZones: ["${NODE_AZ}"]
+    desiredCapacity: 1
+    minSize: 0
+    maxSize: 1
+    labels: {k2-pool: deps}
+    taints:
+      - {key: k2-pool, value: deps, effect: NoSchedule}

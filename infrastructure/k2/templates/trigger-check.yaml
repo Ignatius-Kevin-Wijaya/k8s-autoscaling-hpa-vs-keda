@@ -1,0 +1,47 @@
+# Topik A (Part 23 §23.8 butir 5, R18) — trigger check: ONE HPA with every signal of the design and
+# minReplicas = maxReplicas = 1, so it never scales but computes (and reports in status.currentMetrics) each
+# metric/target ratio on the same pod at the same moment: received rate and served rate (target L*), CPU-hidup
+# (H2p series, target T_CPU) and CPU-mati (Resource cpu, target T_CPU). Used only by
+# `k2_checks.py DIR trigger`; never in a run.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ${SERVICE}-trigger
+  namespace: ecommerce
+  labels:
+    k2-config: trigger-check
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ${SERVICE}
+  minReplicas: 1
+  maxReplicas: 1
+  metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: k2_http_requests_received_per_second
+        target:
+          type: AverageValue
+          averageValue: "${L_STAR}"
+    - type: Pods
+      pods:
+        metric:
+          name: k2_http_requests_served_per_second
+        target:
+          type: AverageValue
+          averageValue: "${L_STAR}"
+    - type: Pods
+      pods:
+        metric:
+          name: k2_cpu_usage_cores_ready
+        target:
+          type: AverageValue
+          averageValue: "${T_CPU_M}m"
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: AverageValue
+          averageValue: "${T_CPU_M}m"
