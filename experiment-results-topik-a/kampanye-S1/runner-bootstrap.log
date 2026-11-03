@@ -1,0 +1,18 @@
+### 2026-11-01T15:07:52Z K2_AWS_APPLY=1 scripts/k2/aws/runner-vm.sh bootstrap
++ aws ec2 describe-instances --region ap-south-1 --filters Name=tag:Name\,Values=k2-runner Name=instance-state-name\,Values=running --query Reservations\[0\].Instances\[0\].PublicIpAddress --output text
++ ssh -i /home/kevin/.ssh/k2-runner ubuntu@3.109.216.248 $'set -e;\n      sudo apt-get update -qq && sudo apt-get install -y -qq python3 python3-numpy unzip curl ca-certificates;\n      curl -fsSLo /tmp/awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.38.1.zip;\n      unzip -q -o /tmp/awscliv2.zip -d /tmp && sudo /tmp/aws/install --update;\n      curl -fsSLo /tmp/kubectl https://dl.k8s.io/release/v1.35.9/bin/linux/amd64/kubectl;\n      curl -fsSLo /tmp/kubectl.sha256 https://dl.k8s.io/release/v1.35.9/bin/linux/amd64/kubectl.sha256;\n      echo "$(cat /tmp/kubectl.sha256)  /tmp/kubectl" | sha256sum -c -;\n      sudo install -m 0755 /tmp/kubectl /usr/local/bin/kubectl;\n      curl -fsSLo /tmp/helm.tgz https://get.helm.sh/helm-v4.3.0-linux-amd64.tar.gz;\n      curl -fsSLo /tmp/helm.sha https://get.helm.sh/helm-v4.3.0-linux-amd64.tar.gz.sha256sum;\n      echo "$(awk \'{print $1}\' /tmp/helm.sha)  /tmp/helm.tgz" | sha256sum -c -;\n      tar xzf /tmp/helm.tgz -C /tmp linux-amd64/helm && sudo install -m 0755 /tmp/linux-amd64/helm /usr/local/bin/helm;\n      aws eks update-kubeconfig --region ap-south-1 --name k2;\n      aws --version; kubectl version --client; helm version --short; python3 --version; kubectl get nodes'
+Found same AWS CLI version: /usr/local/aws-cli/v2/2.38.1. Skipping install.
+/tmp/kubectl: OK
+/tmp/helm.tgz: OK
+Updated context arn:aws:eks:ap-south-1:<AWS_ACCOUNT_ID>:cluster/k2 in /home/ubuntu/.kube/config
+aws-cli/2.38.1 Python/3.14.6 Linux/7.0.0-1014-aws exe/x86_64.ubuntu.24
+Client Version: v1.35.9
+Kustomize Version: v5.7.1
+v4.3.0+gbec5b06
+Python 3.12.3
+NAME                                            STATUS   ROLES    AGE     VERSION
+ip-192-168-18-192.ap-south-1.compute.internal   Ready    <none>   9m5s    v1.35.8
+ip-192-168-18-244.ap-south-1.compute.internal   Ready    <none>   8m59s   v1.35.8
+ip-192-168-2-87.ap-south-1.compute.internal     Ready    <none>   9m6s    v1.35.8
+ip-192-168-27-144.ap-south-1.compute.internal   Ready    <none>   9m5s    v1.35.8
+### 2026-11-01T15:08:13Z rc=0

@@ -1,0 +1,7 @@
+15:07:44 step0 ok
+15:07:51 access rc=0
+15:08:13 bootstrap rc=0
+4
+[kampanye] 2026-11-01T15:08:21Z start session S1 (code e094426b, 4 nodes)
+[k2] 2026-11-01T15:08:23Z ladder shipping-rate-service N=1 rates 40.5,40.5,40.5,45,45,45,49.5,49.5,49.5,80,85,90 -> kampanye-S1-r09/ladders/ship_n1_20261101T150822
+15:08:39 launched

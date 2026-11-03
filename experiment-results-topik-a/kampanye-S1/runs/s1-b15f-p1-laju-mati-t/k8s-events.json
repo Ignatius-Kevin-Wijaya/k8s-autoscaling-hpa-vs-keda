@@ -1,0 +1,146 @@
+[
+ {
+  "t": 1793633017.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-69466db887-9psxf",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793633017.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-69466db887-p6wm6",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793633140.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-5bf9f65f5c-wsbkk",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793633140.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-5bf9f65f5c-wsbkk",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793633140.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-5bf9f65f5c-wsbkk",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793633140.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-5bf9f65f5c",
+  "message": "Created pod: shipping-rate-service-5bf9f65f5c-wsbkk",
+  "count": 1
+ },
+ {
+  "t": 1793633140.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-5bf9f65f5c from 0 to 1",
+  "count": 1
+ },
+ {
+  "t": 1793633140.296232,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-5bf9f65f5c-wsbkk",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-5bf9f65f5c-wsbkk to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793633176.0,
+  "type": "Warning",
+  "reason": "FailedGetPodsMetric",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h3-received",
+  "message": "unable to get metric k2_http_requests_received_per_second: unable to fetch metrics from custom metrics API: the server could not find the metric k2_http_requests_received_per_second for pods",
+  "count": 1
+ },
+ {
+  "t": 1793633176.0,
+  "type": "Warning",
+  "reason": "FailedComputeMetricsReplicas",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h3-received",
+  "message": "invalid metrics (1 invalid out of 1), first error is: failed to get pods metric value: unable to get metric k2_http_requests_received_per_second: unable to fetch metrics from custom metrics API: the server could not find the metric k2_http_requests_received_per_second for pods",
+  "count": 1
+ },
+ {
+  "t": 1793633301.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "Job/k6-k2-s1-b15f-p1-laju-mati-t",
+  "message": "Created pod: k6-k2-s1-b15f-p1-laju-mati-t-pn5wz",
+  "count": 1
+ },
+ {
+  "t": 1793633301.911101,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/k6-k2-s1-b15f-p1-laju-mati-t-pn5wz",
+  "message": "Successfully assigned ecommerce/k6-k2-s1-b15f-p1-laju-mati-t-pn5wz to ip-192-168-18-244.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793633302.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/k6-k2-s1-b15f-p1-laju-mati-t-pn5wz",
+  "message": "Container image \"grafana/k6:0.46.0\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793633302.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/k6-k2-s1-b15f-p1-laju-mati-t-pn5wz",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793633302.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/k6-k2-s1-b15f-p1-laju-mati-t-pn5wz",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793633752.0,
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "object": "Pod/shipping-rate-service-5bf9f65f5c-wsbkk",
+  "message": "Readiness probe failed: Get \"http://192.168.15.72:8006/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  "count": 21
+ },
+ {
+  "t": 1793633755.0,
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "object": "Pod/shipping-rate-service-5bf9f65f5c-wsbkk",
+  "message": "Liveness probe failed: Get \"http://192.168.15.72:8006/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  "count": 5
+ },
+ {
+  "t": 1793634047.0,
+  "type": "Normal",
+  "reason": "Completed",
+  "object": "Job/k6-k2-s1-b15f-p1-laju-mati-t",
+  "message": "Job completed",
+  "count": 1
+ }
+]

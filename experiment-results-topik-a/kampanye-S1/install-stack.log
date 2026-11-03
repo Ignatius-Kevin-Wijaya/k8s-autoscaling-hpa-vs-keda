@@ -1,0 +1,9 @@
+[k2-stack] 15:02:34 StorageClass k2-gp3 (EBS CSI) for the Prometheus PVC
+[k2-stack] 15:02:39 prometheus chart 29.36.0 (image v3.13.4)
+[k2-stack] 15:04:04 prometheus-adapter chart 5.3.0
+[k2-stack] 15:04:48 metrics-server chart 3.14.0 (EKS, topik A CPU-mati)
+[k2-stack] 15:05:26 base workload (namespace, secrets, auth-db unless topik-a, carrier-mock x5, services; CARRIER_DELAY_SCALE=1.0)
+[k2-secrets] auth-db-secrets, auth-secrets, gateway-secrets present in ecommerce
+[k2-stack] 15:06:00 waiting for the metrics APIs: v1beta1.custom.metrics.k8s.io
+[k2-stack] 15:06:03 done (design topik-a, platform eks)
+rc=0

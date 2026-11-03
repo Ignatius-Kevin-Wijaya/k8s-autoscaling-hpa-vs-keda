@@ -1,0 +1,40 @@
+{
+ "service": "shipping-rate-service",
+ "steps": [
+  [
+   9.0,
+   120
+  ],
+  [
+   39.6,
+   180
+  ],
+  [
+   9.0,
+   90
+  ],
+  [
+   39.6,
+   180
+  ],
+  [
+   9.0,
+   90
+  ],
+  [
+   39.6,
+   180
+  ]
+ ],
+ "raw": {
+  "raw_ok": true,
+  "attempt": 1,
+  "remote_md5": "2a5f60fca79cf34cacc82818514a1dca",
+  "local_md5": "2a5f60fca79cf34cacc82818514a1dca",
+  "gzip_ok": true,
+  "bytes": 3962162,
+  "k6_exit_code": 0
+ },
+ "start": 1793547884.517271,
+ "label": "KAMPANYE S1 cek awal sesi R09 + SR-1 + cek pemicu MF-1 - BUKAN DATA UJI"
+}

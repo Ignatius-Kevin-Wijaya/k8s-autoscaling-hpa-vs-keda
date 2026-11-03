@@ -1,0 +1,5602 @@
+[
+ {
+  "ts": 1793547871.1553798,
+  "current": {
+   "received": 0.0,
+   "served": 0.0,
+   "h2p": 0.001,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.001
+  }
+ },
+ {
+  "ts": 1793547878.9691296,
+  "current": {
+   "received": 0.0,
+   "served": 0.0,
+   "h2p": 0.001,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  }
+ },
+ {
+  "ts": 1793547887.1903927,
+  "current": {
+   "received": 0.0,
+   "served": 0.0,
+   "h2p": 0.0,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.001
+  }
+ },
+ {
+  "ts": 1793547895.4794471,
+  "current": {
+   "received": 0.0,
+   "served": 0.0,
+   "h2p": 0.0,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.001
+  }
+ },
+ {
+  "ts": 1793547900.6427019,
+  "current": {
+   "received": 0.0,
+   "served": 0.0,
+   "h2p": 0.001,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.001
+  }
+ },
+ {
+  "ts": 1793547905.7375948,
+  "current": {
+   "received": 0.0,
+   "served": 0.0,
+   "h2p": 0.001,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  }
+ },
+ {
+  "ts": 1793547912.9728537,
+  "current": {
+   "received": 0.0,
+   "served": 0.0,
+   "h2p": 0.001,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 1.753
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  }
+ },
+ {
+  "ts": 1793547917.9729917,
+  "current": {
+   "received": 1.753,
+   "served": 0.0,
+   "h2p": 0.0,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 1.753
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.0
+  }
+ },
+ {
+  "ts": 1793547923.0919964,
+  "current": {
+   "received": 1.753,
+   "served": 0.0,
+   "h2p": 0.0,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 4.538
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 5.016
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.018
+  }
+ },
+ {
+  "ts": 1793547930.18351,
+  "current": {
+   "received": 4.538,
+   "served": 5.016,
+   "h2p": 0.018,
+   "resource": 0.049
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 4.538
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 5.016
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.018
+  }
+ },
+ {
+  "ts": 1793547935.1836357,
+  "current": {
+   "received": 4.538,
+   "served": 5.016,
+   "h2p": 0.018,
+   "resource": 0.049
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 4.538
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 5.016
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.032
+  }
+ },
+ {
+  "ts": 1793547940.9583995,
+  "current": {
+   "received": 4.538,
+   "served": 5.016,
+   "h2p": 0.018,
+   "resource": 0.049
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 7.323
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 7.23
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.032
+  }
+ },
+ {
+  "ts": 1793547947.0370998,
+  "current": {
+   "received": 7.323,
+   "served": 7.23,
+   "h2p": 0.032,
+   "resource": 0.049
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 7.323
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 7.23
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.032
+  }
+ },
+ {
+  "ts": 1793547952.0372267,
+  "current": {
+   "received": 7.323,
+   "served": 7.23,
+   "h2p": 0.032,
+   "resource": 0.049
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 7.323
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.056
+  }
+ },
+ {
+  "ts": 1793547958.0193162,
+  "current": {
+   "received": 7.323,
+   "served": 7.23,
+   "h2p": 0.032,
+   "resource": 0.049
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.056
+  }
+ },
+ {
+  "ts": 1793547964.0630693,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.056,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.056
+  }
+ },
+ {
+  "ts": 1793547969.0632298,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.056,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.06
+  }
+ },
+ {
+  "ts": 1793547976.2242754,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.06,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.06
+  }
+ },
+ {
+  "ts": 1793547981.2244394,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.06,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793547986.2245688,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.06,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793547993.3321893,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.064,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793547998.3323498,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.064,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793548003.525037,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.064,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793548010.36396,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.064,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.057
+  }
+ },
+ {
+  "ts": 1793548015.3822732,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.064,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.057
+  }
+ },
+ {
+  "ts": 1793548020.9082348,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.057,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.057
+  }
+ },
+ {
+  "ts": 1793548027.4997044,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.057,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 15.111
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548032.499855,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.057,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 15.111
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548038.8940353,
+  "current": {
+   "received": 15.111,
+   "served": 14.644,
+   "h2p": 0.054,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 15.111
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548044.4887292,
+  "current": {
+   "received": 15.111,
+   "served": 14.644,
+   "h2p": 0.054,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 24.888
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.128
+  }
+ },
+ {
+  "ts": 1793548049.488856,
+  "current": {
+   "received": 15.111,
+   "served": 14.644,
+   "h2p": 0.054,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 24.888
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.128
+  }
+ },
+ {
+  "ts": 1793548056.3341622,
+  "current": {
+   "received": 25.311,
+   "served": 24.888,
+   "h2p": 0.128,
+   "resource": 0.241
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.044
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.221
+  }
+ },
+ {
+  "ts": 1793548061.4098425,
+  "current": {
+   "received": 25.311,
+   "served": 24.888,
+   "h2p": 0.128,
+   "resource": 0.241
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.511
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.044
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.221
+  }
+ },
+ {
+  "ts": 1793548066.6060088,
+  "current": {
+   "received": 35.511,
+   "served": 35.044,
+   "h2p": 0.221,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.511
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.044
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.221
+  }
+ },
+ {
+  "ts": 1793548073.1440978,
+  "current": {
+   "received": 35.511,
+   "served": 35.044,
+   "h2p": 0.221,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.275
+  }
+ },
+ {
+  "ts": 1793548078.144232,
+  "current": {
+   "received": 35.511,
+   "served": 35.044,
+   "h2p": 0.221,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "False",
+    "DesiredWithinRange"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.275
+  }
+ },
+ {
+  "ts": 1793548084.5790021,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.275,
+   "resource": 0.265
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.29
+  }
+ },
+ {
+  "ts": 1793548091.0397463,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.275,
+   "resource": 0.265
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.29
+  }
+ },
+ {
+  "ts": 1793548096.0398533,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.29,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.29
+  }
+ },
+ {
+  "ts": 1793548102.4986148,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.29,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.666
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.271
+  }
+ },
+ {
+  "ts": 1793548108.095518,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.29,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.666
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.271
+  }
+ },
+ {
+  "ts": 1793548113.0956385,
+  "current": {
+   "received": 39.599,
+   "served": 39.666,
+   "h2p": 0.271,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.666
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.297
+  }
+ },
+ {
+  "ts": 1793548120.0572643,
+  "current": {
+   "received": 39.599,
+   "served": 39.666,
+   "h2p": 0.271,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.297
+  }
+ },
+ {
+  "ts": 1793548125.0574346,
+  "current": {
+   "received": 39.599,
+   "served": 39.666,
+   "h2p": 0.271,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.297
+  }
+ },
+ {
+  "ts": 1793548130.4280496,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.297,
+   "resource": 0.274
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.251
+  }
+ },
+ {
+  "ts": 1793548136.8618011,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.297,
+   "resource": 0.274
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.251
+  }
+ },
+ {
+  "ts": 1793548141.8619535,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.251,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.251
+  }
+ },
+ {
+  "ts": 1793548147.9502654,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.251,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.488
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.243
+  }
+ },
+ {
+  "ts": 1793548153.93703,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.251,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.488
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.243
+  }
+ },
+ {
+  "ts": 1793548158.9371705,
+  "current": {
+   "received": 39.599,
+   "served": 39.488,
+   "h2p": 0.243,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.488
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.232
+  }
+ },
+ {
+  "ts": 1793548165.5009282,
+  "current": {
+   "received": 39.599,
+   "served": 39.488,
+   "h2p": 0.243,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.511
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.232
+  }
+ },
+ {
+  "ts": 1793548170.7882946,
+  "current": {
+   "received": 39.599,
+   "served": 39.488,
+   "h2p": 0.243,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.511
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.232
+  }
+ },
+ {
+  "ts": 1793548175.7884405,
+  "current": {
+   "received": 39.599,
+   "served": 39.511,
+   "h2p": 0.232,
+   "resource": 0.276
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.243
+  }
+ },
+ {
+  "ts": 1793548182.636392,
+  "current": {
+   "received": 39.599,
+   "served": 39.511,
+   "h2p": 0.232,
+   "resource": 0.276
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.243
+  }
+ },
+ {
+  "ts": 1793548187.6365402,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.243,
+   "resource": 0.269
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.243
+  }
+ },
+ {
+  "ts": 1793548192.636655,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.243,
+   "resource": 0.269
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.26
+  }
+ },
+ {
+  "ts": 1793548199.8709862,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.243,
+   "resource": 0.269
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.26
+  }
+ },
+ {
+  "ts": 1793548205.6009016,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.26,
+   "resource": 0.274
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.264
+  }
+ },
+ {
+  "ts": 1793548211.3634121,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.26,
+   "resource": 0.274
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.488
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.977
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.264
+  }
+ },
+ {
+  "ts": 1793548217.8475146,
+  "current": {
+   "received": 33.488,
+   "served": 33.977,
+   "h2p": 0.264,
+   "resource": 0.107
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.488
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.977
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.264
+  }
+ },
+ {
+  "ts": 1793548222.8476603,
+  "current": {
+   "received": 33.488,
+   "served": 33.977,
+   "h2p": 0.264,
+   "resource": 0.107
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.288
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.755
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.22
+  }
+ },
+ {
+  "ts": 1793548229.1208103,
+  "current": {
+   "received": 33.488,
+   "served": 33.977,
+   "h2p": 0.264,
+   "resource": 0.107
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.288
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.755
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.22
+  }
+ },
+ {
+  "ts": 1793548234.660652,
+  "current": {
+   "received": 23.288,
+   "served": 23.755,
+   "h2p": 0.22,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.288
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.755
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.22
+  }
+ },
+ {
+  "ts": 1793548239.660822,
+  "current": {
+   "received": 23.288,
+   "served": 23.755,
+   "h2p": 0.22,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.088
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.147
+  }
+ },
+ {
+  "ts": 1793548246.425111,
+  "current": {
+   "received": 23.288,
+   "served": 23.755,
+   "h2p": 0.22,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.088
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.147
+  }
+ },
+ {
+  "ts": 1793548251.4252641,
+  "current": {
+   "received": 13.088,
+   "served": 13.577,
+   "h2p": 0.147,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.088
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.08
+  }
+ },
+ {
+  "ts": 1793548256.425413,
+  "current": {
+   "received": 13.088,
+   "served": 13.577,
+   "h2p": 0.147,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.08
+  }
+ },
+ {
+  "ts": 1793548263.8960195,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.08,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.08
+  }
+ },
+ {
+  "ts": 1793548268.8960888,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.08,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.022
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.061
+  }
+ },
+ {
+  "ts": 1793548274.2441425,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.08,
+   "resource": 0.057
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.022
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.061
+  }
+ },
+ {
+  "ts": 1793548281.0429726,
+  "current": {
+   "received": 8.999,
+   "served": 9.022,
+   "h2p": 0.061,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.022
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548286.0430994,
+  "current": {
+   "received": 8.999,
+   "served": 9.022,
+   "h2p": 0.061,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.022
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548291.512894,
+  "current": {
+   "received": 8.999,
+   "served": 9.022,
+   "h2p": 0.054,
+   "resource": 0.061
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.022
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548297.7696478,
+  "current": {
+   "received": 8.999,
+   "served": 9.022,
+   "h2p": 0.054,
+   "resource": 0.061
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.688
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548302.769794,
+  "current": {
+   "received": 8.999,
+   "served": 9.022,
+   "h2p": 0.054,
+   "resource": 0.061
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 15.111
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.688
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548309.0354779,
+  "current": {
+   "received": 15.111,
+   "served": 14.688,
+   "h2p": 0.054,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 15.111
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.688
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.054
+  }
+ },
+ {
+  "ts": 1793548314.8071113,
+  "current": {
+   "received": 15.111,
+   "served": 14.688,
+   "h2p": 0.054,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 24.799
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.145
+  }
+ },
+ {
+  "ts": 1793548319.8072584,
+  "current": {
+   "received": 15.111,
+   "served": 14.688,
+   "h2p": 0.054,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 24.799
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.145
+  }
+ },
+ {
+  "ts": 1793548326.5888655,
+  "current": {
+   "received": 25.311,
+   "served": 24.799,
+   "h2p": 0.145,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 34.977
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.197
+  }
+ },
+ {
+  "ts": 1793548331.58901,
+  "current": {
+   "received": 25.311,
+   "served": 24.799,
+   "h2p": 0.145,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.511
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 34.977
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.197
+  }
+ },
+ {
+  "ts": 1793548336.5891662,
+  "current": {
+   "received": 35.511,
+   "served": 34.977,
+   "h2p": 0.197,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.511
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 34.977
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.197
+  }
+ },
+ {
+  "ts": 1793548343.657745,
+  "current": {
+   "received": 35.511,
+   "served": 34.977,
+   "h2p": 0.197,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.239
+  }
+ },
+ {
+  "ts": 1793548348.6578486,
+  "current": {
+   "received": 35.511,
+   "served": 34.977,
+   "h2p": 0.197,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.239
+  }
+ },
+ {
+  "ts": 1793548353.776935,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.239,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.245
+  }
+ },
+ {
+  "ts": 1793548360.5834317,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.239,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.245
+  }
+ },
+ {
+  "ts": 1793548365.583581,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.239,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.245
+  }
+ },
+ {
+  "ts": 1793548371.7298088,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.245,
+   "resource": 0.269
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.666
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.276
+  }
+ },
+ {
+  "ts": 1793548377.5696318,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.245,
+   "resource": 0.269
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.666
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.276
+  }
+ },
+ {
+  "ts": 1793548382.5697703,
+  "current": {
+   "received": 39.599,
+   "served": 39.666,
+   "h2p": 0.276,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.666
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.276
+  }
+ },
+ {
+  "ts": 1793548389.5338788,
+  "current": {
+   "received": 39.599,
+   "served": 39.666,
+   "h2p": 0.276,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.533
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.31
+  }
+ },
+ {
+  "ts": 1793548394.534035,
+  "current": {
+   "received": 39.599,
+   "served": 39.666,
+   "h2p": 0.276,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.533
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.31
+  }
+ },
+ {
+  "ts": 1793548399.5341852,
+  "current": {
+   "received": 39.599,
+   "served": 39.533,
+   "h2p": 0.31,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.533
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.306
+  }
+ },
+ {
+  "ts": 1793548406.4133785,
+  "current": {
+   "received": 39.599,
+   "served": 39.533,
+   "h2p": 0.31,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.533
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.306
+  }
+ },
+ {
+  "ts": 1793548411.413514,
+  "current": {
+   "received": 39.599,
+   "served": 39.533,
+   "h2p": 0.31,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.533
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.306
+  }
+ },
+ {
+  "ts": 1793548416.6051614,
+  "current": {
+   "received": 39.599,
+   "served": 39.533,
+   "h2p": 0.306,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.511
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.304
+  }
+ },
+ {
+  "ts": 1793548423.1604636,
+  "current": {
+   "received": 39.599,
+   "served": 39.533,
+   "h2p": 0.306,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.511
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.304
+  }
+ },
+ {
+  "ts": 1793548428.1606216,
+  "current": {
+   "received": 39.599,
+   "served": 39.511,
+   "h2p": 0.304,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.511
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.304
+  }
+ },
+ {
+  "ts": 1793548434.0883763,
+  "current": {
+   "received": 39.599,
+   "served": 39.511,
+   "h2p": 0.304,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.291
+  }
+ },
+ {
+  "ts": 1793548440.1119776,
+  "current": {
+   "received": 39.599,
+   "served": 39.511,
+   "h2p": 0.304,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.291
+  }
+ },
+ {
+  "ts": 1793548445.8844244,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.291,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.185
+  }
+ },
+ {
+  "ts": 1793548452.7454267,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.291,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.185
+  }
+ },
+ {
+  "ts": 1793548457.745552,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.185,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.185
+  }
+ },
+ {
+  "ts": 1793548462.8319948,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.185,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.182
+  }
+ },
+ {
+  "ts": 1793548469.7370796,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.185,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.182
+  }
+ },
+ {
+  "ts": 1793548474.7372308,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.182,
+   "resource": 0.206
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.248
+  }
+ },
+ {
+  "ts": 1793548480.819118,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.182,
+   "resource": 0.206
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.488
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.933
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.248
+  }
+ },
+ {
+  "ts": 1793548486.5852504,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.182,
+   "resource": 0.206
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.488
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.933
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.248
+  }
+ },
+ {
+  "ts": 1793548491.5853999,
+  "current": {
+   "received": 33.488,
+   "served": 33.933,
+   "h2p": 0.248,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 33.488
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.799
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.248
+  }
+ },
+ {
+  "ts": 1793548498.3710134,
+  "current": {
+   "received": 33.488,
+   "served": 33.933,
+   "h2p": 0.248,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.288
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.799
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.248
+  }
+ },
+ {
+  "ts": 1793548503.6450913,
+  "current": {
+   "received": 23.288,
+   "served": 23.799,
+   "h2p": 0.248,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.288
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 23.799
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.248
+  }
+ },
+ {
+  "ts": 1793548508.7025864,
+  "current": {
+   "received": 23.288,
+   "served": 23.799,
+   "h2p": 0.248,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.088
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.177
+  }
+ },
+ {
+  "ts": 1793548515.3078022,
+  "current": {
+   "received": 23.288,
+   "served": 23.799,
+   "h2p": 0.248,
+   "resource": 0.059
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.088
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.177
+  }
+ },
+ {
+  "ts": 1793548520.3079486,
+  "current": {
+   "received": 13.088,
+   "served": 13.577,
+   "h2p": 0.177,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.088
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 13.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.047
+  }
+ },
+ {
+  "ts": 1793548525.8095386,
+  "current": {
+   "received": 13.088,
+   "served": 13.577,
+   "h2p": 0.177,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.022
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.047
+  }
+ },
+ {
+  "ts": 1793548532.1144578,
+  "current": {
+   "received": 13.088,
+   "served": 13.577,
+   "h2p": 0.177,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.022
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.047
+  }
+ },
+ {
+  "ts": 1793548537.114596,
+  "current": {
+   "received": 8.999,
+   "served": 9.022,
+   "h2p": 0.047,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.044
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793548543.6089218,
+  "current": {
+   "received": 8.999,
+   "served": 9.022,
+   "h2p": 0.047,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.044
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793548549.1380744,
+  "current": {
+   "received": 8.999,
+   "served": 9.044,
+   "h2p": 0.064,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 9.044
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.064
+  }
+ },
+ {
+  "ts": 1793548554.1382024,
+  "current": {
+   "received": 8.999,
+   "served": 9.044,
+   "h2p": 0.064,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.07
+  }
+ },
+ {
+  "ts": 1793548560.8103309,
+  "current": {
+   "received": 8.999,
+   "served": 9.044,
+   "h2p": 0.064,
+   "resource": 0.058
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.07
+  }
+ },
+ {
+  "ts": 1793548565.9123142,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.07,
+   "resource": 0.144
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 8.999
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.048
+  }
+ },
+ {
+  "ts": 1793548571.6275806,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.07,
+   "resource": 0.144
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 15.111
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.048
+  }
+ },
+ {
+  "ts": 1793548578.1375656,
+  "current": {
+   "received": 8.999,
+   "served": 8.999,
+   "h2p": 0.07,
+   "resource": 0.144
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 15.111
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 14.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.048
+  }
+ },
+ {
+  "ts": 1793548583.137713,
+  "current": {
+   "received": 15.111,
+   "served": 14.599,
+   "h2p": 0.048,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 24.733
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.086
+  }
+ },
+ {
+  "ts": 1793548589.4062924,
+  "current": {
+   "received": 15.111,
+   "served": 14.599,
+   "h2p": 0.048,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 24.733
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.086
+  }
+ },
+ {
+  "ts": 1793548594.968826,
+  "current": {
+   "received": 25.311,
+   "served": 24.733,
+   "h2p": 0.086,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 25.311
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 24.733
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.086
+  }
+ },
+ {
+  "ts": 1793548599.9689653,
+  "current": {
+   "received": 25.311,
+   "served": 24.733,
+   "h2p": 0.086,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.511
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.066
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.17
+  }
+ },
+ {
+  "ts": 1793548606.8617115,
+  "current": {
+   "received": 25.311,
+   "served": 24.733,
+   "h2p": 0.086,
+   "resource": 0.272
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.511
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.066
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.17
+  }
+ },
+ {
+  "ts": 1793548611.8618617,
+  "current": {
+   "received": 35.511,
+   "served": 35.066,
+   "h2p": 0.17,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 35.511
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.258
+  }
+ },
+ {
+  "ts": 1793548617.0619147,
+  "current": {
+   "received": 35.511,
+   "served": 35.066,
+   "h2p": 0.17,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.258
+  }
+ },
+ {
+  "ts": 1793548623.805614,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.258,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.258
+  }
+ },
+ {
+  "ts": 1793548628.8057318,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.258,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.343
+  }
+ },
+ {
+  "ts": 1793548635.2852137,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.258,
+   "resource": 0.273
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.343
+  }
+ },
+ {
+  "ts": 1793548640.9698336,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.343,
+   "resource": 0.274
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.644
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.292
+  }
+ },
+ {
+  "ts": 1793548645.9699574,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.343,
+   "resource": 0.274
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.292
+  }
+ },
+ {
+  "ts": 1793548652.852617,
+  "current": {
+   "received": 39.599,
+   "served": 39.644,
+   "h2p": 0.343,
+   "resource": 0.274
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.292
+  }
+ },
+ {
+  "ts": 1793548657.8780308,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.292,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.284
+  }
+ },
+ {
+  "ts": 1793548662.8781803,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.292,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.284
+  }
+ },
+ {
+  "ts": 1793548669.461831,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.284,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.622
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.284
+  }
+ },
+ {
+  "ts": 1793548674.4619656,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.284,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.207
+  }
+ },
+ {
+  "ts": 1793548680.3373857,
+  "current": {
+   "received": 39.599,
+   "served": 39.622,
+   "h2p": 0.284,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.207
+  }
+ },
+ {
+  "ts": 1793548686.6570885,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.207,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.291
+  }
+ },
+ {
+  "ts": 1793548691.657248,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.207,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.291
+  }
+ },
+ {
+  "ts": 1793548698.306931,
+  "current": {
+   "received": 39.599,
+   "served": 39.599,
+   "h2p": 0.207,
+   "resource": 0.27
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.291
+  }
+ },
+ {
+  "ts": 1793548703.6765163,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.291,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.688
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.303
+  }
+ },
+ {
+  "ts": 1793548708.6766815,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.291,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.688
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.303
+  }
+ },
+ {
+  "ts": 1793548715.3780031,
+  "current": {
+   "received": 39.599,
+   "served": 39.688,
+   "h2p": 0.303,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.688
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.331
+  }
+ },
+ {
+  "ts": 1793548720.3781552,
+  "current": {
+   "received": 39.599,
+   "served": 39.688,
+   "h2p": 0.303,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.331
+  }
+ },
+ {
+  "ts": 1793548726.1213984,
+  "current": {
+   "received": 39.599,
+   "served": 39.688,
+   "h2p": 0.303,
+   "resource": 0.275
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ReadyForNewScale"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.331
+  }
+ },
+ {
+  "ts": 1793548732.4572096,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.331,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.182
+  }
+ },
+ {
+  "ts": 1793548737.4573412,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.331,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.182
+  }
+ },
+ {
+  "ts": 1793548743.9361129,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.182,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.599
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 39.577
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.209
+  }
+ },
+ {
+  "ts": 1793548751.9609256,
+  "current": {
+   "received": 39.599,
+   "served": 39.577,
+   "h2p": 0.182,
+   "resource": 0.271
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 31.244
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 31.799
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.209
+  }
+ },
+ {
+  "ts": 1793548758.4657211,
+  "current": {
+   "received": 31.244,
+   "served": 31.799,
+   "h2p": 0.209,
+   "resource": 0.096
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 31.244
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 31.799
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.161
+  }
+ },
+ {
+  "ts": 1793548765.1449456,
+  "current": {
+   "received": 31.244,
+   "served": 31.799,
+   "h2p": 0.209,
+   "resource": 0.096
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 18.044
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 18.711
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.161
+  }
+ },
+ {
+  "ts": 1793548770.145064,
+  "current": {
+   "received": 31.244,
+   "served": 31.799,
+   "h2p": 0.209,
+   "resource": 0.096
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 18.044
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 18.711
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.161
+  }
+ },
+ {
+  "ts": 1793548775.1455784,
+  "current": {
+   "received": 18.044,
+   "served": 18.711,
+   "h2p": 0.161,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 18.044
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 18.711
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.161
+  }
+ },
+ {
+  "ts": 1793548780.1457224,
+  "current": {
+   "received": 18.044,
+   "served": 18.711,
+   "h2p": 0.161,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 4.844
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 5.466
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.161
+  }
+ },
+ {
+  "ts": 1793548785.145868,
+  "current": {
+   "received": 18.044,
+   "served": 18.711,
+   "h2p": 0.161,
+   "resource": 0.002
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 4.844
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 5.466
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.161
+  }
+ },
+ {
+  "ts": 1793548790.1459956,
+  "current": {
+   "received": 4.844,
+   "served": 5.466,
+   "h2p": 0.161,
+   "resource": 0.001
+  },
+  "n_current_metrics": 4,
+  "conditions": {
+   "AbleToScale": [
+    "True",
+    "ScaleDownStabilized"
+   ],
+   "ScalingActive": [
+    "True",
+    "ValidMetricFound"
+   ],
+   "ScalingLimited": [
+    "True",
+    "TooManyReplicas"
+   ]
+  },
+  "replicas": 1,
+  "desired": 1,
+  "adapter_received": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 4.844
+  },
+  "adapter_served": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 5.466
+  },
+  "adapter_cpu_ready": {
+   "shipping-rate-service-cb4dbf96b-hdhlj": 0.161
+  }
+ }
+]

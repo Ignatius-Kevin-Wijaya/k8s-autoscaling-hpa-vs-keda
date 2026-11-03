@@ -1,0 +1,16 @@
+### 2026-11-01T15:06:56Z K2_AWS_APPLY=1 scripts/k2/aws/step0-checks.sh experiment-results-topik-a-eks/kampanye-S1
++ kubectl get apiservice v1beta1.metrics.k8s.io -o json > experiment-results-topik-a-eks/kampanye-S1/step0/bd1-apiservice.json
++ kubectl get apiservice v1beta1.metrics.k8s.io -o jsonpath=\{.status.conditions\[\?\(@.type==\"Available\"\)\].status\}
++ kubectl -n kube-system get deployment metrics-server -o jsonpath=\{.spec.template.spec.containers\[0\].args\}
++ kubectl top nodes > experiment-results-topik-a-eks/kampanye-S1/step0/bd1-top-nodes.txt
+BD-1 ok: Metrics API Available, no --kubelet-insecure-tls
++ kubectl get nodes -l k2-pool=sut -o jsonpath=\{.items\[0\].metadata.name\}
++ kubectl get pods -A -o wide --field-selector spec.nodeName=ip-192-168-27-144.ap-south-1.compute.internal > experiment-results-topik-a-eks/kampanye-S1/step0/bd2-pods-on-sut.txt
++ kubectl get pv -o jsonpath=\{.items\[\?\(@.spec.claimRef.namespace==\"monitoring\"\)\].spec.csi.volumeHandle\}
++ aws ec2 describe-volumes --region ap-south-1 --volume-ids vol-0d182ff156d4a691e --query Volumes\[\].\{id:VolumeId\,az:AvailabilityZone\,type:VolumeType\,size:Size\,tags:Tags\} --output json > experiment-results-topik-a-eks/kampanye-S1/step0/bd9-pvc-volumes.json
+BD-9 ok: tag ebs.csi.aws.com/cluster on the PVC volume
++ aws eks describe-nodegroup --region ap-south-1 --cluster-name k2 --nodegroup-name sut --query nodegroup.nodeRole --output text
++ aws iam list-attached-role-policies --role-name eksctl-k2-nodegroup-sut-NodeInstanceRole-cPr4hgCMNeax --output json > experiment-results-topik-a-eks/kampanye-S1/private/bd12-node-role-policies.json
+BD-12 ok: an ECR pull policy is attached to the node role
+step-0 [BD] records in experiment-results-topik-a-eks/kampanye-S1/step0 and experiment-results-topik-a-eks/kampanye-S1/private
+### 2026-11-01T15:07:16Z rc=0

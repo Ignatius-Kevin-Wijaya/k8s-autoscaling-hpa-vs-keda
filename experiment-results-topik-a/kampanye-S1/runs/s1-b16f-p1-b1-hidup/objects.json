@@ -1,0 +1,183 @@
+{
+ "deployment/shipping-rate-service": {
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"shipping-rate-service\",\"k2-config\":\"b1-hidup\"},\"name\":\"shipping-rate-service\",\"namespace\":\"ecommerce\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"shipping-rate-service\"}},\"template\":{\"metadata\":{\"annotations\":{\"k2-metrics-port\":\"0\"},\"labels\":{\"app\":\"shipping-rate-service\",\"k2-metrics\":\"service\",\"k2-run\":\"s1-b16f-p1-b1-hidup\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"CARRIER_SERVICE_URL\",\"value\":\"http://carrier-mock-service:8007\"},{\"name\":\"CARRIER_TIMEOUT_SECONDS\",\"value\":\"10.0\"},{\"name\":\"ENVIRONMENT\",\"value\":\"production\"},{\"name\":\"LOG_LEVEL\",\"value\":\"info\"},{\"name\":\"INTERNAL_GATEWAY_SECRET\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"internal-gateway-secret\",\"name\":\"gateway-secrets\"}}},{\"name\":\"MAX_INFLIGHT_REQUESTS\",\"value\":\"50\"},{\"name\":\"BULKHEAD_SLOTS\",\"value\":\"0\"},{\"name\":\"METRICS_PORT\",\"value\":\"0\"}],\"image\":\"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":10,\"httpGet\":{\"path\":\"/health\",\"port\":8006},\"initialDelaySeconds\":10,\"periodSeconds\":60,\"timeoutSeconds\":15},\"name\":\"shipping-rate-service\",\"ports\":[{\"containerPort\":8006}],\"readinessProbe\":{\"failureThreshold\":6,\"httpGet\":{\"path\":\"/ready\",\"port\":8006},\"initialDelaySeconds\":5,\"periodSeconds\":15,\"timeoutSeconds\":10},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"}}}],\"nodeSelector\":{\"k2-pool\":\"sut\"},\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"k2-pool\",\"operator\":\"Equal\",\"value\":\"sut\"}]}}}}\n"
+   },
+   "creationTimestamp": "2026-11-02T17:59:14Z",
+   "generation": 1,
+   "labels": {
+    "app": "shipping-rate-service",
+    "k2-config": "b1-hidup"
+   },
+   "name": "shipping-rate-service",
+   "namespace": "ecommerce",
+   "resourceVersion": "380681",
+   "uid": "29a8abaf-5a3f-4d11-b7ae-4f8337075883"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app": "shipping-rate-service"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "k2-metrics-port": "0"
+     },
+     "labels": {
+      "app": "shipping-rate-service",
+      "k2-metrics": "service",
+      "k2-run": "s1-b16f-p1-b1-hidup"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "env": [
+        {
+         "name": "CARRIER_SERVICE_URL",
+         "value": "http://carrier-mock-service:8007"
+        },
+        {
+         "name": "CARRIER_TIMEOUT_SECONDS",
+         "value": "10.0"
+        },
+        {
+         "name": "ENVIRONMENT",
+         "value": "production"
+        },
+        {
+         "name": "LOG_LEVEL",
+         "value": "info"
+        },
+        {
+         "name": "INTERNAL_GATEWAY_SECRET",
+         "valueFrom": {
+          "secretKeyRef": {
+           "key": "internal-gateway-secret",
+           "name": "gateway-secrets"
+          }
+         }
+        },
+        {
+         "name": "MAX_INFLIGHT_REQUESTS",
+         "value": "50"
+        },
+        {
+         "name": "BULKHEAD_SLOTS",
+         "value": "0"
+        },
+        {
+         "name": "METRICS_PORT",
+         "value": "0"
+        }
+       ],
+       "image": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 10,
+        "httpGet": {
+         "path": "/health",
+         "port": 8006,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 10,
+        "periodSeconds": 60,
+        "successThreshold": 1,
+        "timeoutSeconds": 15
+       },
+       "name": "shipping-rate-service",
+       "ports": [
+        {
+         "containerPort": 8006,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 6,
+        "httpGet": {
+         "path": "/ready",
+         "port": 8006,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 15,
+        "successThreshold": 1,
+        "timeoutSeconds": 10
+       },
+       "resources": {
+        "limits": {
+         "cpu": "500m",
+         "memory": "512Mi"
+        },
+        "requests": {
+         "cpu": "250m",
+         "memory": "256Mi"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "nodeSelector": {
+      "k2-pool": "sut"
+     },
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 30,
+     "tolerations": [
+      {
+       "effect": "NoSchedule",
+       "key": "k2-pool",
+       "operator": "Equal",
+       "value": "sut"
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-11-02T17:59:32Z",
+     "lastUpdateTime": "2026-11-02T17:59:32Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-11-02T17:59:14Z",
+     "lastUpdateTime": "2026-11-02T17:59:32Z",
+     "message": "ReplicaSet \"shipping-rate-service-868fdd65c9\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ }
+}

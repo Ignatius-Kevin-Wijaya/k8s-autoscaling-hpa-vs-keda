@@ -1,0 +1,21 @@
+### 2026-11-03T08:08:47Z K2_AWS_APPLY=1 scripts/k2/aws/runner-vm.sh start
++ aws freetier get-account-plan-state --region us-east-1 --query \[accountPlanType\,accountPlanStatus\,accountPlanRemainingCredits.amount\,accountPlanExpirationDate\] --output text
+credit guard: plan PAID, status ACTIVE, credits <X> USD, plan expires None (needed: PAID, ACTIVE, >= 8 USD)
++ aws ec2 describe-instances --region ap-south-1 --filters Name=tag:Name\,Values=k2-runner Name=instance-state-name\,Values=pending\,running\,stopping\,stopped --query Reservations\[0\].Instances\[0\].InstanceId --output text
++ aws ec2 start-instances --region ap-south-1 --instance-ids i-056415fde3cd524db
+{
+    "StartingInstances": [
+        {
+            "InstanceId": "i-056415fde3cd524db",
+            "CurrentState": {
+                "Code": 0,
+                "Name": "pending"
+            },
+            "PreviousState": {
+                "Code": 80,
+                "Name": "stopped"
+            }
+        }
+    ]
+}
+### 2026-11-03T08:08:51Z rc=0

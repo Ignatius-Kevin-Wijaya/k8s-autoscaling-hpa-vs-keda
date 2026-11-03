@@ -1,0 +1,13 @@
+time="2026-11-01T15:10:43Z" level=info msg="OPENLOOP_CONFIG service=shipping-rate-service pattern=ladder base_rate=0 peak_rate=0 timeout=5s vu_factor=1.5 time_unit=10s step01_40p5rps:constant-arrival-rate:vus=304/304 step02_40p5rps:constant-arrival-rate:vus=304/304 step03_40p5rps:constant-arrival-rate:vus=304/304 step04_45rps:constant-arrival-rate:vus=338/338 step05_45rps:constant-arrival-rate:vus=338/338 step06_45rps:constant-arrival-rate:vus=338/338 step07_49p5rps:constant-arrival-rate:vus=372/372 step08_49p5rps:constant-arrival-rate:vus=372/372 step09_49p5rps:constant-arrival-rate:vus=372/372 step10_80rps:constant-arrival-rate:vus=600/600 step11_85rps:constant-arrival-rate:vus=638/638 step12_90rps:constant-arrival-rate:vus=675/675" source=console
+time="2026-11-01T15:10:43Z" level=info msg="SCENARIO_START name=step01_40p5rps start_ms=1793545843319" source=console
+time="2026-11-01T15:13:13Z" level=info msg="SCENARIO_START name=step02_40p5rps start_ms=1793545993328" source=console
+time="2026-11-01T15:15:43Z" level=info msg="SCENARIO_START name=step03_40p5rps start_ms=1793546143327" source=console
+time="2026-11-01T15:18:13Z" level=info msg="SCENARIO_START name=step04_45rps start_ms=1793546293328" source=console
+time="2026-11-01T15:20:43Z" level=info msg="SCENARIO_START name=step05_45rps start_ms=1793546443328" source=console
+time="2026-11-01T15:23:13Z" level=info msg="SCENARIO_START name=step06_45rps start_ms=1793546593328" source=console
+time="2026-11-01T15:25:43Z" level=info msg="SCENARIO_START name=step07_49p5rps start_ms=1793546743328" source=console
+time="2026-11-01T15:28:13Z" level=info msg="SCENARIO_START name=step08_49p5rps start_ms=1793546893328" source=console
+time="2026-11-01T15:30:43Z" level=info msg="SCENARIO_START name=step09_49p5rps start_ms=1793547043328" source=console
+time="2026-11-01T15:33:13Z" level=info msg="SCENARIO_START name=step10_80rps start_ms=1793547193327" source=console
+time="2026-11-01T15:35:43Z" level=info msg="SCENARIO_START name=step11_85rps start_ms=1793547343328" source=console
+time="2026-11-01T15:38:13Z" level=info msg="SCENARIO_START name=step12_90rps start_ms=1793547493320" source=console

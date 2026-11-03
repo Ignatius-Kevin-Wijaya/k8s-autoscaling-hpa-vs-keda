@@ -1,0 +1,5 @@
+NAMESPACE     NAME                                        READY   STATUS    RESTARTS   AGE     IP               NODE                                            NOMINATED NODE   READINESS GATES
+kube-system   aws-node-pg7zv                              2/2     Running   0          7m59s   192.168.27.144   ip-192-168-27-144.ap-south-1.compute.internal   <none>           <none>
+kube-system   ebs-csi-node-dg5hz                          3/3     Running   0          5m28s   192.168.22.205   ip-192-168-27-144.ap-south-1.compute.internal   <none>           <none>
+kube-system   kube-proxy-wzvr4                            1/1     Running   0          7m59s   192.168.27.144   ip-192-168-27-144.ap-south-1.compute.internal   <none>           <none>
+monitoring    prometheus-prometheus-node-exporter-b96hn   1/1     Running   0          4m17s   192.168.27.144   ip-192-168-27-144.ap-south-1.compute.internal   <none>           <none>

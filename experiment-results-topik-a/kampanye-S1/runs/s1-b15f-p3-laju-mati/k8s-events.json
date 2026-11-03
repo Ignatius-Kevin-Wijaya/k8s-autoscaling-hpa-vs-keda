@@ -1,0 +1,162 @@
+[
+ {
+  "t": 1793635334.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-6df4864bb6-758t4",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793635334.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-6df4864bb6-s6fv5",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793635459.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-689df6c97",
+  "message": "Created pod: shipping-rate-service-689df6c97-9l997",
+  "count": 1
+ },
+ {
+  "t": 1793635459.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-689df6c97 from 0 to 1",
+  "count": 1
+ },
+ {
+  "t": 1793635459.772485,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-689df6c97-9l997",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-689df6c97-9l997 to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793635460.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-689df6c97-9l997",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793635460.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-689df6c97-9l997",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793635460.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-689df6c97-9l997",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793635616.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "Job/k6-k2-s1-b15f-p3-laju-mati",
+  "message": "Created pod: k6-k2-s1-b15f-p3-laju-mati-7qzwt",
+  "count": 1
+ },
+ {
+  "t": 1793635616.597411,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/k6-k2-s1-b15f-p3-laju-mati-7qzwt",
+  "message": "Successfully assigned ecommerce/k6-k2-s1-b15f-p3-laju-mati-7qzwt to ip-192-168-18-244.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793635617.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/k6-k2-s1-b15f-p3-laju-mati-7qzwt",
+  "message": "Container image \"grafana/k6:0.46.0\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793635617.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/k6-k2-s1-b15f-p3-laju-mati-7qzwt",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793635617.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/k6-k2-s1-b15f-p3-laju-mati-7qzwt",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793635856.0,
+  "type": "Warning",
+  "reason": "FailedGetPodsMetric",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h3-received",
+  "message": "unable to get metric k2_http_requests_received_per_second: no metrics returned from custom metrics API",
+  "count": 5
+ },
+ {
+  "t": 1793635856.0,
+  "type": "Warning",
+  "reason": "FailedComputeMetricsReplicas",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h3-received",
+  "message": "invalid metrics (1 invalid out of 1), first error is: failed to get pods metric value: unable to get metric k2_http_requests_received_per_second: no metrics returned from custom metrics API",
+  "count": 5
+ },
+ {
+  "t": 1793635961.0,
+  "type": "Warning",
+  "reason": "FailedComputeMetricsReplicas",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h3-received",
+  "message": "invalid metrics (1 invalid out of 1), first error is: failed to get pods metric value: unable to get metric k2_http_requests_received_per_second: unable to fetch metrics from custom metrics API: the server could not find the metric k2_http_requests_received_per_second for pods",
+  "count": 7
+ },
+ {
+  "t": 1793636015.0,
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "object": "Pod/shipping-rate-service-689df6c97-9l997",
+  "message": "Liveness probe failed: Get \"http://192.168.11.107:8006/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  "count": 5
+ },
+ {
+  "t": 1793636071.0,
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "object": "Pod/shipping-rate-service-689df6c97-9l997",
+  "message": "Readiness probe failed: Get \"http://192.168.11.107:8006/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  "count": 21
+ },
+ {
+  "t": 1793636096.0,
+  "type": "Warning",
+  "reason": "FailedGetPodsMetric",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h3-received",
+  "message": "unable to get metric k2_http_requests_received_per_second: unable to fetch metrics from custom metrics API: the server could not find the metric k2_http_requests_received_per_second for pods",
+  "count": 16
+ },
+ {
+  "t": 1793636363.0,
+  "type": "Normal",
+  "reason": "Completed",
+  "object": "Job/k6-k2-s1-b15f-p3-laju-mati",
+  "message": "Job completed",
+  "count": 1
+ }
+]

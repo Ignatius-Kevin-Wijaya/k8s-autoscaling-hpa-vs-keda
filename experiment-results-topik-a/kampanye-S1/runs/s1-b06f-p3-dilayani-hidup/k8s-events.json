@@ -1,0 +1,170 @@
+[
+ {
+  "t": 1793576584.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-6d966957dd-4kj6l",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793576584.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-6d966957dd-fmvvh",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793576706.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-6b746c9fcd",
+  "message": "Created pod: shipping-rate-service-6b746c9fcd-mrr9w",
+  "count": 1
+ },
+ {
+  "t": 1793576706.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-6b746c9fcd from 0 to 1",
+  "count": 1
+ },
+ {
+  "t": 1793576706.74908,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-mrr9w",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-6b746c9fcd-mrr9w to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793576707.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-mrr9w",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793576707.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-mrr9w",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793576707.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-mrr9w",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793576870.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "Job/k6-k2-s1-b06f-p3-dilayani-hidup",
+  "message": "Created pod: k6-k2-s1-b06f-p3-dilayani-hidup-6qd47",
+  "count": 1
+ },
+ {
+  "t": 1793576871.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/k6-k2-s1-b06f-p3-dilayani-hidup-6qd47",
+  "message": "Container image \"grafana/k6:0.46.0\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793576871.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/k6-k2-s1-b06f-p3-dilayani-hidup-6qd47",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793576871.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/k6-k2-s1-b06f-p3-dilayani-hidup-6qd47",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793576871.006766,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/k6-k2-s1-b06f-p3-dilayani-hidup-6qd47",
+  "message": "Successfully assigned ecommerce/k6-k2-s1-b06f-p3-dilayani-hidup-6qd47 to ip-192-168-18-244.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793577058.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-6b746c9fcd",
+  "message": "Created pod: shipping-rate-service-6b746c9fcd-7kx6n",
+  "count": 1
+ },
+ {
+  "t": 1793577058.0,
+  "type": "Normal",
+  "reason": "SuccessfulRescale",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h3-served",
+  "message": "New size: 2; reason: pods metric k2_http_requests_served_per_second above target",
+  "count": 1
+ },
+ {
+  "t": 1793577058.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-6b746c9fcd from 1 to 2",
+  "count": 1
+ },
+ {
+  "t": 1793577058.756451,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-7kx6n",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-6b746c9fcd-7kx6n to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793577059.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-7kx6n",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793577059.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-7kx6n",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793577059.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-6b746c9fcd-7kx6n",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793577615.0,
+  "type": "Normal",
+  "reason": "Completed",
+  "object": "Job/k6-k2-s1-b06f-p3-dilayani-hidup",
+  "message": "Job completed",
+  "count": 1
+ }
+]

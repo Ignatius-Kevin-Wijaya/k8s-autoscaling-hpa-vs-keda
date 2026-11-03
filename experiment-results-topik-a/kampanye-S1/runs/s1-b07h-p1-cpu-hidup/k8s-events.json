@@ -1,0 +1,234 @@
+[
+ {
+  "t": 1793584660.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-64ffc9bb5b-6zzvl",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793584786.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-6dm9q",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793584786.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-6dm9q",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793584786.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-6dm9q",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793584786.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-6b6f6d8f6d",
+  "message": "Created pod: shipping-rate-service-6b6f6d8f6d-6dm9q",
+  "count": 1
+ },
+ {
+  "t": 1793584786.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-6b6f6d8f6d from 0 to 1",
+  "count": 1
+ },
+ {
+  "t": 1793584786.270421,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-6dm9q",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-6b6f6d8f6d-6dm9q to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793584867.0,
+  "type": "Warning",
+  "reason": "FailedGetPodsMetric",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h2p",
+  "message": "unable to get metric k2_cpu_usage_cores_ready: unable to fetch metrics from custom metrics API: the server could not find the metric k2_cpu_usage_cores_ready for pods",
+  "count": 4
+ },
+ {
+  "t": 1793584867.0,
+  "type": "Warning",
+  "reason": "FailedComputeMetricsReplicas",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h2p",
+  "message": "invalid metrics (1 invalid out of 1), first error is: failed to get pods metric value: unable to get metric k2_cpu_usage_cores_ready: unable to fetch metrics from custom metrics API: the server could not find the metric k2_cpu_usage_cores_ready for pods",
+  "count": 4
+ },
+ {
+  "t": 1793584948.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/k6-k2-s1-b07h-p1-cpu-hidup-9cd2z",
+  "message": "Container image \"grafana/k6:0.46.0\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793584948.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/k6-k2-s1-b07h-p1-cpu-hidup-9cd2z",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793584948.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/k6-k2-s1-b07h-p1-cpu-hidup-9cd2z",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793584948.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "Job/k6-k2-s1-b07h-p1-cpu-hidup",
+  "message": "Created pod: k6-k2-s1-b07h-p1-cpu-hidup-9cd2z",
+  "count": 1
+ },
+ {
+  "t": 1793584948.273381,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/k6-k2-s1-b07h-p1-cpu-hidup-9cd2z",
+  "message": "Successfully assigned ecommerce/k6-k2-s1-b07h-p1-cpu-hidup-9cd2z to ip-192-168-18-244.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793585137.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-6b6f6d8f6d",
+  "message": "Created pod: shipping-rate-service-6b6f6d8f6d-v6q84",
+  "count": 1
+ },
+ {
+  "t": 1793585137.0,
+  "type": "Normal",
+  "reason": "SuccessfulRescale",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h2p",
+  "message": "New size: 2; reason: pods metric k2_cpu_usage_cores_ready above target",
+  "count": 1
+ },
+ {
+  "t": 1793585137.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-6b6f6d8f6d from 1 to 2",
+  "count": 1
+ },
+ {
+  "t": 1793585137.996732,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-v6q84",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-6b6f6d8f6d-v6q84 to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793585138.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-v6q84",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793585138.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-v6q84",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793585138.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-v6q84",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793585408.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-6b6f6d8f6d",
+  "message": "Created pod: shipping-rate-service-6b6f6d8f6d-fnt22",
+  "count": 1
+ },
+ {
+  "t": 1793585408.0,
+  "type": "Normal",
+  "reason": "SuccessfulRescale",
+  "object": "HorizontalPodAutoscaler/shipping-rate-service-h2p",
+  "message": "New size: 3; reason: pods metric k2_cpu_usage_cores_ready above target",
+  "count": 1
+ },
+ {
+  "t": 1793585408.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-6b6f6d8f6d from 2 to 3",
+  "count": 1
+ },
+ {
+  "t": 1793585408.645767,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-fnt22",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-6b6f6d8f6d-fnt22 to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793585409.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-fnt22",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793585409.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-fnt22",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793585409.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-6b6f6d8f6d-fnt22",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793585681.0,
+  "type": "Normal",
+  "reason": "Completed",
+  "object": "Job/k6-k2-s1-b07h-p1-cpu-hidup",
+  "message": "Job completed",
+  "count": 1
+ }
+]

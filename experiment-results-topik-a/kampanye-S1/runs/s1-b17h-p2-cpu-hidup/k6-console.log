@@ -1,0 +1,5 @@
+time="2026-11-02T20:54:46Z" level=info msg="OPENLOOP_CONFIG service=shipping-rate-service pattern=spike base_rate=9 peak_rate=67.5 timeout=5s vu_factor=1.5 time_unit=10s openloop_spike:ramping-arrival-rate:vus=507/507" source=console
+time="2026-11-02T20:54:46Z" level=info msg="SCENARIO_START name=openloop_spike start_ms=1793652886663" source=console
+time="2026-11-02T21:04:55Z" level=warning msg="Request Failed" error="Post \"http://shipping-rate-service.ecommerce.svc.cluster.local:8006/shipping/quotes\": dial tcp 10.100.21.181:8006: connect: connection refused"
+time="2026-11-02T21:04:55Z" level=warning msg="Request Failed" error="Post \"http://shipping-rate-service.ecommerce.svc.cluster.local:8006/shipping/quotes\": dial tcp 10.100.21.181:8006: connect: connection refused"
+time="2026-11-02T21:04:55Z" level=warning msg="Request Failed" error="Post \"http://shipping-rate-service.ecommerce.svc.cluster.local:8006/shipping/quotes\": dial tcp 10.100.21.181:8006: connect: connection refused"

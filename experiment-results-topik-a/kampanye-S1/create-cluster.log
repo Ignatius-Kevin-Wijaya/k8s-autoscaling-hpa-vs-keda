@@ -1,0 +1,127 @@
+### 2026-11-01T14:45:13Z K2_AWS_APPLY=1 scripts/k2/aws/create-cluster.sh experiment-results-topik-a-eks/kampanye-S1
++ aws freetier get-account-plan-state --region us-east-1 --query \[accountPlanType\,accountPlanStatus\,accountPlanRemainingCredits.amount\,accountPlanExpirationDate\] --output text
+credit guard: plan PAID, status ACTIVE, credits <X> USD, plan expires None (needed: PAID, ACTIVE, >= 8 USD)
+eksctl config written to experiment-results-topik-a-eks/kampanye-S1/eksctl-cluster.yaml
++ eksctl version
++ aws --version
++ aws ec2 describe-instance-type-offerings --region ap-south-1 --location-type availability-zone --filters Name=location\,Values=ap-south-1a Name=instance-type\,Values=m6a.xlarge\,m6a.2xlarge\,m6a.4xlarge\,m6a.large\,m6a.large --query InstanceTypeOfferings\[\].InstanceType --output text
+m6a.2xlarge	m6a.large	m6a.4xlarge	m6a.xlarge
++ aws service-quotas get-service-quota --region ap-south-1 --service-code ec2 --quota-code L-1216C47A --query Quota.Value --output text
+32.0
++ eksctl create cluster -f experiment-results-topik-a-eks/kampanye-S1/eksctl-cluster.yaml
+2026-11-01 21:45:20 [ℹ]  eksctl version 0.231.0
+2026-11-01 21:45:20 [ℹ]  using region ap-south-1
+2026-11-01 21:45:21 [ℹ]  subnets for ap-south-1a - public:192.168.0.0/19 private:192.168.64.0/19
+2026-11-01 21:45:21 [ℹ]  subnets for ap-south-1b - public:192.168.32.0/19 private:192.168.96.0/19
+2026-11-01 21:45:22 [ℹ]  nodegroup "infra" will use "ami-039098a23ec4192f1" [Ubuntu2404/1.35]
+2026-11-01 21:45:22 [ℹ]  nodegroup "sut" will use "ami-039098a23ec4192f1" [Ubuntu2404/1.35]
+2026-11-01 21:45:23 [ℹ]  nodegroup "load" will use "ami-039098a23ec4192f1" [Ubuntu2404/1.35]
+2026-11-01 21:45:23 [ℹ]  nodegroup "deps" will use "ami-039098a23ec4192f1" [Ubuntu2404/1.35]
+2026-11-01 21:45:24 [!]  Auto Mode will be enabled by default in an upcoming release of eksctl. This means managed node groups and managed networking add-ons will no longer be created by default. To maintain current behavior, explicitly set 'autoModeConfig.enabled: false' in your cluster configuration. Learn more: https://eksctl.io/usage/auto-mode/
+2026-11-01 21:45:24 [ℹ]  using Kubernetes version 1.35
+2026-11-01 21:45:24 [ℹ]  creating EKS cluster "k2" in "ap-south-1" region with managed nodes
+2026-11-01 21:45:24 [ℹ]  4 nodegroups (deps, infra, load, sut) were included (based on the include/exclude rules)
+2026-11-01 21:45:24 [ℹ]  will create a CloudFormation stack for cluster itself and 4 managed nodegroup stack(s)
+2026-11-01 21:45:24 [ℹ]  if you encounter any issues, check CloudFormation console or try 'eksctl utils describe-stacks --region=ap-south-1 --cluster=k2'
+2026-11-01 21:45:24 [ℹ]  Kubernetes API endpoint access will use default of {publicAccess=true, privateAccess=false} for cluster "k2" in "ap-south-1"
+2026-11-01 21:45:24 [ℹ]  CloudWatch logging will not be enabled for cluster "k2" in "ap-south-1"
+2026-11-01 21:45:24 [ℹ]  you can enable it with 'eksctl utils update-cluster-logging --enable-types={SPECIFY-YOUR-LOG-TYPES-HERE (e.g. all)} --region=ap-south-1 --cluster=k2'
+2026-11-01 21:45:24 [ℹ]  
+2 sequential tasks: { create cluster control plane "k2", 
+    2 sequential sub-tasks: { 
+        5 sequential sub-tasks: { 
+            1 task: { create addons },
+            wait for control plane to become ready,
+            associate IAM OIDC provider,
+            no tasks,
+            update VPC CNI to use IRSA if required,
+        },
+        4 parallel sub-tasks: { 
+            create managed nodegroup "infra",
+            create managed nodegroup "sut",
+            create managed nodegroup "load",
+            create managed nodegroup "deps",
+        },
+    } 
+}
+2026-11-01 21:45:24 [ℹ]  building cluster stack "eksctl-k2-cluster"
+2026-11-01 21:45:24 [ℹ]  deploying stack "eksctl-k2-cluster"
+2026-11-01 21:45:56 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:46:28 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:47:32 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:48:36 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:49:39 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:50:43 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:51:47 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:52:50 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:53:53 [ℹ]  waiting for CloudFormation stack "eksctl-k2-cluster"
+2026-11-01 21:53:59 [!]  recommended policies were found for "vpc-cni" addon, but since OIDC is disabled on the cluster, eksctl cannot configure the requested permissions; the recommended way to provide IAM permissions for "vpc-cni" addon is via pod identity associations; after addon creation is completed, add all recommended policies to the config file, under `addon.PodIdentityAssociations`, and run `eksctl update addon`
+2026-11-01 21:53:59 [ℹ]  creating addon: vpc-cni
+2026-11-01 21:54:00 [ℹ]  successfully created addon: vpc-cni
+2026-11-01 21:54:00 [ℹ]  creating addon: kube-proxy
+2026-11-01 21:54:01 [ℹ]  successfully created addon: kube-proxy
+2026-11-01 21:54:01 [ℹ]  creating addon: coredns
+2026-11-01 21:54:02 [ℹ]  successfully created addon: coredns
+2026-11-01 21:56:12 [ℹ]  addon "vpc-cni" active
+2026-11-01 21:56:16 [ℹ]  deploying stack "eksctl-k2-addon-vpc-cni"
+2026-11-01 21:56:16 [ℹ]  waiting for CloudFormation stack "eksctl-k2-addon-vpc-cni"
+2026-11-01 21:56:48 [ℹ]  waiting for CloudFormation stack "eksctl-k2-addon-vpc-cni"
+2026-11-01 21:56:49 [ℹ]  updating addon
+2026-11-01 21:57:00 [ℹ]  addon "vpc-cni" active
+2026-11-01 21:57:01 [ℹ]  building managed nodegroup stack "eksctl-k2-nodegroup-deps"
+2026-11-01 21:57:01 [ℹ]  building managed nodegroup stack "eksctl-k2-nodegroup-load"
+2026-11-01 21:57:01 [ℹ]  building managed nodegroup stack "eksctl-k2-nodegroup-sut"
+2026-11-01 21:57:01 [ℹ]  building managed nodegroup stack "eksctl-k2-nodegroup-infra"
+2026-11-01 21:57:02 [ℹ]  deploying stack "eksctl-k2-nodegroup-load"
+2026-11-01 21:57:02 [ℹ]  deploying stack "eksctl-k2-nodegroup-deps"
+2026-11-01 21:57:02 [ℹ]  deploying stack "eksctl-k2-nodegroup-infra"
+2026-11-01 21:57:02 [ℹ]  deploying stack "eksctl-k2-nodegroup-sut"
+2026-11-01 21:57:02 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-load"
+2026-11-01 21:57:02 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-deps"
+2026-11-01 21:57:02 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-infra"
+2026-11-01 21:57:02 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-sut"
+2026-11-01 21:57:35 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-infra"
+2026-11-01 21:57:35 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-sut"
+2026-11-01 21:57:35 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-deps"
+2026-11-01 21:57:35 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-load"
+2026-11-01 21:58:17 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-load"
+2026-11-01 21:58:17 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-sut"
+2026-11-01 21:58:28 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-infra"
+2026-11-01 21:58:28 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-deps"
+2026-11-01 21:58:58 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-sut"
+2026-11-01 21:59:29 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-infra"
+2026-11-01 22:00:01 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-load"
+2026-11-01 22:00:10 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-sut"
+2026-11-01 22:00:26 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-deps"
+2026-11-01 22:00:48 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-sut"
+2026-11-01 22:00:52 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-load"
+2026-11-01 22:00:57 [ℹ]  waiting for CloudFormation stack "eksctl-k2-nodegroup-infra"
+2026-11-01 22:00:57 [ℹ]  waiting for the control plane to become ready
+2026-11-01 22:00:57 [✔]  saved kubeconfig as "/home/kevin/.kube/config"
+2026-11-01 22:00:57 [ℹ]  no tasks
+2026-11-01 22:00:57 [✔]  all EKS cluster resources for "k2" have been created
+2026-11-01 22:00:57 [✔]  created 4 managed nodegroup(s) in cluster "k2"
+2026-11-01 22:01:00 [!]  the recommended way to provide IAM permissions for "aws-ebs-csi-driver" addon is via pod identity associations; after addon creation is completed, run `eksctl utils migrate-to-pod-identity`
+2026-11-01 22:01:00 [ℹ]  creating role using recommended policies for "aws-ebs-csi-driver" addon
+2026-11-01 22:01:00 [ℹ]  deploying stack "eksctl-k2-addon-aws-ebs-csi-driver"
+2026-11-01 22:01:00 [ℹ]  waiting for CloudFormation stack "eksctl-k2-addon-aws-ebs-csi-driver"
+2026-11-01 22:01:33 [ℹ]  waiting for CloudFormation stack "eksctl-k2-addon-aws-ebs-csi-driver"
+2026-11-01 22:01:33 [ℹ]  creating addon: aws-ebs-csi-driver
+2026-11-01 22:02:01 [ℹ]  addon "aws-ebs-csi-driver" active
+2026-11-01 22:02:02 [ℹ]  kubectl command should work with "/home/kevin/.kube/config", try 'kubectl get nodes'
+2026-11-01 22:02:02 [✔]  EKS cluster "k2" in "ap-south-1" region is ready
++ aws eks update-kubeconfig --region ap-south-1 --name k2
+Updated context arn:aws:eks:ap-south-1:<AWS_ACCOUNT_ID>:cluster/k2 in /home/kevin/.kube/config
++ aws eks describe-cluster --region ap-south-1 --name k2 --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-cluster.json
++ aws eks describe-nodegroup --region ap-south-1 --cluster-name k2 --nodegroup-name infra --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-nodegroup-infra.json
++ aws eks describe-nodegroup --region ap-south-1 --cluster-name k2 --nodegroup-name sut --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-nodegroup-sut.json
++ aws eks describe-nodegroup --region ap-south-1 --cluster-name k2 --nodegroup-name load --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-nodegroup-load.json
++ aws eks describe-nodegroup --region ap-south-1 --cluster-name k2 --nodegroup-name deps --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-nodegroup-deps.json
++ aws eks describe-addon --region ap-south-1 --cluster-name k2 --addon-name vpc-cni --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-addon-vpc-cni.json
++ aws eks describe-addon --region ap-south-1 --cluster-name k2 --addon-name kube-proxy --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-addon-kube-proxy.json
++ aws eks describe-addon --region ap-south-1 --cluster-name k2 --addon-name coredns --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-addon-coredns.json
++ aws eks describe-addon --region ap-south-1 --cluster-name k2 --addon-name aws-ebs-csi-driver --output json > experiment-results-topik-a-eks/kampanye-S1/private/eks-addon-aws-ebs-csi-driver.json
++ kubectl get nodes -o json > experiment-results-topik-a-eks/kampanye-S1/eks-nodes.json
++ kubectl version -o json > experiment-results-topik-a-eks/kampanye-S1/eks-version.json
++ kubectl get storageclass -o json > experiment-results-topik-a-eks/kampanye-S1/eks-storageclasses.json
+### 2026-11-01T15:02:22Z rc=0

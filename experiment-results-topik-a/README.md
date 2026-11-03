@@ -1,0 +1,28 @@
+# Data kampanye topik A (sesi S1), salinan terbit
+
+Data tesis topik A: kampanye sesi S1 di Amazon EKS, ap-south-1, 2026-11-01 15:08 sampai 2026-11-03 00:20 UTC.
+Rancangannya dibekukan di *tag* `topik-a-prereg-v0.7` (Part 23 v0.7). Lognya ada di
+`thesis_blueprint/24-catatan-gerbang-topik-a.md` §24.24.
+
+- `kampanye-S1/`: 101 *run* (`runs/`), `plan.json`, `k2-state.json`, `k2-config.json` (konfigurasi yang dipakai, T_CPU sesi
+  246m), catatan gerbang 1 klaster, dan log VM (`vm-logs/`).
+- `kampanye-S1-r09/`: cek awal sesi. Isinya *ladder* R09 + SR-1 dan cek pemicu MF-1, ditambah salinan putaran 1
+  *ladder* 2026-10-30 yang dibutuhkan `calibrate`. Bukan data uji.
+
+## Asal dan perubahan (aturan I-18, Part 24 §24.13.7)
+
+- **Sumber:** salinan lokal yang diverifikasi 2026-11-03.
+  - Arsip VM `kampanye-S1-results.tgz` SHA-256 `df08336e0cb1cae0b3f616f9666accf4798805f153bd732e20a9dfa91ac4341b`.
+  - 5.565 berkas cocok dengan manifest SHA-256 buatan VM (Part 24 §24.24.4).
+- **Perubahan sebelum terbit:**
+  - folder `private/` (identitas akun, *plan*, ARN) tidak ikut;
+  - ID akun AWS diganti `<AWS_ACCOUNT_ID>`, IP keluar pemilik diganti `<OWNER_IP>`, dan angka kredit di log diganti
+    `credits <X> USD`;
+  - `k6-results.json.gz` tidak berubah (tidak memuat semua itu).
+- **Jejak:** `masking-changes.json` mendaftar setiap berkas yang berubah beserta SHA-256 asli dan SHA-256 terbitnya.
+  `MANIFEST-published.sha256` mendaftar SHA-256 semua berkas terbit.
+- **Kepekaan analisis:** ID akun hanya muncul di URL *image* ECR. Analisis tidak membacanya, jadi masking tidak mengubah
+  hasil.
+
+Analisis konfirmatori: `k2_analysis.py report experiment-results-topik-a/kampanye-S1`, persis seperti aturan beku Part 23
+§23.6.

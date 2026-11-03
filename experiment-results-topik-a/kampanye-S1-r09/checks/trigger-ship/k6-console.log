@@ -1,0 +1,2 @@
+time="2026-11-01T15:44:49Z" level=info msg="OPENLOOP_CONFIG service=shipping-rate-service pattern=steps base_rate=0 peak_rate=0 timeout=5s vu_factor=1.5 time_unit=10s openloop_steps:ramping-arrival-rate:vus=297/297" source=console
+time="2026-11-01T15:44:49Z" level=info msg="SCENARIO_START name=openloop_steps start_ms=1793547889841" source=console

@@ -2128,3 +2128,107 @@ berikutnya sebelum kampanye. Isinya:
 - isolasi *pool*;
 - *pod* baru tiap *run*;
 - urutan acak per sesi.
+
+## 24.24 Kampanye sesi S1 (2026-11-01): gerbang 7 dilewati, peluncuran tanpa ditunggui
+
+**Keputusan pemilik 2026-11-01:** "Skip gerbang 7, Langsung mulai kampanye saja. Lakukan dalam 1 aksi … Kampanye harus sudah
+jalan dengan lancar sebelum weekly limit habis."
+
+### 24.24.1 Deviasi D18
+
+| # | Waktu | Deviasi | Kata pemilik | Risiko yang diterima |
+|---|---|---|---|---|
+| D18 | 2026-11-01 ±14:44 UTC | Gerbang 7 dilewati: daftar periksa peluncuran tidak dicentang terpisah, dan biaya, batas, serta kriteria henti kampanye tidak disetujui sebagai paket tersendiri. Kampanye dijalankan dalam satu sesi panjang tanpa ditunggui | "Skip gerbang 7, Langsung mulai kampanye saja" | biaya kampanye ±US$20–25 untuk *node* dan VM, ditambah *control plane* US$0,10 per jam sampai klaster dihapus pemilik, semuanya dari kredit; tidak ada orang yang memantau selama ±35 jam; sesi tunggal berarti blok sesi tidak bervariasi |
+
+Unsur gerbang 7 yang tetap berjalan otomatis:
+- versi dicatat per *run* (DQ8; `eks-platform-version.log` tiap 10 menit);
+- isolasi *pool* (*taint* dan *node group*), *pod* baru tiap *run*, dan urutan acak ber-*seed*;
+- *credit guard* sebelum VM dan klaster dibuat; kredit dicek ≥ US$45 sebelum mulai (angka privat).
+
+### 24.24.2 Susunan sesi S1
+
+- **Klaster** P1 baru, dibuat dari laptop: `create-cluster.sh experiment-results-topik-a-eks/kampanye-S1`, lalu *stack*,
+  *pre-pull*, dan langkah 0.
+- **Direktori:** `kampanye-S1/` (data tesis) dan `kampanye-S1-r09/` (cek awal sesi; salinan putaran 1 10-30 untuk
+  `calibrate`).
+- **Konfigurasi:** angka *ladder* 10-31 dan m = 0,0290 (`h3_margin`). `t_cpu_m` diganti T_CPU sesi dari cek pemicu.
+- **Orkestrasi di VM** (`kampanye-S1-r09/vm-scripts/kampanye-S1.sh`, tmux `kampanye`, log `logs/kampanye-S1.log` dan
+  `logs/kampanye-S1-run.log`):
+  1. cek R09 + SR-1 (aturan henti R09: langkah 80 req/s runtuh atau buta → tanpa *run*);
+  2. cek pemicu MF-1;
+  3. rencana `plan-topik-a --session S1 --full 10 --full-start 1 --full-total 10 --h3 9 --lp2 0 --served-off-count 3
+     --campaign-seed 20261101`: 10 blok penuh + 9 blok H3′ + dilayani-mati di 3 blok penuh = **101 *run***; *seed*
+     urutan bawaan dari nama sesi "S1"; *seed* kampanye 20261101 [DEC, dicatat sebelum *run* pertama];
+  4. `run-campaign-vm.sh kampanye-S1 yes` di bawah **batas keras 50 jam** (`timeout`);
+  5. di akhir, apa pun hasilnya: *job* k6 dihapus, *node group* ke 0, dan VM dimatikan sendiri (`shutdown`; disk
+     disimpan).
+- **Perkiraan:** 101 × ±19,4 menit ≈ 32,7 jam, ditambah *run* ulang DQ dan cek awal ±1 jam, jadi selesai ±34–36 jam
+  setelah mulai.
+
+### 24.24.3 Linimasa peluncuran (UTC)
+
+| Waktu | Kejadian |
+|---|---|
+| 14:44:18 | kredensial berlaku; plan PAID ACTIVE; kredit ≥ US$45 (angka privat) |
+| ±14:45 | `runner-vm.sh start` (*credit guard* lolos); `build-push.sh`: *digest* sama dengan pilot |
+| ±14:47 | `create-cluster.sh` (jam klaster mulai); kali ini tanpa token kedaluwarsa (rc 0) |
+| ±14:5x | kunci *host* VM di IP baru sama dengan sebelumnya; `copy` (kode = *tag* + perbaikan F-P1; md5 `k2_topik_a.py` dan `prometheus-values.yaml` sama dengan laptop); `push` |
+| –15:07:16 | `install-stack.sh` rc 0, *pre-pull* rc 0, `step0-checks.sh` rc 0 (BD-1, BD-9, BD-12 lolos) |
+| 15:07:44–15:08:13 | peluncur terpisah (`launch-from-laptop.sh`, `launch.log`): `access` dan `bootstrap` rc 0; VM melihat 4 *node* |
+| 15:08:21 | orkestrator `kampanye-S1.sh` mulai di tmux `kampanye`; 15:08:23 *ladder* R09/SR-1 (`kampanye-S1-r09/ladders/ship_n1_20261101T150822`) |
+
+### 24.24.4 Akhir sesi S1 dan pengambilan data (2026-11-03)
+
+**Jalannya sesi** (log VM `kampanye-S1/vm-logs/kampanye-S1.log`, `kampanye-S1-run.log`):
+
+| Waktu (UTC) | Kejadian |
+|---|---|
+| 2026-11-01 15:08:23–15:41:51 | cek R09 + SR-1 (`kampanye-S1-r09/ladders/ship_n1_20261101T150822`): C_SLO 49,5; *goodput* 80 / 85 / 90 req/s = 43,63 / 43,26 / 43,30, tidak buta → **SR-1 lolos** |
+| –16:00:44 | cek pemicu MF-1: T_CPU 304 → **246m**; rasio rerata diterima 1,100, dilayani 1,100, **H2p 0,889, Resource 0,896** (sepakat sesudah perbaikan F-P1) |
+| 16:00:44 | rencana S1: 101 *run*, 19 blok (10 penuh, 9 H3′); *seed* urutan 915844441, *seed* kampanye 20261101; dilayani-mati di blok penuh 2, 7, 10 |
+| 16:01:29 – 2026-11-03 00:20:03 | 101 *run*, semuanya DQ lolos pada percobaan pertama; *runner* keluar 0 ("finished"), tanpa kena batas 50 jam |
+| 00:21:16–00:21:25 | *job* k6 dihapus, *node group* ke 0 (rc 0), lalu VM mati sendiri |
+
+**Pengambilan dan verifikasi** (2026-11-03 08:08–08:24, laptop):
+- Kredensial berlaku. VM dinyalakan (*credit guard* lolos), kunci *host* cocok, lalu VM dimatikan lagi 08:24:15. Plan
+  PAID ACTIVE (angka di `kampanye-S1/private/`).
+- **Manifest SHA-256** dibuat di VM untuk setiap berkas:
+  - `kampanye-S1`: 5.565 berkas, salinannya di `archive/MANIFEST-kampanye-S1.sha256`;
+  - `kampanye-S1-r09`: 200 berkas.
+- Arsip `kampanye-S1-results.tgz` (533.912.750 *byte*, berisi 5.565 berkas) diambil ke `experiment-results-topik-a-eks/archive/`:
+  - SHA-256 laptop = VM = `df08336e0cb1cae0b3f616f9666accf4798805f153bd732e20a9dfa91ac4341b`;
+  - diekstrak ke direktori sementara, dan ke-5.565 berkas lolos `sha256sum -c`;
+  - lalu digabung ke `kampanye-S1/`, dan ke-5.565 berkas lolos lagi di tempat akhirnya.
+- Satu-satunya berkas lokal yang tertimpa adalah `k2-config.json`: versi laptop (T_CPU 304) diganti versi VM yang dipakai
+  101 *run* (T_CPU 246). Versi laptop identik dengan `k2-config.before-tcpu.json` di VM.
+- `kampanye-S1-r09`: 200 berkas lolos manifest. Satu berkas hanya ada di laptop (`vm-scripts/launch-from-laptop.sh`).
+- Log VM lolos manifestnya.
+- **Cek isi:**
+  - rencana 101 *run* = 101 direktori = 101 entri `k2-state.json`; tanpa direktori asing;
+  - komposisi konfigurasi sesuai desain: CPU-hidup dan laju-hidup 19, dilayani-mati 3, lainnya 10;
+  - setiap `k6-results.json.gz` cocok dengan MD5 yang dicatat saat diambil dari klaster, dan terbaca penuh;
+  - DQ lolos 101/101;
+  - versi awal sama di semua *run* (server v1.35.9-eks-577a51e, kubelet v1.35.8);
+  - *platform version* eks.27 di 194 catatan;
+  - CPU semua *node* AMD EPYC 7R13.
+- **Sisa sumber daya pada 08:24:52:**
+  - VM *stopped* dan disk 20 GiB-nya;
+  - klaster EKS `k2` (*control plane*, *node group* 0) dan satu volume gp3 10 GiB (PVC Prometheus, *available*);
+  - dua repositori ECR.
+  Klaster belum dihapus: penghapusan butuh kata pemilik.
+
+### 24.24.5 Penghapusan klaster dan penerbitan data (2026-11-03)
+
+- **Penghapusan klaster** (pemilik: "Ya, hapus klaster"):
+  - `delete-cluster.sh experiment-results-topik-a-eks/kampanye-S1` rc 0; klaster terhapus 08:51:07 UTC, dan daftar *stack*
+    kosong.
+  - Seperti di pilot, *node group* sudah 0, sehingga *driver* EBS CSI tidak menghapus volume PVC. Volume
+    `vol-0d182ff156d4a691e` (10 GiB, *available*, *tag* `prometheus-server` / `monitoring` / `ebs.csi.aws.com/cluster`)
+    dihapus manual sesudah *tag*-nya dicek (rc 0, dicatat di `delete-cluster.log`).
+  - Inventaris 08:52:06: hanya VM *runner* *stopped* dan disk 20 GiB-nya, ditambah dua repositori ECR.
+  - Usul perkakas: `delete-cluster.sh` menghapus volume bertanda klaster yang masih *available* sesudah eksctl.
+- **Penerbitan** (pemilik: "commit dan push data experiment"):
+  - salinan bermasking di `experiment-results-topik-a/`: 5.797 berkas, `private/` tidak ikut (11 berkas);
+  - 824 berkas berubah karena masking, tanpa sisa ID, IP, atau angka kredit, dan JSON tetap valid;
+  - lihat `experiment-results-topik-a/README.md`.
+  - Data asli tetap di `experiment-results-topik-a-eks/` (*gitignored*).

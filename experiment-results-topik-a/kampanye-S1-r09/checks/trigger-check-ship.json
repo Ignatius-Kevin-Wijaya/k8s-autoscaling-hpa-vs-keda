@@ -1,0 +1,67 @@
+{
+ "check": "trigger (Part 23 \u00a723.8 butir 5, R18)",
+ "service": "shipping-rate-service",
+ "label": "KAMPANYE S1 cek awal sesi R09 + SR-1 + cek pemicu MF-1 - BUKAN DATA UJI",
+ "step_rate": 39.6,
+ "replicate_windows_k6_t": [
+  [
+   225.1,
+   305.1
+  ],
+  [
+   495.1,
+   575.1
+  ],
+  [
+   765.1,
+   840.1
+  ]
+ ],
+ "steady_polls": 41,
+ "polls_with_all_current_metrics": 41,
+ "all_current_metrics_reported": true,
+ "fallback_sequential_needed": false,
+ "max_desired": 1,
+ "paths": {
+  "received": {
+   "replicate_ratios": [
+    1.0999722222222221,
+    1.0999722222222221,
+    1.0999722222222221
+   ],
+   "target": 36.0
+  },
+  "served": {
+   "replicate_ratios": [
+    1.099188492063492,
+    1.0992380952380953,
+    1.1006944444444444
+   ],
+   "target": 36.0
+  },
+  "h2p": {
+   "replicate_ratios": [
+    0.8383458646616541,
+    0.929981203007519,
+    0.8977732793522266
+   ],
+   "target": 0.304
+  },
+  "resource": {
+   "replicate_ratios": [
+    0.8956766917293234,
+    0.8921522556390978,
+    0.8987854251012147
+   ],
+   "target": 0.304
+  }
+ },
+ "t_cpu_session": {
+  "t_cpu_m": 246,
+  "target_in_force_m": 304,
+  "h2p_ratio_mean": 0.8887001156737999,
+  "se_relative": 0.030200321960593402,
+  "replicates": 3,
+  "rule": "R17: T_CPU = CPU H2p terukur pada 1,1 \u00d7 L* / 1,1 di node sut sesi (Part 23 v0.5.5, MF-1)"
+ }
+}

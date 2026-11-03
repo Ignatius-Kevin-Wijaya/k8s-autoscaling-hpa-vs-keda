@@ -1,0 +1,162 @@
+[
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-8dmbj",
+  "app": "carrier-mock-service",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-9c99l",
+  "app": "carrier-mock-service",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-jgjpk",
+  "app": "carrier-mock-service",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-lsq28",
+  "app": "carrier-mock-service",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-rng5b",
+  "app": "carrier-mock-service",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "k6-k2-s1-b09f-p9-cpu-hidup-vngcf",
+  "app": "k6",
+  "node": "ip-192-168-18-244.ap-south-1.compute.internal"
+ },
+ {
+  "name": "shipping-rate-service-7fcddc6ffb-blm5v",
+  "app": "shipping-rate-service",
+  "node": "ip-192-168-27-144.ap-south-1.compute.internal"
+ },
+ {
+  "name": "shipping-rate-service-7fcddc6ffb-t8ph2",
+  "app": "shipping-rate-service",
+  "node": "ip-192-168-27-144.ap-south-1.compute.internal"
+ },
+ {
+  "name": "aws-node-2crkk",
+  "app": null,
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "aws-node-hvc86",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "aws-node-pg7zv",
+  "app": null,
+  "node": "ip-192-168-27-144.ap-south-1.compute.internal"
+ },
+ {
+  "name": "aws-node-spkzv",
+  "app": null,
+  "node": "ip-192-168-18-244.ap-south-1.compute.internal"
+ },
+ {
+  "name": "coredns-567b898dfb-dmhqp",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "coredns-567b898dfb-rjzt5",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "ebs-csi-controller-657b784c99-xrjfh",
+  "app": "ebs-csi-controller",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "ebs-csi-controller-657b784c99-zvmrc",
+  "app": "ebs-csi-controller",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "ebs-csi-node-2js9x",
+  "app": "ebs-csi-node",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "ebs-csi-node-dg5hz",
+  "app": "ebs-csi-node",
+  "node": "ip-192-168-27-144.ap-south-1.compute.internal"
+ },
+ {
+  "name": "ebs-csi-node-l8jhf",
+  "app": "ebs-csi-node",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "ebs-csi-node-pc4cd",
+  "app": "ebs-csi-node",
+  "node": "ip-192-168-18-244.ap-south-1.compute.internal"
+ },
+ {
+  "name": "kube-proxy-csd9v",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "kube-proxy-dbvlg",
+  "app": null,
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "kube-proxy-nzp75",
+  "app": null,
+  "node": "ip-192-168-18-244.ap-south-1.compute.internal"
+ },
+ {
+  "name": "kube-proxy-wzvr4",
+  "app": null,
+  "node": "ip-192-168-27-144.ap-south-1.compute.internal"
+ },
+ {
+  "name": "metrics-server-8b68c865d-w8xx5",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "prometheus-adapter-58b6554f5f-8657h",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "prometheus-kube-state-metrics-57f6c644d7-wnr7d",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-5gzhw",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-b96hn",
+  "app": null,
+  "node": "ip-192-168-27-144.ap-south-1.compute.internal"
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-j52kj",
+  "app": null,
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal"
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-wpmxg",
+  "app": null,
+  "node": "ip-192-168-18-244.ap-south-1.compute.internal"
+ },
+ {
+  "name": "prometheus-server-678f677549-c49wb",
+  "app": null,
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal"
+ }
+]

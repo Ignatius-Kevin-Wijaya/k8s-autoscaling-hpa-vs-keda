@@ -1,0 +1,19 @@
+### 2026-11-03T08:24:13Z K2_AWS_APPLY=1 scripts/k2/aws/runner-vm.sh stop
++ aws ec2 describe-instances --region ap-south-1 --filters Name=tag:Name\,Values=k2-runner Name=instance-state-name\,Values=pending\,running\,stopping\,stopped --query Reservations\[0\].Instances\[0\].InstanceId --output text
++ aws ec2 stop-instances --region ap-south-1 --instance-ids i-056415fde3cd524db
+{
+    "StoppingInstances": [
+        {
+            "InstanceId": "i-056415fde3cd524db",
+            "CurrentState": {
+                "Code": 64,
+                "Name": "stopping"
+            },
+            "PreviousState": {
+                "Code": 16,
+                "Name": "running"
+            }
+        }
+    ]
+}
+### 2026-11-03T08:24:15Z rc=0

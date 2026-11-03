@@ -1,0 +1,328 @@
+{
+ "deployment/shipping-rate-service": {
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+   "annotations": {
+    "deployment.kubernetes.io/revision": "1",
+    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"shipping-rate-service\",\"k2-config\":\"b1-hidup\"},\"name\":\"shipping-rate-service\",\"namespace\":\"ecommerce\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"shipping-rate-service\"}},\"template\":{\"metadata\":{\"annotations\":{\"k2-metrics-port\":\"0\"},\"labels\":{\"app\":\"shipping-rate-service\",\"k2-metrics\":\"service\",\"k2-run\":\"check-trigger-ship\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"CARRIER_SERVICE_URL\",\"value\":\"http://carrier-mock-service:8007\"},{\"name\":\"CARRIER_TIMEOUT_SECONDS\",\"value\":\"10.0\"},{\"name\":\"ENVIRONMENT\",\"value\":\"production\"},{\"name\":\"LOG_LEVEL\",\"value\":\"info\"},{\"name\":\"INTERNAL_GATEWAY_SECRET\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"internal-gateway-secret\",\"name\":\"gateway-secrets\"}}},{\"name\":\"MAX_INFLIGHT_REQUESTS\",\"value\":\"50\"},{\"name\":\"BULKHEAD_SLOTS\",\"value\":\"0\"},{\"name\":\"METRICS_PORT\",\"value\":\"0\"}],\"image\":\"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":10,\"httpGet\":{\"path\":\"/health\",\"port\":8006},\"initialDelaySeconds\":10,\"periodSeconds\":60,\"timeoutSeconds\":15},\"name\":\"shipping-rate-service\",\"ports\":[{\"containerPort\":8006}],\"readinessProbe\":{\"failureThreshold\":6,\"httpGet\":{\"path\":\"/ready\",\"port\":8006},\"initialDelaySeconds\":5,\"periodSeconds\":15,\"timeoutSeconds\":10},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"}}}],\"nodeSelector\":{\"k2-pool\":\"sut\"},\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"k2-pool\",\"operator\":\"Equal\",\"value\":\"sut\"}]}}}}\n"
+   },
+   "creationTimestamp": "2026-11-01T15:42:11Z",
+   "generation": 1,
+   "labels": {
+    "app": "shipping-rate-service",
+    "k2-config": "b1-hidup"
+   },
+   "name": "shipping-rate-service",
+   "namespace": "ecommerce",
+   "resourceVersion": "12355",
+   "uid": "893b3ea9-fd62-4fd9-b8f4-0ee7677ddee6"
+  },
+  "spec": {
+   "progressDeadlineSeconds": 600,
+   "replicas": 1,
+   "revisionHistoryLimit": 10,
+   "selector": {
+    "matchLabels": {
+     "app": "shipping-rate-service"
+    }
+   },
+   "strategy": {
+    "rollingUpdate": {
+     "maxSurge": "25%",
+     "maxUnavailable": "25%"
+    },
+    "type": "RollingUpdate"
+   },
+   "template": {
+    "metadata": {
+     "annotations": {
+      "k2-metrics-port": "0"
+     },
+     "labels": {
+      "app": "shipping-rate-service",
+      "k2-metrics": "service",
+      "k2-run": "check-trigger-ship"
+     }
+    },
+    "spec": {
+     "containers": [
+      {
+       "env": [
+        {
+         "name": "CARRIER_SERVICE_URL",
+         "value": "http://carrier-mock-service:8007"
+        },
+        {
+         "name": "CARRIER_TIMEOUT_SECONDS",
+         "value": "10.0"
+        },
+        {
+         "name": "ENVIRONMENT",
+         "value": "production"
+        },
+        {
+         "name": "LOG_LEVEL",
+         "value": "info"
+        },
+        {
+         "name": "INTERNAL_GATEWAY_SECRET",
+         "valueFrom": {
+          "secretKeyRef": {
+           "key": "internal-gateway-secret",
+           "name": "gateway-secrets"
+          }
+         }
+        },
+        {
+         "name": "MAX_INFLIGHT_REQUESTS",
+         "value": "50"
+        },
+        {
+         "name": "BULKHEAD_SLOTS",
+         "value": "0"
+        },
+        {
+         "name": "METRICS_PORT",
+         "value": "0"
+        }
+       ],
+       "image": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a",
+       "imagePullPolicy": "IfNotPresent",
+       "livenessProbe": {
+        "failureThreshold": 10,
+        "httpGet": {
+         "path": "/health",
+         "port": 8006,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 10,
+        "periodSeconds": 60,
+        "successThreshold": 1,
+        "timeoutSeconds": 15
+       },
+       "name": "shipping-rate-service",
+       "ports": [
+        {
+         "containerPort": 8006,
+         "protocol": "TCP"
+        }
+       ],
+       "readinessProbe": {
+        "failureThreshold": 6,
+        "httpGet": {
+         "path": "/ready",
+         "port": 8006,
+         "scheme": "HTTP"
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 15,
+        "successThreshold": 1,
+        "timeoutSeconds": 10
+       },
+       "resources": {
+        "limits": {
+         "cpu": "500m",
+         "memory": "512Mi"
+        },
+        "requests": {
+         "cpu": "250m",
+         "memory": "256Mi"
+        }
+       },
+       "terminationMessagePath": "/dev/termination-log",
+       "terminationMessagePolicy": "File"
+      }
+     ],
+     "dnsPolicy": "ClusterFirst",
+     "nodeSelector": {
+      "k2-pool": "sut"
+     },
+     "restartPolicy": "Always",
+     "schedulerName": "default-scheduler",
+     "securityContext": {},
+     "terminationGracePeriodSeconds": 30,
+     "tolerations": [
+      {
+       "effect": "NoSchedule",
+       "key": "k2-pool",
+       "operator": "Equal",
+       "value": "sut"
+      }
+     ]
+    }
+   }
+  },
+  "status": {
+   "availableReplicas": 1,
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-11-01T15:42:28Z",
+     "lastUpdateTime": "2026-11-01T15:42:28Z",
+     "message": "Deployment has minimum availability.",
+     "reason": "MinimumReplicasAvailable",
+     "status": "True",
+     "type": "Available"
+    },
+    {
+     "lastTransitionTime": "2026-11-01T15:42:11Z",
+     "lastUpdateTime": "2026-11-01T15:42:28Z",
+     "message": "ReplicaSet \"shipping-rate-service-cb4dbf96b\" has successfully progressed.",
+     "reason": "NewReplicaSetAvailable",
+     "status": "True",
+     "type": "Progressing"
+    }
+   ],
+   "observedGeneration": 1,
+   "readyReplicas": 1,
+   "replicas": 1,
+   "terminatingReplicas": 0,
+   "updatedReplicas": 1
+  }
+ },
+ "hpa/shipping-rate-service-trigger": {
+  "apiVersion": "autoscaling/v2",
+  "kind": "HorizontalPodAutoscaler",
+  "metadata": {
+   "annotations": {
+    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"autoscaling/v2\",\"kind\":\"HorizontalPodAutoscaler\",\"metadata\":{\"annotations\":{},\"labels\":{\"k2-config\":\"trigger-check\"},\"name\":\"shipping-rate-service-trigger\",\"namespace\":\"ecommerce\"},\"spec\":{\"maxReplicas\":1,\"metrics\":[{\"pods\":{\"metric\":{\"name\":\"k2_http_requests_received_per_second\"},\"target\":{\"averageValue\":\"36.0\",\"type\":\"AverageValue\"}},\"type\":\"Pods\"},{\"pods\":{\"metric\":{\"name\":\"k2_http_requests_served_per_second\"},\"target\":{\"averageValue\":\"36.0\",\"type\":\"AverageValue\"}},\"type\":\"Pods\"},{\"pods\":{\"metric\":{\"name\":\"k2_cpu_usage_cores_ready\"},\"target\":{\"averageValue\":\"304m\",\"type\":\"AverageValue\"}},\"type\":\"Pods\"},{\"resource\":{\"name\":\"cpu\",\"target\":{\"averageValue\":\"304m\",\"type\":\"AverageValue\"}},\"type\":\"Resource\"}],\"minReplicas\":1,\"scaleTargetRef\":{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"name\":\"shipping-rate-service\"}}}\n"
+   },
+   "creationTimestamp": "2026-11-01T15:42:30Z",
+   "labels": {
+    "k2-config": "trigger-check"
+   },
+   "name": "shipping-rate-service-trigger",
+   "namespace": "ecommerce",
+   "resourceVersion": "16533",
+   "uid": "e07fa76c-9c85-45aa-8b12-464381d46a06"
+  },
+  "spec": {
+   "maxReplicas": 1,
+   "metrics": [
+    {
+     "pods": {
+      "metric": {
+       "name": "k2_http_requests_received_per_second"
+      },
+      "target": {
+       "averageValue": "36",
+       "type": "AverageValue"
+      }
+     },
+     "type": "Pods"
+    },
+    {
+     "pods": {
+      "metric": {
+       "name": "k2_http_requests_served_per_second"
+      },
+      "target": {
+       "averageValue": "36",
+       "type": "AverageValue"
+      }
+     },
+     "type": "Pods"
+    },
+    {
+     "pods": {
+      "metric": {
+       "name": "k2_cpu_usage_cores_ready"
+      },
+      "target": {
+       "averageValue": "304m",
+       "type": "AverageValue"
+      }
+     },
+     "type": "Pods"
+    },
+    {
+     "resource": {
+      "name": "cpu",
+      "target": {
+       "averageValue": "304m",
+       "type": "AverageValue"
+      }
+     },
+     "type": "Resource"
+    }
+   ],
+   "minReplicas": 1,
+   "scaleTargetRef": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "shipping-rate-service"
+   }
+  },
+  "status": {
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-11-01T15:42:45Z",
+     "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+     "reason": "ScaleDownStabilized",
+     "status": "True",
+     "type": "AbleToScale"
+    },
+    {
+     "lastTransitionTime": "2026-11-01T15:43:30Z",
+     "message": "the HPA was able to successfully calculate a replica count from cpu resource",
+     "reason": "ValidMetricFound",
+     "status": "True",
+     "type": "ScalingActive"
+    },
+    {
+     "lastTransitionTime": "2026-11-01T15:48:01Z",
+     "message": "the desired replica count is more than the maximum replica count",
+     "reason": "TooManyReplicas",
+     "status": "True",
+     "type": "ScalingLimited"
+    }
+   ],
+   "currentMetrics": [
+    {
+     "pods": {
+      "current": {
+       "averageValue": "0"
+      },
+      "metric": {
+       "name": "k2_http_requests_received_per_second"
+      }
+     },
+     "type": "Pods"
+    },
+    {
+     "pods": {
+      "current": {
+       "averageValue": "0"
+      },
+      "metric": {
+       "name": "k2_http_requests_served_per_second"
+      }
+     },
+     "type": "Pods"
+    },
+    {
+     "pods": {
+      "current": {
+       "averageValue": "0"
+      },
+      "metric": {
+       "name": "k2_cpu_usage_cores_ready"
+      }
+     },
+     "type": "Pods"
+    },
+    {
+     "resource": {
+      "current": {
+       "averageValue": "2m"
+      },
+      "name": "cpu"
+     },
+     "type": "Resource"
+    }
+   ],
+   "currentReplicas": 1,
+   "desiredReplicas": 1
+  }
+ }
+}

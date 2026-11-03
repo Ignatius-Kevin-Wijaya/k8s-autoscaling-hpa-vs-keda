@@ -1,0 +1,91 @@
+{
+ "run_id": "s1-b12f-p1-dilayani-mati",
+ "DQ1": {
+  "pass": true,
+  "md5": true,
+  "gzip": true,
+  "k6_exit_code": 0
+ },
+ "DQ2": {
+  "pass": true,
+  "dropped_iterations": 0
+ },
+ "DQ3": {
+  "pass": true,
+  "expected": 1,
+  "snapshots": 24,
+  "replica_violations": [],
+  "hpa_snapshots": 24,
+  "hpa_violations": []
+ },
+ "DQ4": {
+  "pass": true,
+  "snapshots": 61,
+  "foreign_pods": [],
+  "test_pods_off_sut": []
+ },
+ "DQ5": {
+  "pass": true,
+  "pods_watched": 13,
+  "gone": [],
+  "new": [],
+  "restarted": [],
+  "watched": {
+   "namespaces": [
+    "monitoring"
+   ],
+   "apps": [
+    "carrier-mock-service"
+   ],
+   "metric_path": [
+    "kube-system/metrics-server*",
+    "kube-system/gke-metrics-agent*"
+   ]
+  }
+ },
+ "DQ6": {
+  "pass": true,
+  "pods_checked": 0,
+  "low_share": {},
+  "min_share": null,
+  "skipped": "shedding mati (Part 23 \u00a723.10): porsi per pod = keluaran",
+  "shares_outcome": {},
+  "series": "k2_received"
+ },
+ "DQ7": {
+  "pass": true,
+  "too_many_replicas_snapshots": 0,
+  "unschedulable": []
+ },
+ "DQ8": {
+  "pass": true,
+  "start": {
+   "server": "v1.35.9-eks-577a51e",
+   "kubelets": [
+    "v1.35.8"
+   ]
+  },
+  "end": {
+   "server": "v1.35.9-eks-577a51e",
+   "kubelets": [
+    "v1.35.8"
+   ]
+  }
+ },
+ "DQ9": {
+  "pass": true,
+  "pulling_events": []
+ },
+ "failed": [],
+ "pass": true,
+ "outcome": {
+  "sent": 28056,
+  "failed": 27513,
+  "shed": 0,
+  "slow": 249,
+  "fraction_bad": 0.9895209580838323,
+  "fraction_failed": 0.9806458511548332,
+  "fraction_slow": 0.008875106928999144,
+  "dropped_iterations": 0
+ }
+}

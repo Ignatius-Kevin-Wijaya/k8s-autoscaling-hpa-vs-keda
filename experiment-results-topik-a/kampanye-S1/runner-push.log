@@ -1,0 +1,4 @@
+### 2026-11-01T14:49:18Z K2_AWS_APPLY=1 scripts/k2/aws/runner-vm.sh push experiment-results-topik-a-eks/kampanye-S1 experiment-results-topik-a-eks/kampanye-S1-r09
++ aws ec2 describe-instances --region ap-south-1 --filters Name=tag:Name\,Values=k2-runner Name=instance-state-name\,Values=running --query Reservations\[0\].Instances\[0\].PublicIpAddress --output text
++ scp -i /home/kevin/.ssh/k2-runner -r experiment-results-topik-a-eks/kampanye-S1 experiment-results-topik-a-eks/kampanye-S1-r09 ubuntu@3.109.216.248:\~/e-commerce/
+### 2026-11-01T14:51:14Z rc=0

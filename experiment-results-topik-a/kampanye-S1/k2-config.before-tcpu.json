@@ -1,0 +1,65 @@
+{
+ "_comment": [
+  "Topik A (Part 23 v0.5.3) session config for EKS (copy to <results>/k2-config.json). Same keys and values as the GKE",
+  "example (k2-config.topik-a.gke.example.json) except platform and dq4_allowed_daemonsets. Every null is filled from",
+  "the EKS ladder by the written rules of Part 23 §23.8 (`k2_analysis.py calibrate`) and dated in the gate record",
+  "(Part 24); nothing here is decided by this file.",
+  "design topik-a: shipping-rate-service only, configurations of Part 23 §23.5.1, no KEDA and no auth-db.",
+  "max_replicas_explicit_limit: R58 rule 3 (true only when the explicit maxReplicas cap of §23.10 is in force; then",
+  "ScalingLimited/TooManyReplicas is an outcome, not DQ7).",
+  "dq4_allowed_daemonsets on EKS (infrastructure/k2/aws/eksctl-cluster.yaml): VPC CNI (aws-node), kube-proxy, the EBS",
+  "CSI node plugin, and node-exporter of the Prometheus chart [BD: the DaemonSets on `sut` are listed in gate 1].",
+  "Kampanye 2026-11-01 (Part 24 §24.24): angka ladder 10-31 (Part 23 §23.11.1); m = 0,0290 (R61);",
+  "t_cpu_m 304 hanya angka awal, diganti T_CPU sesi dari cek pemicu MF-1 sebelum run pertama."
+ ],
+ "design": "topik-a",
+ "data_label": "KAMPANYE TOPIK A sesi S1 (Part 23 v0.7, tag topik-a-prereg-v0.7) - DATA TESIS",
+ "platform": "eks",
+ "slo_ms": 1000,
+ "f": 0.8,
+ "r": 1.5,
+ "request_timeout": "5s",
+ "vu_factor": 1.5,
+ "max_replicas": 100,
+ "max_replicas_explicit_limit": false,
+ "cpu_request": "250m",
+ "cpu_limit": "500m",
+ "carrier_delay_scale": 1.0,
+ "metrics_port": 9464,
+ "k6_resources": {
+  "requests": {
+   "cpu": "1000m",
+   "memory": "1Gi"
+  },
+  "limits": {
+   "cpu": "2000m",
+   "memory": "4Gi"
+  }
+ },
+ "waits": {
+  "reset_s": 120,
+  "stabilize_s": 120,
+  "export_s": 30,
+  "random_delay_max_s": 15,
+  "watch_interval_s": 5
+ },
+ "dq4_allowed_daemonsets": [
+  "aws-node-",
+  "kube-proxy-",
+  "ebs-csi-node-",
+  "prometheus-prometheus-node-exporter-"
+ ],
+ "services": {
+  "shipping-rate-service": {
+   "c_slo": 45.0,
+   "l_star": 36.0,
+   "t_cpu_m": 304,
+   "base_rate": 9.0,
+   "peak_rate": 67.5,
+   "peak_rate_2": null,
+   "max_inflight": 50,
+   "bulkhead_slots": 0
+  }
+ },
+ "h3_margin": 0.029
+}

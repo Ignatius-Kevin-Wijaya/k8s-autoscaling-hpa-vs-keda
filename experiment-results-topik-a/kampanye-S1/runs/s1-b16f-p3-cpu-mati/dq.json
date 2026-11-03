@@ -1,0 +1,95 @@
+{
+ "run_id": "s1-b16f-p3-cpu-mati",
+ "DQ1": {
+  "pass": true,
+  "md5": true,
+  "gzip": true,
+  "k6_exit_code": 0
+ },
+ "DQ2": {
+  "pass": true,
+  "dropped_iterations": 0
+ },
+ "DQ3": {
+  "pass": true,
+  "expected": 1,
+  "snapshots": 24,
+  "replica_violations": [],
+  "hpa_snapshots": 24,
+  "hpa_violations": []
+ },
+ "DQ4": {
+  "pass": true,
+  "snapshots": 61,
+  "foreign_pods": [],
+  "test_pods_off_sut": []
+ },
+ "DQ5": {
+  "pass": true,
+  "pods_watched": 13,
+  "gone": [],
+  "new": [],
+  "restarted": [],
+  "watched": {
+   "namespaces": [
+    "monitoring"
+   ],
+   "apps": [
+    "carrier-mock-service"
+   ],
+   "metric_path": [
+    "kube-system/metrics-server*",
+    "kube-system/gke-metrics-agent*"
+   ]
+  }
+ },
+ "DQ6": {
+  "pass": true,
+  "pods_checked": 3,
+  "low_share": {},
+  "min_share": 0.975,
+  "skipped": "shedding mati (Part 23 \u00a723.10): porsi per pod = keluaran",
+  "shares_outcome": {
+   "shipping-rate-service-8977fc88b-kvvxr": 1.014,
+   "shipping-rate-service-8977fc88b-w6vvq": 1.007,
+   "shipping-rate-service-8977fc88b-trlh6": 0.975
+  },
+  "series": "k2_received"
+ },
+ "DQ7": {
+  "pass": true,
+  "too_many_replicas_snapshots": 0,
+  "unschedulable": []
+ },
+ "DQ8": {
+  "pass": true,
+  "start": {
+   "server": "v1.35.9-eks-577a51e",
+   "kubelets": [
+    "v1.35.8"
+   ]
+  },
+  "end": {
+   "server": "v1.35.9-eks-577a51e",
+   "kubelets": [
+    "v1.35.8"
+   ]
+  }
+ },
+ "DQ9": {
+  "pass": true,
+  "pulling_events": []
+ },
+ "failed": [],
+ "pass": true,
+ "outcome": {
+  "sent": 28057,
+  "failed": 3897,
+  "shed": 0,
+  "slow": 205,
+  "fraction_bad": 0.14620237373917383,
+  "fraction_failed": 0.1388958192251488,
+  "fraction_slow": 0.00730655451402502,
+  "dropped_iterations": 0
+ }
+}

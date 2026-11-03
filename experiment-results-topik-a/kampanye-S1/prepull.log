@@ -1,0 +1,13 @@
+daemonset.apps/k2-prepull created
+Waiting for daemon set "k2-prepull" rollout to finish: 0 of 4 updated pods are available...
+Waiting for daemon set "k2-prepull" rollout to finish: 1 of 4 updated pods are available...
+Waiting for daemon set "k2-prepull" rollout to finish: 2 of 4 updated pods are available...
+Waiting for daemon set "k2-prepull" rollout to finish: 3 of 4 updated pods are available...
+daemon set "k2-prepull" successfully rolled out
+daemonset.apps "k2-prepull" deleted from kube-system namespace
+pod/k2-prepull-2kn2r condition met
+pod/k2-prepull-45lmk condition met
+pod/k2-prepull-rmbbr condition met
+pod/k2-prepull-skg89 condition met
+[k2-prepull] images present on every node; DaemonSet removed
+rc=0

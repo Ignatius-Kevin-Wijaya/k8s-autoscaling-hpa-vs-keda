@@ -1,0 +1,195 @@
+{
+ "run": {
+  "run_id": "s1-b08f-p8-cpu-mati",
+  "block": 8,
+  "position": 8,
+  "service": "shipping-rate-service",
+  "config": "cpu-mati",
+  "pattern": "spike",
+  "block_type": "full",
+  "full_number": 9,
+  "session": "S1",
+  "attempt": 1,
+  "delay_s": 6.223,
+  "plan_seed": 915844441
+ },
+ "label": "KAMPANYE TOPIK A sesi S1 (Part 23 v0.7, tag topik-a-prereg-v0.7) - DATA TESIS",
+ "platform": "eks",
+ "session": "S1",
+ "params": {
+  "service": {
+   "c_slo": 45.0,
+   "l_star": 36.0,
+   "t_cpu_m": 246,
+   "base_rate": 9.0,
+   "peak_rate": 67.5,
+   "peak_rate_2": null,
+   "max_inflight": 50,
+   "bulkhead_slots": 0
+  },
+  "cfg": {
+   "slo_ms": 1000,
+   "request_timeout": "5s",
+   "vu_factor": 1.5,
+   "max_replicas": 100,
+   "cpu_request": "250m",
+   "cpu_limit": "500m",
+   "carrier_delay_scale": 1.0,
+   "waits": {
+    "reset_s": 120,
+    "stabilize_s": 120,
+    "export_s": 30,
+    "random_delay_max_s": 15,
+    "watch_interval_s": 5
+   }
+  }
+ },
+ "images": {
+  "SHIPPING_IMAGE": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a",
+  "SHIPPING_IMAGE_TAG": "783d7d3a9b33",
+  "SHIPPING_IMAGE_LOCAL_ID": "sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a",
+  "CARRIER_IMAGE": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service@sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10",
+  "CARRIER_IMAGE_TAG": "f3eddd884d48",
+  "CARRIER_IMAGE_LOCAL_ID": "sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10",
+  "CARRIER_DELAY_SCALE": "1.0"
+ },
+ "timings": {
+  "start": 1793594990.3132524,
+  "autoscalers_deleted": 1793595030.6235225,
+  "old_pods_gone": 1793595035.243266,
+  "reset_wait_end": 1793595155.2435222,
+  "deployment_ready": 1793595174.1280804,
+  "autoscaler_applied": 1793595178.0427282,
+  "stabilize_end": 1793595298.0430276,
+  "delay_end": 1793595305.1373515,
+  "k6_job_created": 1793595314.0643437,
+  "k6_done": 1793596037.1800473,
+  "export_wait_start": 1793596048.78023,
+  "export_start": 1793596078.780973,
+  "end": 1793596134.5799818
+ },
+ "design": "topik-a",
+ "metrics_port": 9464,
+ "topik_a": {
+  "autoscaler": "cpu",
+  "shedding": false,
+  "metrics": "service"
+ },
+ "block_type": "full",
+ "versions_start": {
+  "server": "v1.35.9-eks-577a51e",
+  "kubelets": [
+   "v1.35.8"
+  ]
+ },
+ "pods_at_start": [
+  {
+   "name": "shipping-rate-service-86cfff5dc6-bqzwc",
+   "uid": "5b0c1de1-14a1-4831-8606-4f78631a27c1",
+   "ns": "ecommerce",
+   "app": "shipping-rate-service",
+   "owner": "ReplicaSet",
+   "node": "ip-192-168-27-144.ap-south-1.compute.internal",
+   "phase": "Running",
+   "created": 1793595156.0,
+   "deleting": false,
+   "conditions": {
+    "PodReadyToStartContainers": {
+     "status": "True",
+     "reason": null,
+     "t": 1793595158.0
+    },
+    "Initialized": {
+     "status": "True",
+     "reason": null,
+     "t": 1793595157.0
+    },
+    "Ready": {
+     "status": "True",
+     "reason": null,
+     "t": 1793595174.0
+    },
+    "ContainersReady": {
+     "status": "True",
+     "reason": null,
+     "t": 1793595174.0
+    },
+    "PodScheduled": {
+     "status": "True",
+     "reason": null,
+     "t": 1793595156.0
+    }
+   },
+   "restarts": 0,
+   "images": [
+    {
+     "name": "shipping-rate-service",
+     "image": "sha256:019a6ad6a7c8562cbf9acc8311cfbe78c3134ae7511c54d974222ea33c39fe4b",
+     "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a"
+    }
+   ]
+  }
+ ],
+ "replicas": 1,
+ "max_inflight": 0,
+ "base_rate": 9.0,
+ "peak_rate": 67.5,
+ "replicas_before_load": {
+  "expected": 1,
+  "ready": 1
+ },
+ "raw": {
+  "raw_ok": true,
+  "attempt": 1,
+  "remote_md5": "ae7fe25c9c9b5ef50f55f21fc3b8be99",
+  "local_md5": "ae7fe25c9c9b5ef50f55f21fc3b8be99",
+  "gzip_ok": true,
+  "bytes": 5880824,
+  "k6_exit_code": 0
+ },
+ "watcher_errors": 0,
+ "prom_exports": {
+  "k2_received": 8,
+  "k2_received_total": 1,
+  "received_counter": 8,
+  "served_counter": 8,
+  "shed_counter": 8,
+  "scrape_duration": 8,
+  "k2_arrived": 8,
+  "k2_cpu_ready": 8,
+  "k2_arrived_total": 1,
+  "k2_cpu_all": 8,
+  "k2_cpu_ready_minonly": 8,
+  "k2_served": 8,
+  "k2_shed": 8,
+  "handlers": 4,
+  "inflight": 8,
+  "bulkhead_in_use": 8,
+  "bulkhead_waiting": 8,
+  "cpu_throttled_ratio": 8,
+  "pod_ready": 8,
+  "pod_ready_time": 8,
+  "up_services": 8,
+  "up_all": 23,
+  "deps_cpu": 5,
+  "deps_throttled_ratio": 5,
+  "k6_cpu": 1,
+  "k6_throttled_ratio": 1,
+  "k6_memory": 1,
+  "metric_path_cpu": 8,
+  "metric_path_memory": 8,
+  "restarts": 23,
+  "node_steal": 4,
+  "node_cpu_busy": 4,
+  "node_cpu_info": 4,
+  "hpa_desired": 2,
+  "hpa_current": 2,
+  "deployment_replicas": 1,
+  "rule_group_interval": 2,
+  "rule_group_last_duration": 2,
+  "rule_group_last_evaluation": 2
+ },
+ "hpa_created": [
+  1793595178.0
+ ]
+}

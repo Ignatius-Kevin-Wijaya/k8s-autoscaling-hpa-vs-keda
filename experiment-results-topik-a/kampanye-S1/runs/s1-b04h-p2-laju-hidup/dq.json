@@ -1,0 +1,89 @@
+{
+ "run_id": "s1-b04h-p2-laju-hidup",
+ "DQ1": {
+  "pass": true,
+  "md5": true,
+  "gzip": true,
+  "k6_exit_code": 0
+ },
+ "DQ2": {
+  "pass": true,
+  "dropped_iterations": 0
+ },
+ "DQ3": {
+  "pass": true,
+  "expected": 1,
+  "snapshots": 24,
+  "replica_violations": [],
+  "hpa_snapshots": 24,
+  "hpa_violations": []
+ },
+ "DQ4": {
+  "pass": true,
+  "snapshots": 62,
+  "foreign_pods": [],
+  "test_pods_off_sut": []
+ },
+ "DQ5": {
+  "pass": true,
+  "pods_watched": 13,
+  "gone": [],
+  "new": [],
+  "restarted": [],
+  "watched": {
+   "namespaces": [
+    "monitoring"
+   ],
+   "apps": [
+    "carrier-mock-service"
+   ],
+   "metric_path": [
+    "kube-system/metrics-server*",
+    "kube-system/gke-metrics-agent*"
+   ]
+  }
+ },
+ "DQ6": {
+  "pass": true,
+  "pods_checked": 2,
+  "low_share": {},
+  "min_share": 0.999,
+  "series": "k2_received"
+ },
+ "DQ7": {
+  "pass": true,
+  "too_many_replicas_snapshots": 0,
+  "unschedulable": []
+ },
+ "DQ8": {
+  "pass": true,
+  "start": {
+   "server": "v1.35.9-eks-577a51e",
+   "kubelets": [
+    "v1.35.8"
+   ]
+  },
+  "end": {
+   "server": "v1.35.9-eks-577a51e",
+   "kubelets": [
+    "v1.35.8"
+   ]
+  }
+ },
+ "DQ9": {
+  "pass": true,
+  "pulling_events": []
+ },
+ "failed": [],
+ "pass": true,
+ "outcome": {
+  "sent": 28056,
+  "failed": 1144,
+  "shed": 1144,
+  "slow": 1579,
+  "fraction_bad": 0.09705588822355289,
+  "fraction_failed": 0.04077559167379527,
+  "fraction_slow": 0.05628029654975763,
+  "dropped_iterations": 0
+ }
+}

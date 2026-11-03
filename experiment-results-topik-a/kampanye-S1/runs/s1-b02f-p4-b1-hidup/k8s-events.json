@@ -1,0 +1,114 @@
+[
+ {
+  "t": 1793561614.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-54fd687557-25kwk",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793561614.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-54fd687557-r4n5h",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793561739.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-66cf648f9c",
+  "message": "Created pod: shipping-rate-service-66cf648f9c-5b2dq",
+  "count": 1
+ },
+ {
+  "t": 1793561739.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-66cf648f9c from 0 to 1",
+  "count": 1
+ },
+ {
+  "t": 1793561739.629753,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-66cf648f9c-5b2dq",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-66cf648f9c-5b2dq to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793561740.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-66cf648f9c-5b2dq",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793561740.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-66cf648f9c-5b2dq",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793561740.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-66cf648f9c-5b2dq",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793561896.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/k6-k2-s1-b02f-p4-b1-hidup-8w55k",
+  "message": "Container image \"grafana/k6:0.46.0\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793561896.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/k6-k2-s1-b02f-p4-b1-hidup-8w55k",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793561896.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "Job/k6-k2-s1-b02f-p4-b1-hidup",
+  "message": "Created pod: k6-k2-s1-b02f-p4-b1-hidup-8w55k",
+  "count": 1
+ },
+ {
+  "t": 1793561896.51177,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/k6-k2-s1-b02f-p4-b1-hidup-8w55k",
+  "message": "Successfully assigned ecommerce/k6-k2-s1-b02f-p4-b1-hidup-8w55k to ip-192-168-18-244.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793561897.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/k6-k2-s1-b02f-p4-b1-hidup-8w55k",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793562630.0,
+  "type": "Normal",
+  "reason": "Completed",
+  "object": "Job/k6-k2-s1-b02f-p4-b1-hidup",
+  "message": "Job completed",
+  "count": 1
+ }
+]

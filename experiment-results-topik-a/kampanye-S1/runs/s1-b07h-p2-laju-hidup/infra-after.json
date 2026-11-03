@@ -1,0 +1,605 @@
+[
+ {
+  "name": "prometheus-adapter-58b6554f5f-8657h",
+  "uid": "24a4c1a6-5903-49cc-91d6-e7b56d2a5eea",
+  "ns": "monitoring",
+  "app": null,
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545455.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545458.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545455.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545489.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545489.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545455.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "prometheus-adapter",
+    "image": "registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0",
+    "imageID": "registry.k8s.io/prometheus-adapter/prometheus-adapter@sha256:932eae60e2bcf9c4660d6442da066ef1a79b4ea7cc232c61c7303069216ca006"
+   }
+  ]
+ },
+ {
+  "name": "prometheus-kube-state-metrics-57f6c644d7-wnr7d",
+  "uid": "cd346549-e67a-4823-8205-467b68d7260d",
+  "ns": "monitoring",
+  "app": null,
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545372.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545374.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545385.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545385.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "kube-state-metrics",
+    "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+    "imageID": "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:42cfe3723a5f058171c627537fb57a3ea0f26e4380fa18555a95cb1a1b4cfc5b"
+   }
+  ]
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-5gzhw",
+  "uid": "08908134-0b64-48ba-a422-fa22c48de7af",
+  "ns": "monitoring",
+  "app": null,
+  "owner": "DaemonSet",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545372.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545376.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545376.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "node-exporter",
+    "image": "quay.io/prometheus/node-exporter:v1.12.1",
+    "imageID": "quay.io/prometheus/node-exporter@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0"
+   }
+  ]
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-b96hn",
+  "uid": "e3f0eb54-ffcd-40a0-8eab-343a8bfb75f7",
+  "ns": "monitoring",
+  "app": null,
+  "owner": "DaemonSet",
+  "node": "ip-192-168-27-144.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545372.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "node-exporter",
+    "image": "quay.io/prometheus/node-exporter:v1.12.1",
+    "imageID": "quay.io/prometheus/node-exporter@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0"
+   }
+  ]
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-j52kj",
+  "uid": "08fe09ac-5f6d-4250-ab6f-1bc04c479add",
+  "ns": "monitoring",
+  "app": null,
+  "owner": "DaemonSet",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545372.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "node-exporter",
+    "image": "quay.io/prometheus/node-exporter:v1.12.1",
+    "imageID": "quay.io/prometheus/node-exporter@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0"
+   }
+  ]
+ },
+ {
+  "name": "prometheus-prometheus-node-exporter-wpmxg",
+  "uid": "82310489-835c-4322-bae3-c46bb51be19d",
+  "ns": "monitoring",
+  "app": null,
+  "owner": "DaemonSet",
+  "node": "ip-192-168-18-244.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545372.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545372.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "node-exporter",
+    "image": "quay.io/prometheus/node-exporter:v1.12.1",
+    "imageID": "quay.io/prometheus/node-exporter@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0"
+   }
+  ]
+ },
+ {
+  "name": "prometheus-server-678f677549-c49wb",
+  "uid": "515a931c-6419-4852-9d06-145e2010cd00",
+  "ns": "monitoring",
+  "app": null,
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545372.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545411.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545443.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545443.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545375.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "prometheus-server",
+    "image": "quay.io/prometheus/prometheus:v3.13.4",
+    "imageID": "quay.io/prometheus/prometheus@sha256:87861b8cf91579109319ebc300f3f1060e6da9c05d6ae8ad15a20c879e84e32e"
+   },
+   {
+    "name": "prometheus-server-configmap-reload",
+    "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.94.1",
+    "imageID": "quay.io/prometheus-operator/prometheus-config-reloader@sha256:06b52bd4dbe3ed6dd5905aadaf8b9987d9da4c31d37bb86deaadae68cee2d26b"
+   }
+  ]
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-8dmbj",
+  "uid": "9513ae1a-a858-4faf-b55f-c0d18bb37472",
+  "ns": "ecommerce",
+  "app": "carrier-mock-service",
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545545.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545549.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545561.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545561.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "carrier-mock-service",
+    "image": "sha256:cad8c082342678eae91fa0e8d9b900fba0ce38ce6766ff7622b0146cdebaa582",
+    "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service@sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10"
+   }
+  ]
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-9c99l",
+  "uid": "3379ad08-874c-4c84-bc43-6225956fba18",
+  "ns": "ecommerce",
+  "app": "carrier-mock-service",
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545545.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545549.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545560.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545560.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "carrier-mock-service",
+    "image": "sha256:cad8c082342678eae91fa0e8d9b900fba0ce38ce6766ff7622b0146cdebaa582",
+    "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service@sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10"
+   }
+  ]
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-jgjpk",
+  "uid": "91cd202f-d081-4a6e-9f43-bb56e89ccc17",
+  "ns": "ecommerce",
+  "app": "carrier-mock-service",
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545545.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545549.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545560.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545560.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "carrier-mock-service",
+    "image": "sha256:cad8c082342678eae91fa0e8d9b900fba0ce38ce6766ff7622b0146cdebaa582",
+    "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service@sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10"
+   }
+  ]
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-lsq28",
+  "uid": "e481d990-20b9-414c-b0ac-24793cd6b181",
+  "ns": "ecommerce",
+  "app": "carrier-mock-service",
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545545.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545549.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545561.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545561.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "carrier-mock-service",
+    "image": "sha256:cad8c082342678eae91fa0e8d9b900fba0ce38ce6766ff7622b0146cdebaa582",
+    "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service@sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10"
+   }
+  ]
+ },
+ {
+  "name": "carrier-mock-service-68bbf7fbc8-rng5b",
+  "uid": "0844d0ca-0f99-40da-a84c-931e65fb10a1",
+  "ns": "ecommerce",
+  "app": "carrier-mock-service",
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-18-192.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545545.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545549.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545561.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545561.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545545.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "carrier-mock-service",
+    "image": "sha256:cad8c082342678eae91fa0e8d9b900fba0ce38ce6766ff7622b0146cdebaa582",
+    "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service@sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10"
+   }
+  ]
+ },
+ {
+  "name": "metrics-server-8b68c865d-w8xx5",
+  "uid": "53f39b03-4470-4b66-8e0c-6dfe15afef89",
+  "ns": "kube-system",
+  "app": null,
+  "owner": "ReplicaSet",
+  "node": "ip-192-168-2-87.ap-south-1.compute.internal",
+  "phase": "Running",
+  "created": 1793545499.0,
+  "deleting": false,
+  "conditions": {
+   "PodReadyToStartContainers": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545502.0
+   },
+   "Initialized": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545499.0
+   },
+   "Ready": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545523.0
+   },
+   "ContainersReady": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545523.0
+   },
+   "PodScheduled": {
+    "status": "True",
+    "reason": null,
+    "t": 1793545499.0
+   }
+  },
+  "restarts": 0,
+  "images": [
+   {
+    "name": "metrics-server",
+    "image": "registry.k8s.io/metrics-server/metrics-server:v0.9.0",
+    "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0"
+   }
+  ]
+ }
+]

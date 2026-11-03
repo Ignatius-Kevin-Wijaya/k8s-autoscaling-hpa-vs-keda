@@ -1,0 +1,44 @@
+{
+    "apiVersion": "apiregistration.k8s.io/v1",
+    "kind": "APIService",
+    "metadata": {
+        "annotations": {
+            "meta.helm.sh/release-name": "metrics-server",
+            "meta.helm.sh/release-namespace": "kube-system"
+        },
+        "creationTimestamp": "2026-11-01T15:04:59Z",
+        "labels": {
+            "app.kubernetes.io/instance": "metrics-server",
+            "app.kubernetes.io/managed-by": "Helm",
+            "app.kubernetes.io/name": "metrics-server",
+            "app.kubernetes.io/version": "0.9.0",
+            "helm.sh/chart": "metrics-server-3.14.0"
+        },
+        "name": "v1beta1.metrics.k8s.io",
+        "resourceVersion": "3693",
+        "uid": "f937f9ff-6dd8-4238-82c0-196f7dc17ebb"
+    },
+    "spec": {
+        "group": "metrics.k8s.io",
+        "groupPriorityMinimum": 100,
+        "insecureSkipTLSVerify": true,
+        "service": {
+            "name": "metrics-server",
+            "namespace": "kube-system",
+            "port": 443
+        },
+        "version": "v1beta1",
+        "versionPriority": 100
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-01T15:05:23Z",
+                "message": "all checks passed",
+                "reason": "Passed",
+                "status": "True",
+                "type": "Available"
+            }
+        ]
+    }
+}

@@ -1,0 +1,46 @@
+[
+    {
+        "id": "vol-0d182ff156d4a691e",
+        "az": "ap-south-1a",
+        "type": "gp3",
+        "size": 10,
+        "tags": [
+            {
+                "Key": "kubernetes.io/created-for/pv/name",
+                "Value": "pvc-77518ecd-8fcd-46b1-b1b1-6ac127e9ca77"
+            },
+            {
+                "Key": "kubernetes.io/created-for/pvc/name",
+                "Value": "prometheus-server"
+            },
+            {
+                "Key": "kubernetes.io/cluster/k2",
+                "Value": "owned"
+            },
+            {
+                "Key": "KubernetesCluster",
+                "Value": "k2"
+            },
+            {
+                "Key": "kubernetes.io/created-for/pvc/namespace",
+                "Value": "monitoring"
+            },
+            {
+                "Key": "Name",
+                "Value": "k2-dynamic-pvc-77518ecd-8fcd-46b1-b1b1-6ac127e9ca77"
+            },
+            {
+                "Key": "CSIVolumeName",
+                "Value": "pvc-77518ecd-8fcd-46b1-b1b1-6ac127e9ca77"
+            },
+            {
+                "Key": "ebs.csi.aws.com/cluster",
+                "Value": "true"
+            },
+            {
+                "Key": "ebs.csi.aws.com/cluster-name",
+                "Value": "k2"
+            }
+        ]
+    }
+]

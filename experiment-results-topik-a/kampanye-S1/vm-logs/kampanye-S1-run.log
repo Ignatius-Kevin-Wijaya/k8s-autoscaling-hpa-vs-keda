@@ -1,0 +1,645 @@
+node/ip-192-168-18-192.ap-south-1.compute.internal condition met
+node/ip-192-168-18-244.ap-south-1.compute.internal condition met
+node/ip-192-168-2-87.ap-south-1.compute.internal condition met
+node/ip-192-168-27-144.ap-south-1.compute.internal condition met
+daemonset.apps/k2-prepull created
+Waiting for daemon set "k2-prepull" rollout to finish: 0 of 4 updated pods are available...
+Waiting for daemon set "k2-prepull" rollout to finish: 1 of 4 updated pods are available...
+Waiting for daemon set "k2-prepull" rollout to finish: 2 of 4 updated pods are available...
+Waiting for daemon set "k2-prepull" rollout to finish: 3 of 4 updated pods are available...
+daemon set "k2-prepull" successfully rolled out
+daemonset.apps "k2-prepull" deleted from kube-system namespace
+pod/k2-prepull-52z9q condition met
+pod/k2-prepull-6fsdm condition met
+pod/k2-prepull-7rm2b condition met
+pod/k2-prepull-8qxbk condition met
+[k2-prepull] images present on every node; DaemonSet removed
+[k2-vm] Sun Nov  1 16:01:29 UTC 2026 attempt 1: 0 runs recorded (kampanye-S1)
+[k2] 2026-11-01T16:01:30Z run s1-b01f-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b01f-p1-cpu-hidup
+[k2] 2026-11-01T16:02:11Z   RESET_WAIT 120 s
+[k2] 2026-11-01T16:04:34Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T16:06:35Z   random delay 8.099 s
+[k2] 2026-11-01T16:20:41Z   done in 1149 s; DQ True
+[k2] 2026-11-01T16:20:41Z run s1-b01f-p2-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b01f-p2-dilayani-hidup
+[k2] 2026-11-01T16:21:26Z   RESET_WAIT 120 s
+[k2] 2026-11-01T16:23:49Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T16:25:50Z   random delay 8.437 s
+[k2] 2026-11-01T16:39:52Z   done in 1148 s; DQ True
+[k2] 2026-11-01T16:39:52Z run s1-b01f-p3-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b01f-p3-cpu-mati
+[k2] 2026-11-01T16:40:37Z   RESET_WAIT 120 s
+[k2] 2026-11-01T16:42:59Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T16:45:00Z   random delay 13.305 s
+[k2] 2026-11-01T16:59:06Z   done in 1152 s; DQ True
+[k2] 2026-11-01T16:59:06Z run s1-b01f-p4-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b01f-p4-laju-hidup
+[k2] 2026-11-01T16:59:47Z   RESET_WAIT 120 s
+[k2] 2026-11-01T17:02:10Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T17:04:11Z   random delay 3.938 s
+[k2] 2026-11-01T17:18:12Z   done in 1143 s; DQ True
+[k2] 2026-11-01T17:18:12Z run s1-b01f-p5-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b01f-p5-b1-mati
+[k2] 2026-11-01T17:18:52Z   RESET_WAIT 120 s
+[k2] 2026-11-01T17:21:13Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T17:23:14Z   random delay 13.578 s
+[k2] 2026-11-01T17:37:33Z   done in 1160 s; DQ True
+[k2] 2026-11-01T17:37:33Z run s1-b01f-p6-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b01f-p6-b1-hidup
+[k2] 2026-11-01T17:38:17Z   RESET_WAIT 120 s
+[k2] 2026-11-01T17:40:37Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T17:42:39Z   random delay 1.205 s
+[k2] 2026-11-01T17:56:33Z   done in 1138 s; DQ True
+[k2] 2026-11-01T17:56:33Z run s1-b01f-p7-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b01f-p7-laju-mati
+[k2] 2026-11-01T17:57:14Z   RESET_WAIT 120 s
+[k2] 2026-11-01T17:59:37Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T18:01:38Z   random delay 12.573 s
+[k2] 2026-11-01T18:15:45Z   done in 1150 s; DQ True
+[k2] 2026-11-01T18:15:45Z run s1-b01f-p8-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b01f-p8-laju-mati-t
+[k2] 2026-11-01T18:16:26Z   RESET_WAIT 120 s
+[k2] 2026-11-01T18:18:49Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T18:20:50Z   random delay 8.244 s
+[k2] 2026-11-01T18:35:06Z   done in 1159 s; DQ True
+[k2] 2026-11-01T18:35:06Z block 1 complete
+[k2] 2026-11-01T18:35:06Z run s1-b02f-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b02f-p1-cpu-hidup
+[k2] 2026-11-01T18:35:47Z   RESET_WAIT 120 s
+[k2] 2026-11-01T18:38:10Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T18:40:11Z   random delay 7.886 s
+[k2] 2026-11-01T18:54:12Z   done in 1144 s; DQ True
+[k2] 2026-11-01T18:54:12Z run s1-b02f-p2-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b02f-p2-laju-mati
+[k2] 2026-11-01T18:54:53Z   RESET_WAIT 120 s
+[k2] 2026-11-01T18:57:16Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T18:59:17Z   random delay 14.904 s
+[k2] 2026-11-01T19:13:39Z   done in 1164 s; DQ True
+[k2] 2026-11-01T19:13:39Z run s1-b02f-p3-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b02f-p3-laju-hidup
+[k2] 2026-11-01T19:14:23Z   RESET_WAIT 120 s
+[k2] 2026-11-01T19:16:46Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T19:18:47Z   random delay 11.072 s
+[k2] 2026-11-01T19:32:53Z   done in 1153 s; DQ True
+[k2] 2026-11-01T19:32:53Z run s1-b02f-p4-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b02f-p4-b1-hidup
+[k2] 2026-11-01T19:33:37Z   RESET_WAIT 120 s
+[k2] 2026-11-01T19:35:57Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T19:37:59Z   random delay 8.756 s
+[k2] 2026-11-01T19:52:01Z   done in 1146 s; DQ True
+[k2] 2026-11-01T19:52:01Z run s1-b02f-p5-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b02f-p5-b1-mati
+[k2] 2026-11-01T19:52:45Z   RESET_WAIT 120 s
+[k2] 2026-11-01T19:55:05Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T19:57:06Z   random delay 11.482 s
+[k2] 2026-11-01T20:11:24Z   done in 1161 s; DQ True
+[k2] 2026-11-01T20:11:24Z run s1-b02f-p6-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b02f-p6-laju-mati-t
+[k2] 2026-11-01T20:12:06Z   RESET_WAIT 120 s
+[k2] 2026-11-01T20:14:29Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T20:16:30Z   random delay 7.032 s
+[k2] 2026-11-01T20:30:44Z   done in 1158 s; DQ True
+[k2] 2026-11-01T20:30:44Z run s1-b02f-p7-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b02f-p7-cpu-mati
+[k2] 2026-11-01T20:31:29Z   RESET_WAIT 120 s
+[k2] 2026-11-01T20:33:52Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T20:35:53Z   random delay 12.024 s
+[k2] 2026-11-01T20:49:58Z   done in 1151 s; DQ True
+[k2] 2026-11-01T20:49:58Z run s1-b02f-p8-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b02f-p8-dilayani-hidup
+[k2] 2026-11-01T20:50:42Z   RESET_WAIT 120 s
+[k2] 2026-11-01T20:53:05Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T20:55:06Z   random delay 0.091 s
+[k2] 2026-11-01T21:08:57Z   done in 1137 s; DQ True
+[k2] 2026-11-01T21:08:57Z block 2 complete
+[k2] 2026-11-01T21:08:57Z run s1-b03h-p1-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b03h-p1-laju-hidup
+[k2] 2026-11-01T21:09:38Z   RESET_WAIT 120 s
+[k2] 2026-11-01T21:12:01Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T21:14:02Z   random delay 9.706 s
+[k2] 2026-11-01T21:28:04Z   done in 1145 s; DQ True
+[k2] 2026-11-01T21:28:04Z run s1-b03h-p2-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b03h-p2-cpu-hidup
+[k2] 2026-11-01T21:28:48Z   RESET_WAIT 120 s
+[k2] 2026-11-01T21:31:11Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T21:33:12Z   random delay 13.182 s
+[k2] 2026-11-01T21:47:17Z   done in 1151 s; DQ True
+[k2] 2026-11-01T21:47:17Z block 3 complete
+[k2] 2026-11-01T21:47:17Z run s1-b04h-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b04h-p1-cpu-hidup
+[k2] 2026-11-01T21:48:02Z   RESET_WAIT 120 s
+[k2] 2026-11-01T21:50:25Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T21:52:25Z   random delay 3.190 s
+[k2] 2026-11-01T22:06:22Z   done in 1142 s; DQ True
+[k2] 2026-11-01T22:06:22Z run s1-b04h-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b04h-p2-laju-hidup
+[k2] 2026-11-01T22:07:02Z   RESET_WAIT 120 s
+[k2] 2026-11-01T22:09:26Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T22:11:26Z   random delay 7.609 s
+[k2] 2026-11-01T22:25:39Z   done in 1155 s; DQ True
+[k2] 2026-11-01T22:25:39Z block 4 complete
+[k2] 2026-11-01T22:25:39Z run s1-b05h-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b05h-p1-cpu-hidup
+[k2] 2026-11-01T22:26:21Z   RESET_WAIT 120 s
+[k2] 2026-11-01T22:28:44Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T22:30:44Z   random delay 9.899 s
+[k2] 2026-11-01T22:44:52Z   done in 1150 s; DQ True
+[k2] 2026-11-01T22:44:52Z run s1-b05h-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b05h-p2-laju-hidup
+[k2] 2026-11-01T22:45:36Z   RESET_WAIT 120 s
+[k2] 2026-11-01T22:47:59Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T22:49:59Z   random delay 3.179 s
+[k2] 2026-11-01T23:03:56Z   done in 1142 s; DQ True
+[k2] 2026-11-01T23:03:56Z block 5 complete
+[k2] 2026-11-01T23:03:56Z run s1-b06f-p1-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b06f-p1-b1-mati
+[k2] 2026-11-01T23:04:37Z   RESET_WAIT 120 s
+[k2] 2026-11-01T23:06:57Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T23:08:58Z   random delay 9.993 s
+[k2] 2026-11-01T23:23:15Z   done in 1157 s; DQ True
+[k2] 2026-11-01T23:23:15Z run s1-b06f-p2-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b06f-p2-cpu-hidup
+[k2] 2026-11-01T23:23:59Z   RESET_WAIT 120 s
+[k2] 2026-11-01T23:26:22Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T23:28:22Z   random delay 5.010 s
+[k2] 2026-11-01T23:42:23Z   done in 1146 s; DQ True
+[k2] 2026-11-01T23:42:23Z run s1-b06f-p3-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b06f-p3-dilayani-hidup
+[k2] 2026-11-01T23:43:04Z   RESET_WAIT 120 s
+[k2] 2026-11-01T23:45:28Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-01T23:47:28Z   random delay 13.303 s
+[k2] 2026-11-02T00:01:47Z   done in 1161 s; DQ True
+[k2] 2026-11-02T00:01:47Z run s1-b06f-p4-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b06f-p4-laju-mati-t
+[k2] 2026-11-02T00:02:28Z   RESET_WAIT 120 s
+[k2] 2026-11-02T00:04:51Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T00:06:51Z   random delay 6.363 s
+[k2] 2026-11-02T00:20:53Z   done in 1144 s; DQ True
+[k2] 2026-11-02T00:20:53Z run s1-b06f-p5-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b06f-p5-cpu-mati
+[k2] 2026-11-02T00:21:34Z   RESET_WAIT 120 s
+[k2] 2026-11-02T00:23:57Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T00:25:57Z   random delay 12.370 s
+[k2] 2026-11-02T00:40:03Z   done in 1148 s; DQ True
+[k2] 2026-11-02T00:40:03Z run s1-b06f-p6-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b06f-p6-laju-mati
+[k2] 2026-11-02T00:40:47Z   RESET_WAIT 120 s
+[k2] 2026-11-02T00:43:10Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T00:45:10Z   random delay 12.594 s
+[k2] 2026-11-02T00:59:27Z   done in 1162 s; DQ True
+[k2] 2026-11-02T00:59:27Z run s1-b06f-p7-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b06f-p7-b1-hidup
+[k2] 2026-11-02T01:00:13Z   RESET_WAIT 120 s
+[k2] 2026-11-02T01:02:33Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T01:04:34Z   random delay 2.976 s
+[k2] 2026-11-02T01:18:33Z   done in 1143 s; DQ True
+[k2] 2026-11-02T01:18:33Z run s1-b06f-p8-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b06f-p8-laju-hidup
+[k2] 2026-11-02T01:19:13Z   RESET_WAIT 120 s
+[k2] 2026-11-02T01:21:37Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T01:23:37Z   random delay 7.557 s
+[k2] 2026-11-02T01:37:49Z   done in 1155 s; DQ True
+[k2] 2026-11-02T01:37:49Z run s1-b06f-p9-dilayani-mati (shipping-rate-service dilayani-mati spike) -> kampanye-S1/runs/s1-b06f-p9-dilayani-mati
+[k2] 2026-11-02T01:38:33Z   RESET_WAIT 120 s
+[k2] 2026-11-02T01:40:56Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T01:42:57Z   random delay 1.683 s
+[k2] 2026-11-02T01:57:00Z   done in 1148 s; DQ True
+[k2] 2026-11-02T01:57:00Z block 6 complete
+[k2] 2026-11-02T01:57:00Z run s1-b07h-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b07h-p1-cpu-hidup
+[k2] 2026-11-02T01:57:44Z   RESET_WAIT 120 s
+[k2] 2026-11-02T02:00:07Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T02:02:08Z   random delay 11.208 s
+[k2] 2026-11-02T02:16:10Z   done in 1149 s; DQ True
+[k2] 2026-11-02T02:16:10Z run s1-b07h-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b07h-p2-laju-hidup
+[k2] 2026-11-02T02:16:54Z   RESET_WAIT 120 s
+[k2] 2026-11-02T02:19:17Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T02:21:18Z   random delay 4.585 s
+[k2] 2026-11-02T02:35:18Z   done in 1146 s; DQ True
+[k2] 2026-11-02T02:35:18Z block 7 complete
+[k2] 2026-11-02T02:35:18Z run s1-b08f-p1-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b08f-p1-b1-hidup
+[k2] 2026-11-02T02:36:00Z   RESET_WAIT 120 s
+[k2] 2026-11-02T02:38:20Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T02:40:21Z   random delay 8.651 s
+[k2] 2026-11-02T02:54:24Z   done in 1144 s; DQ True
+[k2] 2026-11-02T02:54:24Z run s1-b08f-p2-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b08f-p2-laju-mati
+[k2] 2026-11-02T02:55:09Z   RESET_WAIT 120 s
+[k2] 2026-11-02T02:57:32Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T02:59:32Z   random delay 14.901 s
+[k2] 2026-11-02T03:13:52Z   done in 1165 s; DQ True
+[k2] 2026-11-02T03:13:52Z run s1-b08f-p3-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b08f-p3-laju-mati-t
+[k2] 2026-11-02T03:14:36Z   RESET_WAIT 120 s
+[k2] 2026-11-02T03:16:59Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T03:18:59Z   random delay 3.242 s
+[k2] 2026-11-02T03:33:08Z   done in 1154 s; DQ True
+[k2] 2026-11-02T03:33:08Z run s1-b08f-p4-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b08f-p4-b1-mati
+[k2] 2026-11-02T03:33:49Z   RESET_WAIT 120 s
+[k2] 2026-11-02T03:36:09Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T03:38:10Z   random delay 2.514 s
+[k2] 2026-11-02T03:52:19Z   done in 1149 s; DQ True
+[k2] 2026-11-02T03:52:19Z run s1-b08f-p5-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b08f-p5-dilayani-hidup
+[k2] 2026-11-02T03:52:59Z   RESET_WAIT 120 s
+[k2] 2026-11-02T03:55:23Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T03:57:24Z   random delay 11.323 s
+[k2] 2026-11-02T04:11:29Z   done in 1148 s; DQ True
+[k2] 2026-11-02T04:11:29Z run s1-b08f-p6-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b08f-p6-laju-hidup
+[k2] 2026-11-02T04:12:14Z   RESET_WAIT 120 s
+[k2] 2026-11-02T04:14:37Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T04:16:38Z   random delay 1.575 s
+[k2] 2026-11-02T04:30:46Z   done in 1155 s; DQ True
+[k2] 2026-11-02T04:30:46Z run s1-b08f-p7-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b08f-p7-cpu-hidup
+[k2] 2026-11-02T04:31:30Z   RESET_WAIT 120 s
+[k2] 2026-11-02T04:33:52Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T04:35:53Z   random delay 1.472 s
+[k2] 2026-11-02T04:49:50Z   done in 1141 s; DQ True
+[k2] 2026-11-02T04:49:50Z run s1-b08f-p8-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b08f-p8-cpu-mati
+[k2] 2026-11-02T04:50:35Z   RESET_WAIT 120 s
+[k2] 2026-11-02T04:52:58Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T04:54:58Z   random delay 6.223 s
+[k2] 2026-11-02T05:08:56Z   done in 1144 s; DQ True
+[k2] 2026-11-02T05:08:56Z block 8 complete
+[k2] 2026-11-02T05:08:56Z run s1-b09f-p1-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b09f-p1-cpu-mati
+[k2] 2026-11-02T05:09:38Z   RESET_WAIT 120 s
+[k2] 2026-11-02T05:12:01Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T05:14:02Z   random delay 5.780 s
+[k2] 2026-11-02T05:28:04Z   done in 1145 s; DQ True
+[k2] 2026-11-02T05:28:04Z run s1-b09f-p2-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b09f-p2-b1-mati
+[k2] 2026-11-02T05:28:45Z   RESET_WAIT 120 s
+[k2] 2026-11-02T05:31:05Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T05:33:06Z   random delay 9.717 s
+[k2] 2026-11-02T05:47:10Z   done in 1144 s; DQ True
+[k2] 2026-11-02T05:47:10Z run s1-b09f-p3-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b09f-p3-laju-mati
+[k2] 2026-11-02T05:47:53Z   RESET_WAIT 120 s
+[k2] 2026-11-02T05:50:17Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T05:52:18Z   random delay 8.037 s
+[k2] 2026-11-02T06:06:33Z   done in 1162 s; DQ True
+[k2] 2026-11-02T06:06:33Z run s1-b09f-p4-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b09f-p4-dilayani-hidup
+[k2] 2026-11-02T06:07:18Z   RESET_WAIT 120 s
+[k2] 2026-11-02T06:09:41Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T06:11:42Z   random delay 10.222 s
+[k2] 2026-11-02T06:25:48Z   done in 1152 s; DQ True
+[k2] 2026-11-02T06:25:48Z run s1-b09f-p5-dilayani-mati (shipping-rate-service dilayani-mati spike) -> kampanye-S1/runs/s1-b09f-p5-dilayani-mati
+[k2] 2026-11-02T06:26:29Z   RESET_WAIT 120 s
+[k2] 2026-11-02T06:28:52Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T06:30:53Z   random delay 10.249 s
+[k2] 2026-11-02T06:44:59Z   done in 1149 s; DQ True
+[k2] 2026-11-02T06:44:59Z run s1-b09f-p6-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b09f-p6-b1-hidup
+[k2] 2026-11-02T06:45:43Z   RESET_WAIT 120 s
+[k2] 2026-11-02T06:48:04Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T06:50:05Z   random delay 11.669 s
+[k2] 2026-11-02T07:04:14Z   done in 1153 s; DQ True
+[k2] 2026-11-02T07:04:14Z run s1-b09f-p7-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b09f-p7-laju-hidup
+[k2] 2026-11-02T07:04:55Z   RESET_WAIT 120 s
+[k2] 2026-11-02T07:07:18Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T07:09:19Z   random delay 9.766 s
+[k2] 2026-11-02T07:23:22Z   done in 1146 s; DQ True
+[k2] 2026-11-02T07:23:22Z run s1-b09f-p8-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b09f-p8-laju-mati-t
+[k2] 2026-11-02T07:24:06Z   RESET_WAIT 120 s
+[k2] 2026-11-02T07:26:29Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T07:28:30Z   random delay 8.105 s
+[k2] 2026-11-02T07:42:46Z   done in 1162 s; DQ True
+[k2] 2026-11-02T07:42:46Z run s1-b09f-p9-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b09f-p9-cpu-hidup
+[k2] 2026-11-02T07:43:30Z   RESET_WAIT 120 s
+[k2] 2026-11-02T07:45:53Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T07:47:54Z   random delay 6.343 s
+[k2] 2026-11-02T08:01:56Z   done in 1148 s; DQ True
+[k2] 2026-11-02T08:01:56Z block 9 complete
+[k2] 2026-11-02T08:01:56Z run s1-b10f-p1-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b10f-p1-cpu-mati
+[k2] 2026-11-02T08:02:37Z   RESET_WAIT 120 s
+[k2] 2026-11-02T08:05:00Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T08:07:01Z   random delay 2.417 s
+[k2] 2026-11-02T08:20:58Z   done in 1140 s; DQ True
+[k2] 2026-11-02T08:20:58Z run s1-b10f-p2-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b10f-p2-b1-hidup
+[k2] 2026-11-02T08:21:39Z   RESET_WAIT 120 s
+[k2] 2026-11-02T08:24:00Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T08:26:01Z   random delay 0.826 s
+[k2] 2026-11-02T08:39:56Z   done in 1136 s; DQ True
+[k2] 2026-11-02T08:39:56Z run s1-b10f-p3-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b10f-p3-laju-hidup
+[k2] 2026-11-02T08:40:41Z   RESET_WAIT 120 s
+[k2] 2026-11-02T08:43:04Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T08:45:05Z   random delay 10.815 s
+[k2] 2026-11-02T08:59:10Z   done in 1151 s; DQ True
+[k2] 2026-11-02T08:59:10Z run s1-b10f-p4-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b10f-p4-b1-mati
+[k2] 2026-11-02T08:59:54Z   RESET_WAIT 120 s
+[k2] 2026-11-02T09:02:14Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T09:04:15Z   random delay 3.966 s
+[k2] 2026-11-02T09:18:25Z   done in 1153 s; DQ True
+[k2] 2026-11-02T09:18:25Z run s1-b10f-p5-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b10f-p5-cpu-hidup
+[k2] 2026-11-02T09:19:09Z   RESET_WAIT 120 s
+[k2] 2026-11-02T09:21:31Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T09:23:32Z   random delay 0.441 s
+[k2] 2026-11-02T09:37:25Z   done in 1138 s; DQ True
+[k2] 2026-11-02T09:37:25Z run s1-b10f-p6-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b10f-p6-laju-mati-t
+[k2] 2026-11-02T09:38:10Z   RESET_WAIT 120 s
+[k2] 2026-11-02T09:40:32Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T09:42:33Z   random delay 2.314 s
+[k2] 2026-11-02T09:56:30Z   done in 1142 s; DQ True
+[k2] 2026-11-02T09:56:30Z run s1-b10f-p7-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b10f-p7-dilayani-hidup
+[k2] 2026-11-02T09:57:15Z   RESET_WAIT 120 s
+[k2] 2026-11-02T09:59:37Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T10:01:38Z   random delay 4.577 s
+[k2] 2026-11-02T10:15:39Z   done in 1147 s; DQ True
+[k2] 2026-11-02T10:15:39Z run s1-b10f-p8-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b10f-p8-laju-mati
+[k2] 2026-11-02T10:16:20Z   RESET_WAIT 120 s
+[k2] 2026-11-02T10:18:43Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T10:20:44Z   random delay 14.606 s
+[k2] 2026-11-02T10:35:06Z   done in 1165 s; DQ True
+[k2] 2026-11-02T10:35:06Z block 10 complete
+[k2] 2026-11-02T10:35:06Z run s1-b11h-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b11h-p1-cpu-hidup
+[k2] 2026-11-02T10:35:49Z   RESET_WAIT 120 s
+[k2] 2026-11-02T10:38:12Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T10:40:13Z   random delay 11.532 s
+[k2] 2026-11-02T10:54:19Z   done in 1151 s; DQ True
+[k2] 2026-11-02T10:54:19Z run s1-b11h-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b11h-p2-laju-hidup
+[k2] 2026-11-02T10:55:03Z   RESET_WAIT 120 s
+[k2] 2026-11-02T10:57:25Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T10:59:26Z   random delay 7.618 s
+[k2] 2026-11-02T11:13:30Z   done in 1149 s; DQ True
+[k2] 2026-11-02T11:13:30Z block 11 complete
+[k2] 2026-11-02T11:13:30Z run s1-b12f-p1-dilayani-mati (shipping-rate-service dilayani-mati spike) -> kampanye-S1/runs/s1-b12f-p1-dilayani-mati
+[k2] 2026-11-02T11:14:15Z   RESET_WAIT 120 s
+[k2] 2026-11-02T11:16:37Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T11:18:38Z   random delay 12.633 s
+[k2] 2026-11-02T11:32:46Z   done in 1153 s; DQ True
+[k2] 2026-11-02T11:32:46Z run s1-b12f-p2-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b12f-p2-cpu-hidup
+[k2] 2026-11-02T11:33:31Z   RESET_WAIT 120 s
+[k2] 2026-11-02T11:35:53Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T11:37:54Z   random delay 4.837 s
+[k2] 2026-11-02T11:51:53Z   done in 1146 s; DQ True
+[k2] 2026-11-02T11:51:53Z run s1-b12f-p3-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b12f-p3-b1-hidup
+[k2] 2026-11-02T11:52:39Z   RESET_WAIT 120 s
+[k2] 2026-11-02T11:54:59Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T11:57:00Z   random delay 7.606 s
+[k2] 2026-11-02T12:11:05Z   done in 1149 s; DQ True
+[k2] 2026-11-02T12:11:05Z run s1-b12f-p4-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b12f-p4-cpu-mati
+[k2] 2026-11-02T12:11:46Z   RESET_WAIT 120 s
+[k2] 2026-11-02T12:14:08Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T12:16:09Z   random delay 5.293 s
+[k2] 2026-11-02T12:30:13Z   done in 1146 s; DQ True
+[k2] 2026-11-02T12:30:13Z run s1-b12f-p5-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b12f-p5-b1-mati
+[k2] 2026-11-02T12:30:57Z   RESET_WAIT 120 s
+[k2] 2026-11-02T12:33:17Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T12:35:18Z   random delay 3.622 s
+[k2] 2026-11-02T12:49:17Z   done in 1142 s; DQ True
+[k2] 2026-11-02T12:49:17Z run s1-b12f-p6-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b12f-p6-laju-hidup
+[k2] 2026-11-02T12:50:02Z   RESET_WAIT 120 s
+[k2] 2026-11-02T12:52:24Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T12:54:25Z   random delay 8.899 s
+[k2] 2026-11-02T13:08:28Z   done in 1149 s; DQ True
+[k2] 2026-11-02T13:08:28Z run s1-b12f-p7-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b12f-p7-dilayani-hidup
+[k2] 2026-11-02T13:09:12Z   RESET_WAIT 120 s
+[k2] 2026-11-02T13:11:35Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T13:13:35Z   random delay 9.273 s
+[k2] 2026-11-02T13:27:41Z   done in 1151 s; DQ True
+[k2] 2026-11-02T13:27:41Z run s1-b12f-p8-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b12f-p8-laju-mati
+[k2] 2026-11-02T13:28:25Z   RESET_WAIT 120 s
+[k2] 2026-11-02T13:30:48Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T13:32:49Z   random delay 7.181 s
+[k2] 2026-11-02T13:46:54Z   done in 1151 s; DQ True
+[k2] 2026-11-02T13:46:54Z run s1-b12f-p9-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b12f-p9-laju-mati-t
+[k2] 2026-11-02T13:47:38Z   RESET_WAIT 120 s
+[k2] 2026-11-02T13:50:01Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T13:52:02Z   random delay 12.827 s
+[k2] 2026-11-02T14:06:13Z   done in 1157 s; DQ True
+[k2] 2026-11-02T14:06:13Z block 12 complete
+[k2] 2026-11-02T14:06:13Z run s1-b13h-p1-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b13h-p1-laju-hidup
+[k2] 2026-11-02T14:06:57Z   RESET_WAIT 120 s
+[k2] 2026-11-02T14:09:21Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T14:11:21Z   random delay 3.419 s
+[k2] 2026-11-02T14:25:19Z   done in 1144 s; DQ True
+[k2] 2026-11-02T14:25:19Z run s1-b13h-p2-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b13h-p2-cpu-hidup
+[k2] 2026-11-02T14:26:03Z   RESET_WAIT 120 s
+[k2] 2026-11-02T14:28:26Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T14:30:27Z   random delay 10.008 s
+[k2] 2026-11-02T14:44:32Z   done in 1151 s; DQ True
+[k2] 2026-11-02T14:44:32Z block 13 complete
+[k2] 2026-11-02T14:44:32Z run s1-b14h-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b14h-p1-cpu-hidup
+[k2] 2026-11-02T14:45:17Z   RESET_WAIT 120 s
+[k2] 2026-11-02T14:47:40Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T14:49:41Z   random delay 9.726 s
+[k2] 2026-11-02T15:03:48Z   done in 1154 s; DQ True
+[k2] 2026-11-02T15:03:48Z run s1-b14h-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b14h-p2-laju-hidup
+[k2] 2026-11-02T15:04:32Z   RESET_WAIT 120 s
+[k2] 2026-11-02T15:06:55Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T15:08:56Z   random delay 7.817 s
+[k2] 2026-11-02T15:22:56Z   done in 1146 s; DQ True
+[k2] 2026-11-02T15:22:56Z block 14 complete
+[k2] 2026-11-02T15:22:56Z run s1-b15f-p1-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b15f-p1-laju-mati-t
+[k2] 2026-11-02T15:23:38Z   RESET_WAIT 120 s
+[k2] 2026-11-02T15:26:01Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T15:28:02Z   random delay 9.619 s
+[k2] 2026-11-02T15:42:20Z   done in 1161 s; DQ True
+[k2] 2026-11-02T15:42:20Z run s1-b15f-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b15f-p2-laju-hidup
+[k2] 2026-11-02T15:43:04Z   RESET_WAIT 120 s
+[k2] 2026-11-02T15:45:27Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T15:47:28Z   random delay 7.973 s
+[k2] 2026-11-02T16:01:33Z   done in 1151 s; DQ True
+[k2] 2026-11-02T16:01:33Z run s1-b15f-p3-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b15f-p3-laju-mati
+[k2] 2026-11-02T16:02:17Z   RESET_WAIT 120 s
+[k2] 2026-11-02T16:04:40Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T16:06:41Z   random delay 6.639 s
+[k2] 2026-11-02T16:20:54Z   done in 1158 s; DQ True
+[k2] 2026-11-02T16:20:54Z run s1-b15f-p4-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b15f-p4-b1-hidup
+[k2] 2026-11-02T16:21:38Z   RESET_WAIT 120 s
+[k2] 2026-11-02T16:23:58Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T16:26:00Z   random delay 13.729 s
+[k2] 2026-11-02T16:40:08Z   done in 1152 s; DQ True
+[k2] 2026-11-02T16:40:08Z run s1-b15f-p5-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b15f-p5-cpu-mati
+[k2] 2026-11-02T16:40:52Z   RESET_WAIT 120 s
+[k2] 2026-11-02T16:43:15Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T16:45:16Z   random delay 8.535 s
+[k2] 2026-11-02T16:59:18Z   done in 1148 s; DQ True
+[k2] 2026-11-02T16:59:18Z run s1-b15f-p6-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b15f-p6-dilayani-hidup
+[k2] 2026-11-02T17:00:03Z   RESET_WAIT 120 s
+[k2] 2026-11-02T17:02:26Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T17:04:27Z   random delay 2.908 s
+[k2] 2026-11-02T17:18:25Z   done in 1144 s; DQ True
+[k2] 2026-11-02T17:18:25Z run s1-b15f-p7-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b15f-p7-b1-mati
+[k2] 2026-11-02T17:19:09Z   RESET_WAIT 120 s
+[k2] 2026-11-02T17:21:29Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T17:23:31Z   random delay 1.229 s
+[k2] 2026-11-02T17:37:24Z   done in 1137 s; DQ True
+[k2] 2026-11-02T17:37:24Z run s1-b15f-p8-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b15f-p8-cpu-hidup
+[k2] 2026-11-02T17:38:08Z   RESET_WAIT 120 s
+[k2] 2026-11-02T17:40:31Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T17:42:32Z   random delay 1.085 s
+[k2] 2026-11-02T17:56:28Z   done in 1142 s; DQ True
+[k2] 2026-11-02T17:56:28Z block 15 complete
+[k2] 2026-11-02T17:56:28Z run s1-b16f-p1-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b16f-p1-b1-hidup
+[k2] 2026-11-02T17:57:12Z   RESET_WAIT 120 s
+[k2] 2026-11-02T17:59:33Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T18:01:35Z   random delay 5.097 s
+[k2] 2026-11-02T18:15:34Z   done in 1143 s; DQ True
+[k2] 2026-11-02T18:15:34Z run s1-b16f-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b16f-p2-laju-hidup
+[k2] 2026-11-02T18:16:18Z   RESET_WAIT 120 s
+[k2] 2026-11-02T18:18:41Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T18:20:42Z   random delay 1.746 s
+[k2] 2026-11-02T18:34:39Z   done in 1143 s; DQ True
+[k2] 2026-11-02T18:34:39Z run s1-b16f-p3-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b16f-p3-cpu-mati
+[k2] 2026-11-02T18:35:24Z   RESET_WAIT 120 s
+[k2] 2026-11-02T18:37:47Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T18:39:48Z   random delay 12.502 s
+[k2] 2026-11-02T18:53:54Z   done in 1153 s; DQ True
+[k2] 2026-11-02T18:53:54Z run s1-b16f-p4-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b16f-p4-laju-mati
+[k2] 2026-11-02T18:54:38Z   RESET_WAIT 120 s
+[k2] 2026-11-02T18:57:02Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T18:59:03Z   random delay 4.417 s
+[k2] 2026-11-02T19:13:04Z   done in 1147 s; DQ True
+[k2] 2026-11-02T19:13:04Z run s1-b16f-p5-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b16f-p5-b1-mati
+[k2] 2026-11-02T19:13:47Z   RESET_WAIT 120 s
+[k2] 2026-11-02T19:16:07Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T19:18:08Z   random delay 12.570 s
+[k2] 2026-11-02T19:32:28Z   done in 1162 s; DQ True
+[k2] 2026-11-02T19:32:28Z run s1-b16f-p6-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b16f-p6-laju-mati-t
+[k2] 2026-11-02T19:33:12Z   RESET_WAIT 120 s
+[k2] 2026-11-02T19:35:36Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T19:37:36Z   random delay 5.932 s
+[k2] 2026-11-02T19:51:36Z   done in 1147 s; DQ True
+[k2] 2026-11-02T19:51:36Z run s1-b16f-p7-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b16f-p7-dilayani-hidup
+[k2] 2026-11-02T19:52:21Z   RESET_WAIT 120 s
+[k2] 2026-11-02T19:54:44Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T19:56:44Z   random delay 12.878 s
+[k2] 2026-11-02T20:10:52Z   done in 1153 s; DQ True
+[k2] 2026-11-02T20:10:52Z run s1-b16f-p8-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b16f-p8-cpu-hidup
+[k2] 2026-11-02T20:11:36Z   RESET_WAIT 120 s
+[k2] 2026-11-02T20:13:58Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T20:15:59Z   random delay 11.852 s
+[k2] 2026-11-02T20:30:04Z   done in 1148 s; DQ True
+[k2] 2026-11-02T20:30:04Z block 16 complete
+[k2] 2026-11-02T20:30:04Z run s1-b17h-p1-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b17h-p1-laju-hidup
+[k2] 2026-11-02T20:30:44Z   RESET_WAIT 120 s
+[k2] 2026-11-02T20:33:07Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T20:35:08Z   random delay 6.999 s
+[k2] 2026-11-02T20:49:19Z   done in 1153 s; DQ True
+[k2] 2026-11-02T20:49:19Z run s1-b17h-p2-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b17h-p2-cpu-hidup
+[k2] 2026-11-02T20:50:00Z   RESET_WAIT 120 s
+[k2] 2026-11-02T20:52:23Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T20:54:24Z   random delay 11.063 s
+[k2] 2026-11-02T21:08:27Z   done in 1146 s; DQ True
+[k2] 2026-11-02T21:08:27Z block 17 complete
+[k2] 2026-11-02T21:08:27Z run s1-b18h-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b18h-p1-cpu-hidup
+[k2] 2026-11-02T21:09:11Z   RESET_WAIT 120 s
+[k2] 2026-11-02T21:11:33Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T21:13:34Z   random delay 12.992 s
+[k2] 2026-11-02T21:27:39Z   done in 1150 s; DQ True
+[k2] 2026-11-02T21:27:39Z run s1-b18h-p2-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b18h-p2-laju-hidup
+[k2] 2026-11-02T21:28:24Z   RESET_WAIT 120 s
+[k2] 2026-11-02T21:30:46Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T21:32:47Z   random delay 1.287 s
+[k2] 2026-11-02T21:46:44Z   done in 1142 s; DQ True
+[k2] 2026-11-02T21:46:44Z block 18 complete
+[k2] 2026-11-02T21:46:44Z run s1-b19f-p1-cpu-hidup (shipping-rate-service cpu-hidup spike) -> kampanye-S1/runs/s1-b19f-p1-cpu-hidup
+[k2] 2026-11-02T21:47:28Z   RESET_WAIT 120 s
+[k2] 2026-11-02T21:49:50Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T21:51:51Z   random delay 9.166 s
+[k2] 2026-11-02T22:05:54Z   done in 1148 s; DQ True
+[k2] 2026-11-02T22:05:54Z run s1-b19f-p2-cpu-mati (shipping-rate-service cpu-mati spike) -> kampanye-S1/runs/s1-b19f-p2-cpu-mati
+[k2] 2026-11-02T22:06:39Z   RESET_WAIT 120 s
+[k2] 2026-11-02T22:09:01Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T22:11:02Z   random delay 1.871 s
+[k2] 2026-11-02T22:24:59Z   done in 1143 s; DQ True
+[k2] 2026-11-02T22:24:59Z run s1-b19f-p3-laju-mati-t (shipping-rate-service laju-mati-t spike) -> kampanye-S1/runs/s1-b19f-p3-laju-mati-t
+[k2] 2026-11-02T22:25:40Z   RESET_WAIT 120 s
+[k2] 2026-11-02T22:28:04Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T22:30:05Z   random delay 0.885 s
+[k2] 2026-11-02T22:44:12Z   done in 1151 s; DQ True
+[k2] 2026-11-02T22:44:12Z run s1-b19f-p4-laju-mati (shipping-rate-service laju-mati spike) -> kampanye-S1/runs/s1-b19f-p4-laju-mati
+[k2] 2026-11-02T22:44:53Z   RESET_WAIT 120 s
+[k2] 2026-11-02T22:47:16Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T22:49:17Z   random delay 3.974 s
+[k2] 2026-11-02T23:03:18Z   done in 1144 s; DQ True
+[k2] 2026-11-02T23:03:18Z run s1-b19f-p5-laju-hidup (shipping-rate-service laju-hidup spike) -> kampanye-S1/runs/s1-b19f-p5-laju-hidup
+[k2] 2026-11-02T23:04:02Z   RESET_WAIT 120 s
+[k2] 2026-11-02T23:06:24Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T23:08:25Z   random delay 10.549 s
+[k2] 2026-11-02T23:22:30Z   done in 1150 s; DQ True
+[k2] 2026-11-02T23:22:30Z run s1-b19f-p6-b1-hidup (shipping-rate-service b1-hidup spike) -> kampanye-S1/runs/s1-b19f-p6-b1-hidup
+[k2] 2026-11-02T23:23:14Z   RESET_WAIT 120 s
+[k2] 2026-11-02T23:25:34Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T23:27:35Z   random delay 6.639 s
+[k2] 2026-11-02T23:41:35Z   done in 1143 s; DQ True
+[k2] 2026-11-02T23:41:35Z run s1-b19f-p7-dilayani-hidup (shipping-rate-service dilayani-hidup spike) -> kampanye-S1/runs/s1-b19f-p7-dilayani-hidup
+[k2] 2026-11-02T23:42:20Z   RESET_WAIT 120 s
+[k2] 2026-11-02T23:44:42Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-02T23:46:43Z   random delay 6.737 s
+[k2] 2026-11-03T00:00:43Z   done in 1146 s; DQ True
+[k2] 2026-11-03T00:00:43Z run s1-b19f-p8-b1-mati (shipping-rate-service b1-mati spike) -> kampanye-S1/runs/s1-b19f-p8-b1-mati
+[k2] 2026-11-03T00:01:25Z   RESET_WAIT 120 s
+[k2] 2026-11-03T00:03:46Z   STABILIZE_WAIT 120 s
+[k2] 2026-11-03T00:05:47Z   random delay 8.793 s
+[k2] 2026-11-03T00:20:03Z   done in 1157 s; DQ True
+[k2] 2026-11-03T00:20:03Z block 19 complete
+[k2-vm] Tue Nov  3 00:20:03 UTC 2026 runner exited with 0
+[k2-vm] Tue Nov  3 00:20:03 UTC 2026 finished
+-rw-rw-r-- 1 ubuntu ubuntu 533912750 Nov  3 00:20 /home/ubuntu/kampanye-S1-results.tgz
+No resources found in ecommerce namespace.
++ aws eks update-nodegroup-config --region ap-south-1 --cluster-name k2 --nodegroup-name infra --scaling-config minSize=0\,maxSize=1\,desiredSize=0
+{
+    "update": {
+        "id": "f51eb3cf-735c-343b-912f-4b789cd8081d",
+        "status": "InProgress",
+        "type": "ConfigUpdate",
+        "params": [
+            {
+                "type": "MinSize",
+                "value": "0"
+            },
+            {
+                "type": "MaxSize",
+                "value": "1"
+            },
+            {
+                "type": "DesiredSize",
+                "value": "0"
+            }
+        ],
+        "createdAt": "2026-11-03T00:20:38.529000+00:00",
+        "errors": []
+    }
+}
++ aws eks update-nodegroup-config --region ap-south-1 --cluster-name k2 --nodegroup-name sut --scaling-config minSize=0\,maxSize=1\,desiredSize=0
+{
+    "update": {
+        "id": "17e65f64-444c-376e-a87a-b11ea16c70fa",
+        "status": "InProgress",
+        "type": "ConfigUpdate",
+        "params": [
+            {
+                "type": "MinSize",
+                "value": "0"
+            },
+            {
+                "type": "MaxSize",
+                "value": "1"
+            },
+            {
+                "type": "DesiredSize",
+                "value": "0"
+            }
+        ],
+        "createdAt": "2026-11-03T00:20:39.593000+00:00",
+        "errors": []
+    }
+}
++ aws eks update-nodegroup-config --region ap-south-1 --cluster-name k2 --nodegroup-name load --scaling-config minSize=0\,maxSize=1\,desiredSize=0
+{
+    "update": {
+        "id": "4aa71108-28e4-3c0a-87be-c112f4eb3146",
+        "status": "InProgress",
+        "type": "ConfigUpdate",
+        "params": [
+            {
+                "type": "MinSize",
+                "value": "0"
+            },
+            {
+                "type": "MaxSize",
+                "value": "1"
+            },
+            {
+                "type": "DesiredSize",
+                "value": "0"
+            }
+        ],
+        "createdAt": "2026-11-03T00:20:40.889000+00:00",
+        "errors": []
+    }
+}
++ aws eks update-nodegroup-config --region ap-south-1 --cluster-name k2 --nodegroup-name deps --scaling-config minSize=0\,maxSize=1\,desiredSize=0
+{
+    "update": {
+        "id": "8e64e165-c65e-3a44-a3d5-90b9619cf4a7",
+        "status": "InProgress",
+        "type": "ConfigUpdate",
+        "params": [
+            {
+                "type": "MinSize",
+                "value": "0"
+            },
+            {
+                "type": "MaxSize",
+                "value": "1"
+            },
+            {
+                "type": "DesiredSize",
+                "value": "0"
+            }
+        ],
+        "createdAt": "2026-11-03T00:20:42.449000+00:00",
+        "errors": []
+    }
+}
++ aws eks wait nodegroup-active --region ap-south-1 --cluster-name k2 --nodegroup-name infra
++ aws eks wait nodegroup-active --region ap-south-1 --cluster-name k2 --nodegroup-name sut
++ aws eks wait nodegroup-active --region ap-south-1 --cluster-name k2 --nodegroup-name load
++ aws eks wait nodegroup-active --region ap-south-1 --cluster-name k2 --nodegroup-name deps

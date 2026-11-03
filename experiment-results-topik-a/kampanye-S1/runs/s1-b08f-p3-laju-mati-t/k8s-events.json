@@ -1,0 +1,122 @@
+[
+ {
+  "t": 1793589272.0,
+  "type": "Normal",
+  "reason": "Killing",
+  "object": "Pod/shipping-rate-service-7b5ffb7bcb-fjklb",
+  "message": "Stopping container shipping-rate-service",
+  "count": 1
+ },
+ {
+  "t": 1793589398.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/shipping-rate-service-6bc59c4b45-mm766",
+  "message": "Container image \"<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793589398.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/shipping-rate-service-6bc59c4b45-mm766",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793589398.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/shipping-rate-service-6bc59c4b45-mm766",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793589398.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "ReplicaSet/shipping-rate-service-6bc59c4b45",
+  "message": "Created pod: shipping-rate-service-6bc59c4b45-mm766",
+  "count": 1
+ },
+ {
+  "t": 1793589398.0,
+  "type": "Normal",
+  "reason": "ScalingReplicaSet",
+  "object": "Deployment/shipping-rate-service",
+  "message": "Scaled up replica set shipping-rate-service-6bc59c4b45 from 0 to 1",
+  "count": 1
+ },
+ {
+  "t": 1793589398.248691,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/shipping-rate-service-6bc59c4b45-mm766",
+  "message": "Successfully assigned ecommerce/shipping-rate-service-6bc59c4b45-mm766 to ip-192-168-27-144.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793589551.0,
+  "type": "Normal",
+  "reason": "SuccessfulCreate",
+  "object": "Job/k6-k2-s1-b08f-p3-laju-mati-t",
+  "message": "Created pod: k6-k2-s1-b08f-p3-laju-mati-t-t4c8b",
+  "count": 1
+ },
+ {
+  "t": 1793589551.862174,
+  "type": "Normal",
+  "reason": "Scheduled",
+  "object": "Pod/k6-k2-s1-b08f-p3-laju-mati-t-t4c8b",
+  "message": "Successfully assigned ecommerce/k6-k2-s1-b08f-p3-laju-mati-t-t4c8b to ip-192-168-18-244.ap-south-1.compute.internal",
+  "count": null
+ },
+ {
+  "t": 1793589552.0,
+  "type": "Normal",
+  "reason": "Pulled",
+  "object": "Pod/k6-k2-s1-b08f-p3-laju-mati-t-t4c8b",
+  "message": "Container image \"grafana/k6:0.46.0\" already present on machine and can be accessed by the pod",
+  "count": 1
+ },
+ {
+  "t": 1793589552.0,
+  "type": "Normal",
+  "reason": "Created",
+  "object": "Pod/k6-k2-s1-b08f-p3-laju-mati-t-t4c8b",
+  "message": "Container created",
+  "count": 1
+ },
+ {
+  "t": 1793589552.0,
+  "type": "Normal",
+  "reason": "Started",
+  "object": "Pod/k6-k2-s1-b08f-p3-laju-mati-t-t4c8b",
+  "message": "Container started",
+  "count": 1
+ },
+ {
+  "t": 1793589953.0,
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "object": "Pod/shipping-rate-service-6bc59c4b45-mm766",
+  "message": "Liveness probe failed: Get \"http://192.168.12.107:8006/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  "count": 5
+ },
+ {
+  "t": 1793590010.0,
+  "type": "Warning",
+  "reason": "Unhealthy",
+  "object": "Pod/shipping-rate-service-6bc59c4b45-mm766",
+  "message": "Readiness probe failed: Get \"http://192.168.12.107:8006/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  "count": 21
+ },
+ {
+  "t": 1793590298.0,
+  "type": "Normal",
+  "reason": "Completed",
+  "object": "Job/k6-k2-s1-b08f-p3-laju-mati-t",
+  "message": "Job completed",
+  "count": 1
+ }
+]

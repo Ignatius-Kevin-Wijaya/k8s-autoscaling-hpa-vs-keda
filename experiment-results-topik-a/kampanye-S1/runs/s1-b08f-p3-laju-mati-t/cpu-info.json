@@ -1,0 +1,38 @@
+{
+ "ip-192-168-2-87.ap-south-1.compute.internal": {
+  "pool": "infra",
+  "machine_type": "m6a.xlarge",
+  "model_name": [
+   "AMD EPYC 7R13 Processor"
+  ],
+  "processors": 4,
+  "threads_per_core": 2
+ },
+ "ip-192-168-27-144.ap-south-1.compute.internal": {
+  "pool": "sut",
+  "machine_type": "m6a.2xlarge",
+  "model_name": [
+   "AMD EPYC 7R13 Processor"
+  ],
+  "processors": 8,
+  "threads_per_core": 2
+ },
+ "ip-192-168-18-192.ap-south-1.compute.internal": {
+  "pool": "deps",
+  "machine_type": "m6a.large",
+  "model_name": [
+   "AMD EPYC 7R13 Processor"
+  ],
+  "processors": 2,
+  "threads_per_core": 2
+ },
+ "ip-192-168-18-244.ap-south-1.compute.internal": {
+  "pool": "load",
+  "machine_type": "m6a.large",
+  "model_name": [
+   "AMD EPYC 7R13 Processor"
+  ],
+  "processors": 2,
+  "threads_per_core": 2
+ }
+}

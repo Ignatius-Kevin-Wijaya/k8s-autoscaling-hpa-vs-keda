@@ -1,0 +1,2 @@
+time="2026-11-02T18:01:50Z" level=info msg="OPENLOOP_CONFIG service=shipping-rate-service pattern=spike base_rate=9 peak_rate=67.5 timeout=5s vu_factor=1.5 time_unit=10s openloop_spike:ramping-arrival-rate:vus=507/507" source=console
+time="2026-11-02T18:01:50Z" level=info msg="SCENARIO_START name=openloop_spike start_ms=1793642510528" source=console

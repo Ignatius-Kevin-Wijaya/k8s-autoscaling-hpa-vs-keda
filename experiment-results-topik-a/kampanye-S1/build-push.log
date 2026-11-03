@@ -1,0 +1,131 @@
+### 2026-11-01T14:44:59Z K2_AWS_APPLY=1 scripts/k2/aws/build-push.sh experiment-results-topik-a-eks/kampanye-S1
++ bash -c aws\ ecr\ get-login-password\ --region\ ap-south-1\ \|\ docker\ login\ --username\ AWS\ --password-stdin\ <AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com
+
+WARNING! Your credentials are stored unencrypted in '/home/kevin/.docker/config.json'.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/go/credential-store/
+
+Login Succeeded
+  ECR repository k2/shipping-rate-service exists
++ docker tag k2-local/shipping-rate-service:783d7d3a9b33 <AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service:783d7d3a9b33
++ docker push <AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service:783d7d3a9b33
+The push refers to repository [<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service]
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+f2be67225471: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+90d47cf54851: Waiting
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+f2be67225471: Waiting
+90d47cf54851: Waiting
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+90d47cf54851: Waiting
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+f2be67225471: Waiting
+90d47cf54851: Waiting
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+f2be67225471: Waiting
+90d47cf54851: Waiting
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+f2be67225471: Waiting
+90d47cf54851: Waiting
+44136fa355b3: Waiting
+c1adcd159bab: Waiting
+f2be67225471: Waiting
+90d47cf54851: Waiting
+564f5caf2005: Waiting
+aa6668edbaa0: Waiting
+44136fa355b3: Already exists
+90d47cf54851: Layer already exists
+537e2473ff1e: Waiting
+b0aec4a98ced: Waiting
+c1adcd159bab: Already exists
+f2be67225471: Layer already exists
+6d9af71a343e: Waiting
+537e2473ff1e: Waiting
+b0aec4a98ced: Waiting
+6d9af71a343e: Waiting
+564f5caf2005: Waiting
+aa6668edbaa0: Waiting
+fc811ca62022: Waiting
+6d9af71a343e: Layer already exists
+564f5caf2005: Layer already exists
+aa6668edbaa0: Layer already exists
+2256bf083720: Waiting
+537e2473ff1e: Layer already exists
+b0aec4a98ced: Layer already exists
+fc811ca62022: Waiting
+2256bf083720: Layer already exists
+fc811ca62022: Layer already exists
+783d7d3a9b33: digest: sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a size: 856
+  ECR repository k2/carrier-mock-service exists
++ docker tag k2-local/carrier-mock-service:f3eddd884d48 <AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service:f3eddd884d48
++ docker push <AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service:f3eddd884d48
+The push refers to repository [<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service]
+44136fa355b3: Waiting
+d9edeccb23cd: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+d9edeccb23cd: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+d9edeccb23cd: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+d9edeccb23cd: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+d9edeccb23cd: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+d9edeccb23cd: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+d9edeccb23cd: Waiting
+90d47cf54851: Waiting
+f2be67225471: Waiting
+44136fa355b3: Waiting
+d9edeccb23cd: Already exists
+90d47cf54851: Waiting
+f2be67225471: Waiting
+6d9af71a343e: Waiting
+b0aec4a98ced: Waiting
+b5d251e5812f: Waiting
+dd4630945db5: Waiting
+44136fa355b3: Already exists
+53b504b56c62: Waiting
+90d47cf54851: Layer already exists
+f2be67225471: Layer already exists
+6d9af71a343e: Waiting
+b0aec4a98ced: Waiting
+6d9af71a343e: Layer already exists
+b0aec4a98ced: Layer already exists
+b5d251e5812f: Waiting
+dd4630945db5: Waiting
+7cae57170fd4: Waiting
+53b504b56c62: Waiting
+fccb4e54ff68: Waiting
+b5d251e5812f: Layer already exists
+dd4630945db5: Layer already exists
+7cae57170fd4: Waiting
+53b504b56c62: Layer already exists
+fccb4e54ff68: Waiting
+7cae57170fd4: Layer already exists
+fccb4e54ff68: Layer already exists
+f3eddd884d48: digest: sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10 size: 856
+### 2026-11-01T14:45:12Z rc=0

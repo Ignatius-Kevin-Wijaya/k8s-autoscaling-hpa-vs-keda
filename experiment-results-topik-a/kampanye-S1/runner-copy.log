@@ -1,0 +1,8 @@
+### 2026-11-01T14:45:45Z K2_AWS_APPLY=1 scripts/k2/aws/runner-vm.sh copy
++ aws ec2 describe-instances --region ap-south-1 --filters Name=tag:Name\,Values=k2-runner Name=instance-state-name\,Values=running --query Reservations\[0\].Instances\[0\].PublicIpAddress --output text
++ ssh -i /home/kevin/.ssh/k2-runner ubuntu@3.109.216.248 mkdir\ -p\ ~/e-commerce/backend/services
++ scp -i /home/kevin/.ssh/k2-runner -r /mnt/c/Projects/e-commerce/infrastructure /mnt/c/Projects/e-commerce/scripts ubuntu@3.109.216.248:\~/e-commerce/
++ scp -i /home/kevin/.ssh/k2-runner -r /mnt/c/Projects/e-commerce/backend/services/shipping-rate-service ubuntu@3.109.216.248:\~/e-commerce/backend/services/
++ scp -i /home/kevin/.ssh/k2-runner -r /mnt/c/Projects/e-commerce/backend/services/carrier-mock-service ubuntu@3.109.216.248:\~/e-commerce/backend/services/
++ ssh -i /home/kevin/.ssh/k2-runner ubuntu@3.109.216.248 rm\ -f\ ~/e-commerce/scripts/k2/aws/aws.env\ ~/e-commerce/scripts/k2/gke/gke.env
+### 2026-11-01T14:49:17Z rc=0

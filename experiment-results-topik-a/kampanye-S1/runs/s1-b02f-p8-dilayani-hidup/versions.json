@@ -1,0 +1,296 @@
+{
+ "kubernetes": {
+  "clientVersion": {
+   "major": "1",
+   "minor": "35",
+   "gitVersion": "v1.35.9",
+   "gitCommit": "329000efd0b26bd78155e51e4df449130f0fca00",
+   "gitTreeState": "clean",
+   "buildDate": "2026-09-23T17:10:40Z",
+   "goVersion": "go1.26.8",
+   "compiler": "gc",
+   "platform": "linux/amd64"
+  },
+  "kustomizeVersion": "v5.7.1",
+  "serverVersion": {
+   "major": "1",
+   "minor": "35",
+   "emulationMajor": "1",
+   "emulationMinor": "35",
+   "minCompatibilityMajor": "1",
+   "minCompatibilityMinor": "34",
+   "gitVersion": "v1.35.9-eks-577a51e",
+   "gitCommit": "2a0fce3230f0deb44a476e2562dc1dc60c99ddc0",
+   "gitTreeState": "clean",
+   "buildDate": "2026-10-23T21:08:23Z",
+   "goVersion": "go1.26.10",
+   "compiler": "gc",
+   "platform": "linux/amd64"
+  }
+ },
+ "nodes": [
+  {
+   "name": "ip-192-168-18-192.ap-south-1.compute.internal",
+   "pool": "deps",
+   "kubelet": "v1.35.8",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "7.0.0-1014-aws",
+   "runtime": "containerd://2.2.1",
+   "allocatable": {
+    "cpu": "1930m",
+    "ephemeral-storage": "72804298221",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "7227640Ki",
+    "pods": "29"
+   },
+   "boot_disk": {
+    "eks.amazonaws.com/nodegroup-image": "ami-039098a23ec4192f1"
+   }
+  },
+  {
+   "name": "ip-192-168-18-244.ap-south-1.compute.internal",
+   "pool": "load",
+   "kubelet": "v1.35.8",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "7.0.0-1014-aws",
+   "runtime": "containerd://2.2.1",
+   "allocatable": {
+    "cpu": "1930m",
+    "ephemeral-storage": "72804298221",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "7227640Ki",
+    "pods": "29"
+   },
+   "boot_disk": {
+    "eks.amazonaws.com/nodegroup-image": "ami-039098a23ec4192f1"
+   }
+  },
+  {
+   "name": "ip-192-168-2-87.ap-south-1.compute.internal",
+   "pool": "infra",
+   "kubelet": "v1.35.8",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "7.0.0-1014-aws",
+   "runtime": "containerd://2.2.1",
+   "allocatable": {
+    "cpu": "3920m",
+    "ephemeral-storage": "72804298221",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "14973488Ki",
+    "pods": "58"
+   },
+   "boot_disk": {
+    "eks.amazonaws.com/nodegroup-image": "ami-039098a23ec4192f1"
+   }
+  },
+  {
+   "name": "ip-192-168-27-144.ap-south-1.compute.internal",
+   "pool": "sut",
+   "kubelet": "v1.35.8",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel": "7.0.0-1014-aws",
+   "runtime": "containerd://2.2.1",
+   "allocatable": {
+    "cpu": "7910m",
+    "ephemeral-storage": "72804298221",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "31118524Ki",
+    "pods": "58"
+   },
+   "boot_disk": {
+    "eks.amazonaws.com/nodegroup-image": "ami-039098a23ec4192f1"
+   }
+  }
+ ],
+ "helm": [
+  {
+   "name": "metrics-server",
+   "namespace": "kube-system",
+   "revision": "1",
+   "updated": "2026-11-01 22:04:53.164291999 +0700 +0700",
+   "status": "deployed",
+   "chart": "metrics-server-3.14.0",
+   "app_version": "0.9.0"
+  },
+  {
+   "name": "prometheus",
+   "namespace": "monitoring",
+   "revision": "1",
+   "updated": "2026-11-01 22:02:42.930248152 +0700 +0700",
+   "status": "deployed",
+   "chart": "prometheus-29.36.0",
+   "app_version": "v3.15.0"
+  },
+  {
+   "name": "prometheus-adapter",
+   "namespace": "monitoring",
+   "revision": "1",
+   "updated": "2026-11-01 22:04:08.06639379 +0700 +0700",
+   "status": "deployed",
+   "chart": "prometheus-adapter-5.3.0",
+   "app_version": "v0.12.0"
+  }
+ ],
+ "images": [
+  {
+   "ns": "monitoring",
+   "image": "registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0",
+   "imageID": "registry.k8s.io/prometheus-adapter/prometheus-adapter@sha256:932eae60e2bcf9c4660d6442da066ef1a79b4ea7cc232c61c7303069216ca006"
+  },
+  {
+   "ns": "monitoring",
+   "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+   "imageID": "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:42cfe3723a5f058171c627537fb57a3ea0f26e4380fa18555a95cb1a1b4cfc5b"
+  },
+  {
+   "ns": "monitoring",
+   "image": "quay.io/prometheus/node-exporter:v1.12.1",
+   "imageID": "quay.io/prometheus/node-exporter@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0"
+  },
+  {
+   "ns": "monitoring",
+   "image": "quay.io/prometheus/prometheus:v3.13.4",
+   "imageID": "quay.io/prometheus/prometheus@sha256:87861b8cf91579109319ebc300f3f1060e6da9c05d6ae8ad15a20c879e84e32e"
+  },
+  {
+   "ns": "monitoring",
+   "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.94.1",
+   "imageID": "quay.io/prometheus-operator/prometheus-config-reloader@sha256:06b52bd4dbe3ed6dd5905aadaf8b9987d9da4c31d37bb86deaadae68cee2d26b"
+  },
+  {
+   "ns": "ecommerce",
+   "image": "sha256:cad8c082342678eae91fa0e8d9b900fba0ce38ce6766ff7622b0146cdebaa582",
+   "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/carrier-mock-service@sha256:3a5fd451eaa106d410454a173f630824fa7049397a0224ecbc152ecde4f18c10"
+  },
+  {
+   "ns": "ecommerce",
+   "image": "docker.io/grafana/k6:0.46.0",
+   "imageID": "docker.io/grafana/k6@sha256:2f40a302ec1e1e3cc96b9a3871bf5d7d4697e9ecc4fe90546ba0eb005d3458e3"
+  },
+  {
+   "ns": "ecommerce",
+   "image": "sha256:019a6ad6a7c8562cbf9acc8311cfbe78c3134ae7511c54d974222ea33c39fe4b",
+   "imageID": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/k2/shipping-rate-service@sha256:59e3d5a9d54bbba20a4a936944d1f03a875ed3e28c028e90dc36f670c1da606a"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/amazon/aws-network-policy-agent:v1.4.0-eksbuild.1",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/amazon/aws-network-policy-agent@sha256:c8555b6f2aed6d795a1637e0fe7f1f47cca2465354438157bdc8d8a6beb61045"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/amazon-k8s-cni:v1.22.4-eksbuild.10",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/amazon-k8s-cni@sha256:cbfaaaceb0d3193cafac4f84effb6aeda25b19c943a897abe660d942fe9bedcb"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/coredns:v1.13.2-eksbuild.62",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/coredns@sha256:753c69f3f45ff49f8ce9e202ea2bf23354a95bf16f71f86b6af042edc37cae45"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-attacher:v4.13.0-eksbuild.3",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-attacher@sha256:3fd84dc6072ebd434736904469011830099308eff6b2c635b9332ba1215e3c46"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-provisioner:v6.4.0-eksbuild.3",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-provisioner@sha256:9cd4d73fdc594ef606a62d52e3762c1c67e6c8f4cf3d3e22cbeadd5478fdc546"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-resizer:v2.3.0-eksbuild.3",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-resizer@sha256:ebce11b1b8ec837c142bc9c13e3a9c6f85bd592aae31934af811afa7dd118516"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-snapshotter:v8.7.0-eksbuild.2",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-snapshotter@sha256:ffabbc5d667d99180df5c508fe1e3a1ff9239fce3ffb035f04b7527389d2937d"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/aws-ebs-csi-driver:v1.67.2",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/aws-ebs-csi-driver@sha256:4c945a47fcbd98075a2a36542a22ff41414ec4926ecd37e2bd9193151ce43ddc"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/livenessprobe:v2.20.0-eksbuild.3",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/livenessprobe@sha256:7a54d13d8c333c7526f4c2a739110d7a2edbed483b7d5b8dd2ee522d323d102b"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-node-driver-registrar:v2.18.0-eksbuild.3",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/csi-node-driver-registrar@sha256:c7bfbb33772683c5da86428278baf6f97930aab70cd8e21b3fc2983d796c99e7"
+  },
+  {
+   "ns": "kube-system",
+   "image": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/kube-proxy:v1.35.3-eksbuild.62",
+   "imageID": "602401143452.dkr.ecr.ap-south-1.amazonaws.com/eks/kube-proxy@sha256:3f1259be8ecdf401a0818febdf379c374ac6266c38b377b3b84a7e8d2e42c35d"
+  },
+  {
+   "ns": "kube-system",
+   "image": "registry.k8s.io/metrics-server/metrics-server:v0.9.0",
+   "imageID": "registry.k8s.io/metrics-server/metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0"
+  }
+ ],
+ "prometheus_build": [
+  {
+   "__name__": "prometheus_build_info",
+   "branch": "HEAD",
+   "goarch": "amd64",
+   "goos": "linux",
+   "goversion": "go1.26.8",
+   "instance": "localhost:9090",
+   "job": "prometheus",
+   "revision": "007a9e9ba628f815ce83e1ba9f29b97981996c3c",
+   "tags": "netgo,builtinassets",
+   "version": "3.13.4"
+  }
+ ],
+ "prometheus_rule_groups": [
+  {
+   "name": "k2-autoscaling-signals",
+   "interval": 15,
+   "rules": [
+    {
+     "name": "k2:http_requests_arrived:rate1m",
+     "query": "sum by (namespace, job, pod) (rate(http_requests_total{handler!~\"/metrics|/ready|/health.*\",job=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m]) or rate(http_requests_shed_total{job=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m]))"
+    },
+    {
+     "name": "k2:container_cpu_usage_cores:rate1m_ready",
+     "query": "sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m])) and on (namespace, pod) (min_over_time(kube_pod_status_ready{condition=\"true\",namespace=\"ecommerce\"}[1m]) == 1) and on (namespace, pod) ((time() - kube_pod_status_ready_time{namespace=\"ecommerce\"}) >= 60)"
+    },
+    {
+     "name": "k2:http_requests_received:rate1m",
+     "query": "sum by (namespace, job, pod) (rate(http_requests_received_total{job=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m]))"
+    },
+    {
+     "name": "k2:http_requests_served:rate1m",
+     "query": "sum by (namespace, job, pod) (rate(http_requests_total{handler!~\"/metrics|/ready|/health.*\",job=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m])) or 0 * sum by (namespace, job, pod) (http_requests_received_total{job=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"})"
+    }
+   ]
+  },
+  {
+   "name": "k2-diagnostics",
+   "interval": 15,
+   "rules": [
+    {
+     "name": "k2:container_cpu_usage_cores:rate1m",
+     "query": "sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m]))"
+    },
+    {
+     "name": "k2:container_cpu_usage_cores:rate1m_ready_minonly",
+     "query": "sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m])) and on (namespace, pod) (min_over_time(kube_pod_status_ready{condition=\"true\",namespace=\"ecommerce\"}[1m]) == 1)"
+    },
+    {
+     "name": "k2:http_requests_shed:rate1m",
+     "query": "sum by (namespace, job, pod) (rate(http_requests_shed_total{job=~\"auth-service|shipping-rate-service\",namespace=\"ecommerce\"}[1m]))"
+    }
+   ]
+  }
+ ]
+}
