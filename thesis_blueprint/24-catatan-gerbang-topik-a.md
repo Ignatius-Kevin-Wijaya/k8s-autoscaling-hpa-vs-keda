@@ -2346,3 +2346,47 @@ dari `results.json`, tanpa uji baru dan tanpa koreksi multiplisitas. Tidak ada y
 - **Manifest:** `MANIFEST-published.sha256` dan `masking-changes.json` tetap mencakup data saja. `analysis/` adalah
   turunan yang dapat dibuat ulang dengan perintah di README.
 - 24.25.4 dan 24.25.6 ikut di *commit* ini sebagai catatan. 24.25.6 tetap EKSPLORATORI.
+
+### 24.25.8 Cek data di VM dan penghapusan sisa sumber daya (2026-11-03)
+
+**Kata pemilik 2026-11-03:** "Ya hapus, tapi cek terlebih dahulu apakah semua data2 yang penting sudah di laptop saya apa
+belum".
+
+- **Target akun:** setiap langkah AWS didahului cek `sts get-caller-identity` = akun baru (`aws.env`), bukan akun lama,
+  dan profil bukan `k2`. VM dinyalakan ±5 menit lewat `runner-vm.sh start`; *credit guard* lolos (PAID, ACTIVE, kredit
+  di atas lantai). *Host key* VM sama dengan sidik jari 2026-10-31.
+- **Cek isi disk VM:** SHA-256 untuk 7.728 berkas di *home* VM, dicocokkan dengan SHA-256 ke-8.548 berkas
+  `experiment-results-topik-a-eks/` dan *working tree*.
+  - 7.373 berkas data sama *path* dan *hash*. 17 lagi sama *hash* di tempat lain, misalnya log VM di `*/vm-logs/` dan
+    salinan VM di `ladder-2026-10-31/analysis/vm/`.
+  - Kode (`backend`, `infrastructure`, `scripts`): 203 berkas sama dengan *working tree*, ditambah 8 `__pycache__`.
+  - `kampanye-S1-results.tgz` sudah ada di `archive/`.
+  - **Diambil hari ini:**
+    - `pilot-P1-results.tgz` (88.649.917 *byte*) ke `archive/`. SHA-256 laptop = VM =
+      `0a88769c3351cf6a78ed437a52206db74fc4b8903ecdf7026b0d40af8abc9013`.
+    - Dari 944 berkasnya, 943 sudah ada di laptop. Satu-satunya yang berbeda, `pilot-P1/eks-platform-version.log`,
+      kini tersimpan lewat arsip itu.
+  - **Satu berkas berbeda *byte*:** `ladder-2026-10-31/checks/received-ship.json`.
+    - Isi JSON-nya identik setelah dinormalisasi. Versi laptop ditulis ulang oleh cek lokal 2026-10-31.
+    - Versi asli VM disimpan di `ladder-2026-10-31/analysis/vm/received-ship.json` (SHA-256 `f5718ff1…004a`).
+  - Sisanya hanya konfigurasi dan *cache* alat, yang tidak diambil: `.kube/config` dan `.kube/cache` klaster yang sudah
+    dihapus, `.aws/cli/cache`, `authorized_keys` (kunci publik `k2-runner`, ada di laptop), dan *dotfile* bawaan Ubuntu.
+- ***Image* kampanye:** kedua *image* ECR adalah *build* lokal kind yang sama.
+  - Di Docker WSL, ID-nya = *digest* di `images.env`: `59e3d5a9…a606a` untuk shipping dan `3a5fd451…8c10` untuk carrier.
+  - Sebelum ECR dihapus, keduanya disimpan dengan `docker save | gzip` ke `experiment-results-topik-a-eks/images/`.
+    Indeks di dalam arsip memuat *digest* yang sama, dan `SHA256SUMS` dicatat.
+- **Penghapusan (12:38–12:42 UTC):**
+  - `runner-vm.sh delete` rc 0: *instance* dihentikan permanen; SG `k2-runner`, *instance profile*, *role policy*, dan
+    *role* `k2-runner` dihapus.
+  - Volume 20 GiB terhapus bersama *instance* (`DeleteOnTermination` True; sesudahnya `InvalidVolume.NotFound`).
+  - `aws ecr delete-repository --force` untuk `k2/shipping-rate-service` dan `k2/carrier-mock-service` rc 0.
+  - Log: `kampanye-S1/delete-runner-ecr.log`, `kampanye-S1/runner-start-check.log`, dan inventaris sebelum dan sesudah
+    `kampanye-S1/inventaris-{sebelum,sesudah}-hapus-2026-11-03.txt` (semuanya di folder data asli, *gitignored*).
+- **Inventaris akhir 12:42:32 UTC:**
+  - ap-south-1 tanpa *instance*, volume, *snapshot*, AMI, EIP, NAT, LB, EKS, repositori ECR, atau *stack* CloudFormation;
+  - *region* lain tanpa *instance*.
+  - Tersisa yang tidak ditagih: *key pair* `k2-runner` dan VPC *default*.
+  - Juga tersisa tiga hal di luar *runbook* topik A, yang tidak disentuh: SG `launch-wizard-1`, *role* `kda-role-…`, dan
+    *log group* `/aws/lambda/kda` (609 *byte*). Asalnya belum dicek, dan biayanya praktis nol.
+- Topik A sesi S1 tidak lagi memakai sumber daya AWS yang ditagih. Tagihan akhir dibaca pemilik di Billing → Credits ±24 jam
+  kemudian.
