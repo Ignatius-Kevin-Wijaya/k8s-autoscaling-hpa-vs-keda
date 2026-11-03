@@ -2232,3 +2232,117 @@ Unsur gerbang 7 yang tetap berjalan otomatis:
   - 824 berkas berubah karena masking, tanpa sisa ID, IP, atau angka kredit, dan JSON tetap valid;
   - lihat `experiment-results-topik-a/README.md`.
   - Data asli tetap di `experiment-results-topik-a-eks/` (*gitignored*).
+
+## 24.25 Analisis konfirmatori sesi S1 (2026-11-03)
+
+**Kata pemilik 2026-11-03:** "Ya, jalankan" (analisis konfirmatori persis seperti yang dibekukan).
+
+### 24.25.1 Cara menjalankan dan uji silang
+
+- **Perintah:** `k2_analysis.py report experiment-results-topik-a-eks/kampanye-S1` dengan `tools/python312`; rc 0, ±3 menit.
+  Keluarannya `analysis/tables.md`, `analysis/results.json`, dan `analysis/cache/` (di folder data asli, *gitignored*;
+  salinan terbitnya lihat 24.25.7).
+- **Kode = *tag* `topik-a-prereg-v0.7`:** `git diff topik-a-prereg-v0.7` kosong untuk `scripts/k2` dan `infrastructure/k2`
+  (HEAD 4039283).
+- **Masukan beku:** r = 1,5 (δ = 0,0119), m = 0,0290 (`h3_margin`), T_CPU sesi 246m (MF-1), SLO 1000 ms, α satu sisi
+  0,025, Holm RM1.
+- **Tanpa `analysis/calibration.json` di direktori kampanye.** Akibatnya hanya dua hal:
+  - baris aturan blok Tabel 23.7 kosong (informasi saja; b_H3′ = 19 sudah dibekukan);
+  - cadangan rasio jenuh *ladder* tidak dipakai, karena MF-3 memakai rasio B1-hidup kampanye sendiri.
+- **Uji silang:**
+  1. Hitung ulang independen dengan `scipy.stats.wilcoxon(method="exact")` dan interval HL eksak dari rata-rata Walsh.
+     p, HL, dan interval sama sampai empat desimal untuk S1a, S1b, S5, S2, S3, S4a, dan kedua TOST.
+  2. `report` pada salinan bermasking `experiment-results-topik-a/kampanye-S1`. `tables.md`, `results.json`, dan *stdout*
+     identik *byte* demi *byte* dengan data asli. Keluarannya dipindah ke *scratchpad*, jadi salinan terbit tetap sama
+     dengan *commit* 4039283 (keluaran yang sama lalu diterbitkan, lihat 24.25.7).
+  3. Ke-103 berkas keluaran analisis tidak memuat ID akun, IP pemilik, atau angka kredit.
+
+### 24.25.2 Inventaris
+
+- 101 *run* di 19 blok (10 penuh, 9 H3′). DQ lolos 101/101 pada percobaan pertama.
+- Tanpa blok terputus, tanpa *run* ulang, tanpa eksklusi.
+- Tabel 23.5.6 A kosong menurut desain, karena λp2 gugur di v0.6.
+
+### 24.25.3 Putusan (aturan 23.6, tingkat pada δ)
+
+| Keluarga | Hipotesis | n | p satu sisi | α langkah | Estimasi HL | Interval | Putusan |
+|---|---|---|---|---|---|---|---|
+| RM1 | H1a, S1a = B1-hidup − laju-hidup | 10 | 0,0010 | 0,0083 | 0,7103 | [0,6924; 0,7282] (98,3%) | didukung (bermakna) |
+| RM1 | H1b TOST, S1b = B1-mati − laju-mati | 10 | 0,0010 | 0,0083 | 0,0002 | [−0,0002; 0,0006] (98,3%) | setara secara praktis |
+| RM1 | **H1** = H1a ∧ H1b (p_H1 = maks) | — | 0,0010 | 0,0083 | — | — | **didukung** (Holm menolak) |
+| RM1 | **H5**, S5 = laju-mati − laju-mati-T | 10 | 0,5000 | 0,025 | 0,0000 | [−0,0003; 0,0003] (95%) | **tidak terbukti** |
+| RM1 | **H2**, S2 = laju-mati − CPU-mati | 10 | 0,0010 | 0,0125 | 0,8187 | [0,7360; 0,8413] (97,5%) | **didukung (bermakna)** |
+| RM2 | **H3′**, S3 = CPU-hidup − laju-hidup, ±m | 19 | p_TOST 0,7294 | 0,025 | 0,0321 | [0,0214; 0,0425] (95%) | **tidak dapat disimpulkan** (½ m: laju unggul secara praktis; 2 m: setara secara praktis) |
+| RM4 | **H4a**, S4a = dilayani-hidup − laju-hidup | 10 | 0,0020 | 0,025 | 0,0298 | [0,0107; 0,0469] (95%) | **didukung (bermakna)**, baris rasio ≥ 1 |
+
+- Putusan RM1 dan RM4 sama pada ½ × δ dan 2 × δ.
+- **Catatan lantai:** ketiganya runtuh (B1-mati 0,9898, laju-mati 0,9897, laju-mati-T 0,9896).
+- **RM4:** rasio jenuh per blok penuh 1,098–1,118 (median 1,105). Semuanya ≥ 1, jadi syarat S13 tidak terpenuhi.
+  Prediksi *ladder* 10-31 adalah 1,056.
+- **Syarat tafsir RM2 (MF-1):** sesi S1 punya satu T_CPU (246m), dikalibrasi di *node* `sut`-nya sendiri. Batas rasio CPU
+  2,08, batas rasio laju 1,875.
+- **Klaim gabungan:** H2 bermakna dan H3′ tidak dapat disimpulkan, jadi cabang "—" (tanpa klaim gabungan).
+
+**Kalimat simpulan (teks beku 23.6):**
+- **RM1, H1 + H5:** baris "didukung | tidak terbukti", ditambah catatan lantai "ketiganya runtuh (B1-mati, laju-mati,
+  laju-mati-T): letak *endpoint* tidak memulihkan penskalaan".
+- **RM1, H2:** "Tanpa *shedding*, HPA CPU lebih andal daripada HPA laju, dengan selisih ≥ δ (±⅓ siklus HPA pada r = 1,5)."
+- **RM2:** baris "tidak dapat disimpulkan", disertai syarat tafsir MF-1 di atas.
+- **RM4:** baris "≥ 1 | apa pun".
+- **Klaim gabungan:** "Tanpa *shedding* CPU lebih andal; dengan *shedding* perbedaan laju dan CPU tidak dapat disimpulkan
+  atau diputuskan. Tidak ada klaim gabungan."
+
+### 24.25.4 Catatan pemeriksaan
+
+- **G-A1 (teks kode, bukan putusan).** Kalimat H2 di kode (`SENT_RM1_H2`, `k2_topik_a.py` baris 447–448) masih "±setengah
+  siklus HPA pada sistem ini", yaitu teks r = 2,1. Teks beku 23.6 di *tag* sudah "±⅓ siklus HPA pada r = 1,5" (SR-17).
+  Putusannya sama. Naskah memakai teks beku, dan kode tidak diubah sesudah pembekuan.
+- **G-A2.** Kepala `tables.md` masih "(Part 23 v0.5.1); angka hanya menguji bahwa *pipeline* benar". Itu teks templat.
+  Label datanya sudah benar ("DATA TESIS").
+- **Mekanisme H3′ (deskriptif, SR-9):**
+  - CPU melewati 1,1 × target median 18,4 s sesudah laju (n = 19);
+  - T_cukup-Ready CPU-hidup 88 s vs laju-hidup 68 s;
+  - S3 > 0 di 17 dari 19 blok (blok 3 dan 13 negatif); uji berarah S3 > 0 (deskriptif) p < 0,0001.
+  - Prediksi sebelum pilot ("setara", selisih ≤ 1 evaluasi) tidak terlihat. HL ≈ 1,1 siklus, dengan interval 0,74–1,47
+    siklus.
+- **Prediksi bertanggal H5 (SR-5, 2026-11-01): "tidak terbukti". Hasilnya cocok.**
+- **CPU-mati:** fraksi buruk 0,146–0,343 (blok 10 tertinggi, blok 8 0,288), Ready maksimum 4–5. Jauh di bawah kapasitas
+  `sut` (R58), dan tanpa DQ7.
+- **Deskriptif:**
+  - efek perlindungan B1-mati − B1-hidup: HL 0,1659 [0,1581; 0,1768];
+  - 23.5.6 B: S4b per blok 0,0004 / 0,0004 / −0,0000, bacaan "campuran"; dilayani-mati ≈ B1-mati, seperti diduga.
+
+### 24.25.5 Yang belum
+
+- ~~Keluaran analisis belum di-*commit*.~~ Selesai 2026-11-03 atas kata pemilik "Ya, commit dan push" (lihat 24.25.7).
+- Penulisan BAB 4 dari teks beku 23.6. Deviasi D16–D18 diungkap. Setiap analisis tambahan diberi label eksploratori
+  dengan tanggalnya.
+
+### 24.25.6 Pemeriksaan mutu data tambahan (EKSPLORATORI, 2026-11-03)
+
+Pemeriksaan ini dibuat atas pertanyaan pemilik "Apakah hasil data eksperimen sudah bagus dan sesuai?". Semuanya dibaca
+dari `results.json`, tanpa uji baru dan tanpa koreksi multiplisitas. Tidak ada yang mengubah putusan 24.25.3.
+
+| Cek | Hasil |
+|---|---|
+| Kesetiaan beban | k6 mengirim 28.056–28.057 permintaan per *run*; laju puncak terukur 66,8 dari 67,5 req/s; CPU k6 maksimum 0,13 inti dengan *throttle* ≤ 0,007, jadi k6 bukan hambatan |
+| Platform | *steal* ≤ 0,002; satu T_CPU (246m) dan satu L\* (36) di semua *run*; periode metrik HPA 15 s; batas *scale-up* tidak pernah tercapai |
+| SD S3 terhadap rencana | 0,0221 (n = 19), di bawah SD rencana 0,0238 (batas atas 80%). Asumsi daya untuk b = 19 terpenuhi |
+| *Drift* sepanjang ±32 jam (Spearman fraksi buruk vs waktu) | B1-hidup ρ −0,48 (p 0,16), laju-hidup 0,13, CPU-hidup 0,02, CPU-mati −0,19, dilayani-hidup −0,60 (p 0,07); CPU per permintaan pada λ0 ρ −0,23 (p 0,02; median 6,0–6,8 ms per konfigurasi) |
+| Urutan di blok H3′ | S3 median 0,041 bila CPU-hidup jalan lebih dulu (n = 11), dan 0,015 bila kedua (n = 8); Mann–Whitney dua sisi p 0,033, tanpa koreksi. Laju-hidup di blok H3 lebih buruk di posisi 1 (ρ −0,82). *Run* hidup sesudah *run* mati sedikit lebih buruk (laju-hidup 0,121 vs 0,108; CPU-hidup 0,153 vs 0,143). Penyebabnya belum diketahui. Urutan diacak, jadi tidak ada bias sistematis yang diharapkan. Ketimpangan 11 : 8 dapat sedikit menaikkan HL; H3′ tetap "tidak dapat disimpulkan" di kedua belahan |
+| Komposisi fraksi buruk bila *shedding* hidup | B1-hidup: ditolak 0,348 dan lambat 0,477. Pada SLO 1500 ms, fraksi buruk B1-hidup 0,348, laju-hidup 0,047, dan CPU-hidup 0,063. Ini sesuai R10 (waktu tinggal ≈ K / P ≈ 1,1 s > SLO) dan perlu dijelaskan di BAB 3/5 |
+
+### 24.25.7 Keluaran analisis terbit (2026-11-03)
+
+**Kata pemilik 2026-11-03:** "Ya, commit dan push".
+
+- **Isi:** `experiment-results-topik-a/kampanye-S1/analysis/` berisi `tables.md`, `results.json`, dan `cache/` (101 berkas
+  per *run*), total 103 berkas.
+  - Keluaran ini adalah hasil `report` pada salinan bermasking (24.25.1 butir 2).
+  - `tables.md`, `results.json`, dan semua berkas `cache/` identik *byte* demi *byte* dengan keluaran dari data asli.
+- **Pindai sebelum *commit*:** tidak ada temuan untuk:
+  - ID akun (lama maupun baru), IP pemilik, dan angka kredit;
+  - `arn:aws`, URL ECR, dan *path* lokal laptop.
+- **Manifest:** `MANIFEST-published.sha256` dan `masking-changes.json` tetap mencakup data saja. `analysis/` adalah
+  turunan yang dapat dibuat ulang dengan perintah di README.
+- 24.25.4 dan 24.25.6 ikut di *commit* ini sebagai catatan. 24.25.6 tetap EKSPLORATORI.

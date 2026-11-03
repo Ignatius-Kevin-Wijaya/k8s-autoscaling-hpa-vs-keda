@@ -26,3 +26,7 @@ Rancangannya dibekukan di *tag* `topik-a-prereg-v0.7` (Part 23 v0.7). Lognya ada
 
 Analisis konfirmatori: `k2_analysis.py report experiment-results-topik-a/kampanye-S1`, persis seperti aturan beku Part 23
 §23.6.
+
+Keluarannya ada di `kampanye-S1/analysis/` (`tables.md`, `results.json`, `cache/`). Itu hasil analisis pada salinan ini, dan
+identik *byte* demi *byte* dengan hasil dari data asli (Part 24 §24.25). Manifest di atas hanya mencakup data, tidak
+termasuk `analysis/`.

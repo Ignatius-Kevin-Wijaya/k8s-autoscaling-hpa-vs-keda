@@ -1,0 +1,156 @@
+{
+ "run_id": "s1-b10f-p1-cpu-mati",
+ "service": "shipping-rate-service",
+ "config": "cpu-mati",
+ "pattern": "spike",
+ "block": 10,
+ "position": 1,
+ "session": "S1",
+ "attempt": 1,
+ "repeat_of": null,
+ "delay_s": 2.417,
+ "dq_pass": true,
+ "dq_failed": [],
+ "t0": 1793606834.372,
+ "fraction_bad": 0.34277872825777017,
+ "fraction_bad_slo1500": 0.3399272882805817,
+ "sent": 28056,
+ "fraction_failed": 0.3276660963786712,
+ "fraction_shed": 0.0,
+ "fraction_slow": 0.015112631879098944,
+ "p50_ms": 799.0,
+ "p95_ms": Infinity,
+ "p99_ms": Infinity,
+ "o1_s": 210.0,
+ "o1_fail_s": 200.0,
+ "o1_slow_s": 10.0,
+ "watcher_gap_p95_s": 5.000190722942352,
+ "replica_s": 1350.043823003769,
+ "ready_replica_s": 1130.0363764762878,
+ "max_replicas": 4,
+ "t_first_new_pod_s": 46.628000020980835,
+ "t_first_ready_s": 63.628000020980835,
+ "cpu_s": 305.33173575713334,
+ "scale_up_limit_snapshots": 0,
+ "scaling_active_from_k6_start_s": -87.81641602516174,
+ "hpa_phase_s": 14.371999979019165,
+ "hpa_metric_update_period_s": 15.000454187393188,
+ "series_entry_h2p_after_ready_s": 68.64100003242493,
+ "series_entry_arrival_after_ready_s": 8.641000032424927,
+ "cpu_per_request_warmup_ms": 6.27883868312757,
+ "auth_sessions_rows_before_reset": null,
+ "executor_threads": null,
+ "k6_cpu_max": 0.11044375555555552,
+ "k6_throttle_max": 0.0,
+ "deps_cpu_max": 0.11613666666666579,
+ "steal_max": 0.001555555555555542,
+ "block_type": "full",
+ "full_number": 8,
+ "peak_rate": 67.5,
+ "max_inflight": 0,
+ "shedding": false,
+ "metrics_mode": "service",
+ "fraction_failed_other": 0.3276660963786712,
+ "error_rate": 0.3276660963786712,
+ "goodput_rps": 44.911904761904765,
+ "k6_rate_rps": 66.8,
+ "k6_half_ramp_wall_s": 127.5,
+ "first_pod_age_at_onset_s": 275.37199997901917,
+ "ready_transitions": 7,
+ "ready_transitions_first": [
+  {
+   "pod": "shipping-rate-service-74f99896d6-px9v8",
+   "t_s": 67.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-74f99896d6-2tscz",
+   "t_s": 112.2,
+   "ready": false
+  },
+  {
+   "pod": "shipping-rate-service-74f99896d6-v2tns",
+   "t_s": 157.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-74f99896d6-9zvdl",
+   "t_s": 172.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-74f99896d6-2tscz",
+   "t_s": 212.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-74f99896d6-px9v8",
+   "t_s": 212.2,
+   "ready": false
+  },
+  {
+   "pod": "shipping-rate-service-74f99896d6-px9v8",
+   "t_s": 272.2,
+   "ready": true
+  }
+ ],
+ "notready_pod_s": 220.00744652748108,
+ "t_first_notready_s": 47.197197914123535,
+ "N_perlu": 2,
+ "t_cukup_ready_s": 67.19780135154724,
+ "t_cukup_ready_censored": false,
+ "t_cukup_sehat_s": 92.19858145713806,
+ "t_cukup_sehat_censored": false,
+ "up0_fraction": 0.23773584905660378,
+ "t_first_up0_s": 32.26900005340576,
+ "up_min_load": 0.0,
+ "hpa_snapshots_load": 84,
+ "unavailable_fraction": 0.0,
+ "t_first_unavailable_s": null,
+ "short_fraction": null,
+ "blind_fraction": null,
+ "t_first_blind_s": null,
+ "metric_to_k6_per_pod_median": null,
+ "t_first_ratio_over_1_1_s": 47.197197914123535,
+ "g_N": {
+  "1": {
+   "cpu_per_request_ms": 8.68818185147325,
+   "cpu_per_pod_cores": 0.5864522749744443,
+   "samples": 22
+  },
+  "2": {
+   "cpu_per_request_ms": 9.948000468954733,
+   "cpu_per_pod_cores": 0.3357450158272222,
+   "samples": 12
+  },
+  "3": {
+   "cpu_per_request_ms": 15.900318024691357,
+   "cpu_per_pod_cores": 0.3577571555555555,
+   "samples": 20
+  },
+  "4": {
+   "cpu_per_request_ms": 7.747733150672508,
+   "cpu_per_pod_cores": 0.12983124444444438,
+   "samples": 30
+  }
+ },
+ "t_cpu_m_run": 246,
+ "l_star_run": 36.0,
+ "served_per_pod_r59": 17.11111111111111,
+ "cpu_ready_per_pod_r59": 0.14244702222222194,
+ "t_received_over_1_1_s": null,
+ "t_h2p_over_1_1_s": null,
+ "delta_eval_s": null,
+ "delta_eval_n": null,
+ "cpu_per_request_lambda0_ms": 5.922035802469135,
+ "dq6_shares_outcome": {
+  "shipping-rate-service-74f99896d6-9zvdl": 0.959,
+  "shipping-rate-service-74f99896d6-v2tns": 1.023,
+  "shipping-rate-service-74f99896d6-2tscz": 1.043,
+  "shipping-rate-service-74f99896d6-px9v8": 0.972
+ },
+ "ready_pods_max": 4,
+ "_stamp": 1793607557.0,
+ "_slo": 1000.0,
+ "_v": 104
+}

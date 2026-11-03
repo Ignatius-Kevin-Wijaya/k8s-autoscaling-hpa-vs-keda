@@ -1,0 +1,165 @@
+{
+ "run_id": "s1-b08f-p8-cpu-mati",
+ "service": "shipping-rate-service",
+ "config": "cpu-mati",
+ "pattern": "spike",
+ "block": 8,
+ "position": 8,
+ "session": "S1",
+ "attempt": 1,
+ "repeat_of": null,
+ "delay_s": 6.223,
+ "dq_pass": true,
+ "dq_failed": [],
+ "t0": 1793595315.915,
+ "fraction_bad": 0.28763900769888795,
+ "fraction_bad_slo1500": 0.28503706871970347,
+ "sent": 28056,
+ "fraction_failed": 0.272775876817793,
+ "fraction_shed": 0.0,
+ "fraction_slow": 0.014863130881094953,
+ "p50_ms": 774.0,
+ "p95_ms": Infinity,
+ "p99_ms": Infinity,
+ "o1_s": 210.0,
+ "o1_fail_s": 200.0,
+ "o1_slow_s": 10.0,
+ "watcher_gap_p95_s": 5.000173330307007,
+ "replica_s": 1670.050260066986,
+ "ready_replica_s": 1480.0445404052734,
+ "max_replicas": 5,
+ "t_first_new_pod_s": 42.08500003814697,
+ "t_first_ready_s": 59.08500003814697,
+ "cpu_s": 292.34074687348607,
+ "scale_up_limit_snapshots": 0,
+ "scaling_active_from_k6_start_s": -91.7852246761322,
+ "hpa_phase_s": 2.9149999618530273,
+ "hpa_metric_update_period_s": 15.000451803207397,
+ "series_entry_h2p_after_ready_s": 70.31299996376038,
+ "series_entry_arrival_after_ready_s": 10.312999963760376,
+ "cpu_per_request_warmup_ms": 6.296689711934155,
+ "auth_sessions_rows_before_reset": null,
+ "executor_threads": null,
+ "k6_cpu_max": 0.1215747555555556,
+ "k6_throttle_max": 0.0,
+ "deps_cpu_max": 0.12194808888889382,
+ "steal_max": 0.0013333333333333344,
+ "block_type": "full",
+ "full_number": 9,
+ "peak_rate": 67.5,
+ "max_inflight": 0,
+ "shedding": false,
+ "metrics_mode": "service",
+ "fraction_failed_other": 0.272775876817793,
+ "error_rate": 0.272775876817793,
+ "goodput_rps": 48.57857142857143,
+ "k6_rate_rps": 66.8,
+ "k6_half_ramp_wall_s": 127.5,
+ "first_pod_age_at_onset_s": 279.914999961853,
+ "ready_transitions": 8,
+ "ready_transitions_first": [
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-h55fs",
+   "t_s": 63.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-bqzwc",
+   "t_s": 108.2,
+   "ready": false
+  },
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-j992q",
+   "t_s": 123.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-9s9f8",
+   "t_s": 153.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-5lfhd",
+   "t_s": 183.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-bqzwc",
+   "t_s": 203.2,
+   "ready": true
+  },
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-h55fs",
+   "t_s": 208.2,
+   "ready": false
+  },
+  {
+   "pod": "shipping-rate-service-86cfff5dc6-h55fs",
+   "t_s": 223.2,
+   "ready": true
+  }
+ ],
+ "notready_pod_s": 190.00571966171265,
+ "t_first_notready_s": 43.22249460220337,
+ "N_perlu": 2,
+ "t_cukup_ready_s": 63.223137855529785,
+ "t_cukup_ready_censored": false,
+ "t_cukup_sehat_s": 148.22564244270325,
+ "t_cukup_sehat_censored": false,
+ "up0_fraction": 0.16463414634146342,
+ "t_first_up0_s": 24.39800000190735,
+ "up_min_load": 0.0,
+ "hpa_snapshots_load": 84,
+ "unavailable_fraction": 0.0,
+ "t_first_unavailable_s": null,
+ "short_fraction": null,
+ "blind_fraction": null,
+ "t_first_blind_s": null,
+ "metric_to_k6_per_pod_median": null,
+ "t_first_ratio_over_1_1_s": 43.22249460220337,
+ "g_N": {
+  "1": {
+   "cpu_per_request_ms": 7.871819869728394,
+   "cpu_per_pod_cores": 0.5268131999999999,
+   "samples": 15
+  },
+  "2": {
+   "cpu_per_request_ms": 9.078323086962964,
+   "cpu_per_pod_cores": 0.306393404185,
+   "samples": 15
+  },
+  "3": {
+   "cpu_per_request_ms": 21.068478176395057,
+   "cpu_per_pod_cores": 0.4740407589688888,
+   "samples": 6
+  },
+  "4": {
+   "cpu_per_request_ms": 18.242302136296292,
+   "cpu_per_pod_cores": 0.30783884854999993,
+   "samples": 7
+  },
+  "5": {
+   "cpu_per_request_ms": 7.5254788477366255,
+   "cpu_per_pod_cores": 0.10159396444444443,
+   "samples": 41
+  }
+ },
+ "t_cpu_m_run": 246,
+ "l_star_run": 36.0,
+ "served_per_pod_r59": 13.555555555555554,
+ "cpu_ready_per_pod_r59": 0.11146095555555553,
+ "t_received_over_1_1_s": null,
+ "t_h2p_over_1_1_s": null,
+ "delta_eval_s": null,
+ "delta_eval_n": null,
+ "cpu_per_request_lambda0_ms": 6.76797037037037,
+ "dq6_shares_outcome": {
+  "shipping-rate-service-86cfff5dc6-5lfhd": 0.99,
+  "shipping-rate-service-86cfff5dc6-j992q": 1.0,
+  "shipping-rate-service-86cfff5dc6-h55fs": 1.015
+ },
+ "ready_pods_max": 5,
+ "_stamp": 1793596038.0,
+ "_slo": 1000.0,
+ "_v": 104
+}
