@@ -30,3 +30,14 @@ Analisis konfirmatori: `k2_analysis.py report experiment-results-topik-a/kampany
 Keluarannya ada di `kampanye-S1/analysis/` (`tables.md`, `results.json`, `cache/`). Itu hasil analisis pada salinan ini, dan
 identik *byte* demi *byte* dengan hasil dari data asli (Part 24 §24.25). Manifest di atas hanya mencakup data, tidak
 termasuk `analysis/`.
+
+## Keluaran untuk naskah skripsi (ditambahkan 2026-12-01)
+
+- `kampanye-S1/analysis/skripsi/lembar-angka-hasil.md` dan `derived.json` memuat semua angka BAB 4–5 naskah, termasuk data per blok dan pemeriksaan
+  eksploratori bertanggal 2026-11-03 dan 2026-11-04. Pemeriksaan eksploratori bukan bagian analisis beku dan tidak mengubah
+  putusan.
+  - Dibuat dengan `scripts/thesis_topik_a_outputs.py --out <folder>` dari `kampanye-S1/analysis/results.json` dan berkas mentah setiap *run*
+    (±3 menit, memerlukan numpy dan scipy).
+  - Dijalankan ulang 2026-12-01: hasilnya identik dengan lembar yang dipakai naskah.
+- Gambar BAB 4 dibuat dengan `scripts/thesis_topik_a_figures.py --out <folder>`.
+- `DEVIASI.md`: daftar deviasi bertanggal dengan nomor naskah (Subbab 3.3.6) dan sumbernya di Part 23 dan Part 24.
