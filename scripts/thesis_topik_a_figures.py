@@ -138,7 +138,9 @@ def fig_composition(runs, out):
 
 
 def fig_differences(runs, lv, out):
-    """Two panels on different x scales. Rows are contrasts; the band is the frozen margin of that contrast."""
+    """Interval diagram: per contrast, the HL estimate and its interval (level as in the decision table) against the frozen
+    margin of that contrast, on two x scales. Per-block points are not drawn (they are in the per-block appendix table);
+    the right column keeps their sign count (positive / negative blocks)."""
     delta, margin = lv["delta"], lv["margin"]
     r1, r2, r4 = lv["RM1"], lv["RM2"], lv["RM4"]
     hl = {"S1a": r1["H1a"]["HL"], "S1b": r1["H1b"]["HL"], "S5": r1["H5"]["HL"], "S2": r1["H2"]["HL"], "S3": r2["HL"], "S4a": r4["HL"]}
@@ -146,7 +148,7 @@ def fig_differences(runs, lv, out):
     for r in runs:
         blocks.setdefault(r["block"], {})[r["config"]] = r["fraction_bad"]
     con = {n: (a, b, h) for n, a, b, h in CONTRASTS}
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(WIDTH_IN, 3.9), gridspec_kw={"height_ratios": [2, 4]})
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(WIDTH_IN, 2.6), gridspec_kw={"height_ratios": [2, 4]})
     for ax, rows, band_rows in ((ax1, ["S1a", "S2"], {}), (ax2, ["S1b", "S5", "S3", "S4a"], {"S1b": delta, "S5": delta, "S3": margin, "S4a": delta})):
         ys = list(range(len(rows)))[::-1]
         for y, name in zip(ys, rows):
@@ -154,12 +156,10 @@ def fig_differences(runs, lv, out):
             pts = [(no, c[a] - c[b]) for no, c in sorted(blocks.items()) if a in c and b in c]
             if name in band_rows:
                 w = band_rows[name]
-                ax.add_patch(Rectangle((-w, y - 0.38), 2 * w, 0.76, color=SHADE, lw=0, zorder=0))
-            for j, (no, v) in enumerate(pts):
-                ax.scatter(v, y + 0.2 + ((j % 3) - 1) * 0.07, s=9, color=BLUE, linewidths=0, alpha=0.8, zorder=3)
+                ax.add_patch(Rectangle((-w, y - 0.3), 2 * w, 0.6, color=SHADE, lw=0, zorder=0))
             e = hl[name]
-            ax.plot([e["lower"], e["upper"]], [y - 0.2, y - 0.2], color=INK, lw=1.0, zorder=4)
-            ax.scatter(e["estimate"], y - 0.2, s=16, marker="D", color=INK, linewidths=0, zorder=5)
+            ax.plot([e["lower"], e["upper"]], [y, y], color=INK, lw=1.0, zorder=4)
+            ax.scatter(e["estimate"], y, s=16, marker="D", color=INK, linewidths=0, zorder=5)
             pos, neg = sum(1 for _, v in pts if v > 0), sum(1 for _, v in pts if v < 0)
             ax.text(1.015, y, f"{pos} / {neg}", va="center", fontsize=8, color=INK, transform=ax.get_yaxis_transform())
         ax.axvline(0, color=INK2, lw=0.6, zorder=1)
@@ -170,19 +170,18 @@ def fig_differences(runs, lv, out):
     ax1.set_xlim(-0.05, 1.0)
     ax1.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     axis_fmt(ax1, "x", 1)
-    ax2.set_xlim(-0.02, 0.08)
-    ax2.set_xticks([-0.02, 0, 0.02, 0.04, 0.06, 0.08])
+    ax2.set_xlim(-0.032, 0.052)
+    ax2.set_xticks([-0.02, 0, 0.02, 0.04])
     axis_fmt(ax2, "x", 2)
     ax2.set_xlabel("Selisih fraksi buruk di dalam blok (positif = konfigurasi kedua lebih baik)")
     ax1.text(1.015, 1.03, "+ / −", fontsize=8, color=INK2, transform=ax1.transAxes)
     ax1.set_title("(a) Efek besar", loc="left", fontsize=9, pad=3)
     ax2.set_title("(b) Efek kecil, skala diperbesar", loc="left", fontsize=9, pad=3)
-    fig.legend(handles=[Line2D([], [], marker="o", ls="", color=BLUE, ms=3.5, label="satu blok"),
-                        Line2D([], [], marker="D", ls="-", color=INK, ms=3.5, lw=1.0, label="HL dan interval"),
+    fig.legend(handles=[Line2D([], [], marker="D", ls="-", color=INK, ms=3.5, lw=1.0, label="HL dan interval"),
                         Patch(color=SHADE, label="±δ (S3: ±m)")],
-               loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handletextpad=0.4, columnspacing=1.4)
-    fig.tight_layout(pad=0.4, rect=(0, 0, 0.95, 0.94))
-    save(fig, out, "gambar_4_3_selisih_per_blok")
+               loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), handletextpad=0.4, columnspacing=1.4)
+    fig.tight_layout(pad=0.4, rect=(0, 0, 0.95, 0.91))
+    save(fig, out, "gambar_4_3_interval_kontras")
 
 
 def quantity(text):
