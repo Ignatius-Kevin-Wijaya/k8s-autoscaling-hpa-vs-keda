@@ -2390,3 +2390,22 @@ belum".
     *log group* `/aws/lambda/kda` (609 *byte*). Asalnya belum dicek, dan biayanya praktis nol.
 - Topik A sesi S1 tidak lagi memakai sumber daya AWS yang ditagih. Tagihan akhir dibaca pemilik di Billing → Credits ±24 jam
   kemudian.
+
+## 24.26 Catatan bertanggal 2026-11-10: koreksi istilah, S-L5, dan persiapan rilis
+
+Tidak ada putusan, angka, atau aturan yang berubah.
+
+- **Koreksi istilah di 24.25.6 (baris "Kesetiaan beban").** Angka 66,8 req/s bukan "laju puncak terukur". Angka itu adalah
+  rerata laju pada jendela keluaran k6 t ∈ [120, 540) s, yaitu 28.056 permintaan / 420 s. Jendela itu memuat 10 detik
+  kenaikan dari 9 ke 67,5 req/s, sehingga rerata rencananya (10 × 38,25 + 410 × 67,5) / 420 = 66,80 req/s. Laju puncak
+  rencana tetap 67,5 req/s. Baris asli tidak diubah; kalimat yang sama di `24-review-redteam-hasil-kampanye-s1.md` §1
+  dibaca dengan koreksi ini.
+- **S-L5.** Pemilik melaporkan pada 2026-11-10 bahwa pembimbing sudah menyetujui topik dan judul. Persetujuan ini datang
+  sesudah data kampanye ada, jadi deviasi D1, D15, dan D17 tetap tercatat apa adanya.
+- **Persiapan rilis v2.0.0 (cek di salinan bersih `84455ec7`, 2026-11-10).**
+  - `k2_analysis.py report experiment-results-topik-a/kampanye-S1`: `tables.md` identik; di `results.json` dan `cache/`
+    hanya baris `_stamp` (waktu ubah berkas mentah) yang berbeda, 404 baris, dan tidak ada baris lain yang berbeda.
+  - `scripts/thesis_topik_a_outputs.py` dan `scripts/thesis_topik_a_figures.py` (baru masuk repositori di rilis ini):
+    keluarannya identik dengan angka dan lima gambar BAB 4 yang dipakai naskah.
+  - Angka 12 digit yang tersisa di data terbit hanya `602401143452` di URL ECR *image* *add-on* EKS. Itu akun registri *image* *add-on* EKS milik AWS untuk ap-south-1 (dokumentasi EKS "View Amazon container image registries for Amazon EKS add-ons", dibaca 2026-11-10), bukan akun
+    pemilik, yang sudah diganti `<AWS_ACCOUNT_ID>`.
