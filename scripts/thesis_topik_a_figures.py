@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Thesis BAB 4 figures for topik A (campaign session S1), with Indonesian labels and the palette of the earlier BAB 4 figures.
+Thesis BAB 4 figures for topik A (campaign session S1), with Indonesian labels and the palette of the earlier BAB 4 figures,
+except that shedding off / on is drawn in violet / teal (see MATI, HIDUP).
 
 Reads analysis/results.json and, for the timeline figure, the stored HPA and pod records of block 1. Nothing here is a new
 analysis: every mark is a stored value or a median of stored values.
@@ -27,6 +28,10 @@ REPO = Path(__file__).resolve().parent.parent
 CAMPAIGN = REPO / "experiment-results-topik-a" / "kampanye-S1"
 INK, INK2, MUTED, GRID, AXIS, SHADE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#efeeea"
 ORANGE, BLUE = "#eb6834", "#2a78d6"
+# Shedding off / on. The architecture diagrams of BAB 3 use orange for the rate metric and blue for request traffic, so the
+# result charts no longer reuse those two colours. Pair checked with a palette validator: colour-blind ΔE 12.6, normal ΔE 30.3,
+# both at least 3:1 against white; normal ΔE at least 16 from each diagram colour.
+MATI, HIDUP = "#9c27b0", "#00897b"
 WIDTH_IN = 14.5 / 2.54
 ORDER = ["b1-mati", "laju-mati", "laju-mati-t", "dilayani-mati", "cpu-mati", "b1-hidup", "dilayani-hidup", "cpu-hidup", "laju-hidup"]
 LABEL = {"b1-mati": "B1-mati", "cpu-mati": "CPU-mati", "laju-mati": "laju-mati", "laju-mati-t": "laju-mati-T",
@@ -62,7 +67,7 @@ def it(word):
 
 
 def colour(c):
-    return ORANGE if c.endswith("mati") or c.endswith("mati-t") else BLUE
+    return MATI if c.endswith("mati") or c.endswith("mati-t") else HIDUP
 
 
 def marker(c):
@@ -97,9 +102,9 @@ def fig_fraction(runs, out):
     ax.set_xlabel("Fraksi permintaan buruk")
     ax.grid(axis="x")
     ax.set_axisbelow(True)
-    ax.legend(handles=[Line2D([], [], marker="s", ls="", color=ORANGE, ms=4, label=f"{it('shedding')} mati"),
-                       Line2D([], [], marker="o", ls="", color=BLUE, ms=4, label=f"{it('shedding')} hidup, blok penuh"),
-                       Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=BLUE, ms=4, label="blok H3′"),
+    ax.legend(handles=[Line2D([], [], marker="s", ls="", color=MATI, ms=4, label=f"{it('shedding')} mati"),
+                       Line2D([], [], marker="o", ls="", color=HIDUP, ms=4, label=f"{it('shedding')} hidup, blok penuh"),
+                       Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=HIDUP, ms=4, label="blok H3′"),
                        Line2D([], [], color=INK, lw=1.1, label="median")],
               loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=4, handletextpad=0.3, columnspacing=1.2)
     fig.tight_layout(pad=0.4)
@@ -264,9 +269,9 @@ def fig_timeline(runs, out, block=1):
         axes[row][0].set_ylabel(label)
     for ax in axes[3]:
         ax.set_xlabel("Detik sesudah lonjakan")
-    fig.legend(handles=[Line2D([], [], color=ORANGE, lw=1.2, label=f"{it('shedding')} mati"),
-                        Line2D([], [], color=BLUE, lw=1.2, label=f"{it('shedding')} hidup"),
-                        Line2D([], [], color=MUTED, lw=0.7, ls=(0, (3, 2)), label="N_perlu; 1,1 × target"),
+    fig.legend(handles=[Line2D([], [], color=MATI, lw=1.2, label=f"{it('shedding')} mati"),
+                        Line2D([], [], color=HIDUP, lw=1.2, label=f"{it('shedding')} hidup"),
+                        Line2D([], [], color=MUTED, lw=0.7, ls=(0, (3, 2)), label=r"$\mathrm{N}_{\mathrm{perlu}}$; 1,1 × target"),
                         Line2D([], [], color=INK2, marker="|", ls="", ms=5, label="bacaan tidak ada")],
                loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0), handletextpad=0.4, columnspacing=1.2)
     fig.tight_layout(pad=0.4, rect=(0, 0, 1, 0.965))
@@ -316,8 +321,8 @@ def fig_tradeoff(runs, out):
     ins.text(pts["laju-hidup"][0] + 6, pts["laju-hidup"][1] + 0.0035, LABEL["laju-hidup"], fontsize=7.5, color=INK)
     ins.text(pts["dilayani-hidup"][0] + 27, pts["dilayani-hidup"][1] - 0.0085, LABEL["dilayani-hidup"], fontsize=7.5, color=INK)
     ins.text(pts["cpu-hidup"][0] - 6, pts["cpu-hidup"][1] + 0.0035, LABEL["cpu-hidup"], fontsize=7.5, color=INK, ha="right")
-    ax.legend(handles=[Line2D([], [], marker="s", ls="", color=ORANGE, ms=4, label=f"{it('shedding')} mati"),
-                       Line2D([], [], marker="o", ls="", color=BLUE, ms=4, label=f"{it('shedding')} hidup")],
+    ax.legend(handles=[Line2D([], [], marker="s", ls="", color=MATI, ms=4, label=f"{it('shedding')} mati"),
+                       Line2D([], [], marker="o", ls="", color=HIDUP, ms=4, label=f"{it('shedding')} hidup")],
               loc="lower right", ncol=2, handletextpad=0.3, columnspacing=1.0)
     fig.tight_layout(pad=0.4)
     save(fig, out, "gambar_4_5_replika_detik")
